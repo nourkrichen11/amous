@@ -50,6 +50,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The storefront login is the single login page: admins signing in there
+      // are sent to /admin (see resolveCustomerLoginRedirect). Payload's own
+      // login/forgot screens are hidden behind it. Not permanent, so browsers
+      // don't cache it if this ever changes.
+      { destination: '/fr/connexion', permanent: false, source: '/admin/login' },
+      { destination: '/fr/mot-de-passe-oublie', permanent: false, source: '/admin/forgot' },
       // Singular "marque" URLs → the localized brand directory / brand pages.
       { destination: '/fr/marques', permanent: true, source: '/marque' },
       { destination: '/:locale/marques', permanent: true, source: '/:locale(fr|ar)/marque' },

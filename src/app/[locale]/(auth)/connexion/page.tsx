@@ -31,6 +31,10 @@ export default async function LoginPage({ params, searchParams }: LoginPageProps
     redirect(`/${locale}/mon-compte`)
   }
 
+  if (currentUser?.role === 'admin') {
+    redirect('/admin')
+  }
+
   return (
     <AuthLayout
       footer={
