@@ -962,6 +962,26 @@ async function getBrandIdsBySlugs(locale: Locale, slugs: string[]): Promise<ID[]
 export async function getProducts(query: ProductQuery): Promise<ProductListing> {
   noStore()
 
+  return queryProducts(query)
+}
+
+/**
+ * Cached "same category" products for the product page. Kept separate from
+ * `getProducts` (which opts out of caching for filtered listings) so the
+ * product page can stay ISR instead of rendering on every request.
+ */
+export async function getRelatedProducts(locale: Locale, categoryId: ID): Promise<ProductItem[]> {
+  return cacheWithKey(
+    ['related-products', locale, String(categoryId)],
+    async () => (await queryProducts({ categoryId, locale, page: 1 })).products,
+    {
+      revalidate: STOREFRONT_REVALIDATE.product,
+      tags: [STOREFRONT_TAGS.products]
+    }
+  )
+}
+
+async function queryProducts(query: ProductQuery): Promise<ProductListing> {
   try {
     const payload = await getPayloadClient()
     // The Local API bypasses collection access rules, so the storefront must apply the

@@ -7,7 +7,7 @@ import { ProductImage } from '@/components/product/ProductImage'
 import { ProductGrid } from '@/components/product/ProductGrid'
 import { StockBadge } from '@/components/product/StockBadge'
 import { AddToCartForm } from '@/components/cart/AddToCartForm'
-import { getProductBySlug, getProducts, getSiteSettings } from '@/features/catalogue/data'
+import { getProductBySlug, getRelatedProducts, getSiteSettings } from '@/features/catalogue/data'
 import { formatTND } from '@/lib/formatting/currency'
 import { getPublicSiteUrl } from '@/lib/env'
 import { isLocale, t } from '@/i18n/config'
@@ -17,6 +17,12 @@ type ProductPageProps = {
 }
 
 export const revalidate = 300
+
+// No product is prerendered at build time; each one is rendered on its first
+// visit and then served from the ISR cache (revalidated every 5 minutes).
+export async function generateStaticParams(): Promise<Array<{ productSlug: string }>> {
+  return []
+}
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { locale: rawLocale, productSlug } = await params
@@ -51,20 +57,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   const [settings, related] = await Promise.all([
     getSiteSettings(locale),
-    product.category
-      ? getProducts({
-          categoryId: product.category.id,
-          locale,
-          page: 1
-        })
-      : Promise.resolve({ page: 1, products: [], totalDocs: 0, totalPages: 0 })
+    product.category ? getRelatedProducts(locale, product.category.id) : Promise.resolve([])
   ])
 
   const currentUrl = `${getPublicSiteUrl()}/${locale}/p/${product.slug}`
   const whatsappText = encodeURIComponent(`${product.name}\nSKU: ${product.sku}\n${currentUrl}`)
   const whatsappHref = settings.whatsappNumber ? `https://wa.me/${settings.whatsappNumber}?text=${whatsappText}` : undefined
   const hasDiscount = typeof product.previousPrice === 'number' && product.previousPrice > product.publicPrice
-  const relatedProducts = related.products.filter((item) => item.id !== product.id).slice(0, 4)
+  const relatedProducts = related.filter((item) => item.id !== product.id).slice(0, 4)
 
   const structuredData = {
     '@context': 'https://schema.org',

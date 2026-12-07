@@ -2,13 +2,19 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 
-import { getDirection, isLocale, type Locale } from '@/i18n/config'
+import { getDirection, isLocale, locales, type Locale } from '@/i18n/config'
 import { getSiteSettings } from '@/features/catalogue/data'
 import { resolveLocaleFromParams } from '@/lib/locale/resolveLocale'
 
 type LocaleLayoutProps = {
   children: ReactNode
   params: Promise<{ locale: string }>
+}
+
+// Declaring the locales lets Next.js treat pages under [locale] as static/ISR
+// (honouring their `revalidate` exports) instead of rendering every request.
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }))
 }
 
 export async function generateMetadata({ params }: LocaleLayoutProps): Promise<Metadata> {
