@@ -16,3 +16,4 @@ media/
 .admin-dashboard.html
 .codex-*.log
 .layout-checks/
+.env.migration
