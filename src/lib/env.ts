@@ -15,7 +15,6 @@ const serverSchema = z
       .url()
       .refine((value) => !value.includes('replace_with_your_domain'), 'NEXT_PUBLIC_SITE_URL must contain the real deployed site URL.')
       .default('http://localhost:3000'),
-    NEXT_PUBLIC_DEFAULT_LOCALE: z.enum(['fr', 'ar']).default('fr'),
     // Optional in development (falls back to a console-log email adapter —
     // see src/lib/email/index.ts). Required in production: transactional
     // email (password reset) cannot silently no-op in a real deployment.
