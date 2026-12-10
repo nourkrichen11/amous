@@ -54,7 +54,7 @@ describe('ProductCard', () => {
     render(<ProductCard headingLevel="h3" locale="fr" product={{ ...product, stockQuantity: 0, stockStatus: 'out_of_stock' }} />)
 
     expect(screen.queryByRole('button', { name: 'Ajouter au panier' })).not.toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Voir le produit' })).toHaveAttribute('href', '/fr/p/perceuse-bosch-650w')
+    expect(screen.getByRole('link', { name: 'Voir le produit' })).toHaveAttribute('href', '/p/perceuse-bosch-650w')
     expect(screen.getByRole('heading', { level: 3, name: 'Perceuse Bosch 650 W' })).toBeInTheDocument()
   })
 })

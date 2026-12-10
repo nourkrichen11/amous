@@ -3,6 +3,8 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
+import { routePath } from '@/i18n/paths'
+
 import type { Locale } from '@/i18n/config'
 import { getCurrentUser } from '@/features/auth/session'
 
@@ -25,7 +27,7 @@ export async function addToCartAction(formData: FormData) {
   const locale = asLocale(formString(formData, 'locale'))
   const productId = formString(formData, 'productId')
   const parsedQuantity = quantitySchema.safeParse(formData.get('quantity'))
-  const sourcePath = resolveCartReturnPath(formString(formData, 'sourcePath'), `/${locale}/panier`)
+  const sourcePath = resolveCartReturnPath(formString(formData, 'sourcePath'), `/panier`)
   const pathname = sourcePath.split('?')[0]
 
   if (!productId || !parsedQuantity.success) {
@@ -38,8 +40,8 @@ export async function addToCartAction(formData: FormData) {
     await setCartCookie(result.cart.identifier)
   }
 
-  revalidatePath(pathname)
-  revalidatePath(`/${locale}/panier`)
+  revalidatePath(routePath(pathname))
+  revalidatePath(routePath(`/panier`))
 
   if (result.issue) {
     redirect(withCartStatus(sourcePath, { cartError: result.issue.code }))
@@ -49,7 +51,6 @@ export async function addToCartAction(formData: FormData) {
 }
 
 export async function updateCartItemAction(formData: FormData) {
-  const locale = asLocale(formString(formData, 'locale'))
   const itemId = formString(formData, 'itemId')
   const parsedQuantity = quantitySchema.safeParse(formData.get('quantity'))
 
@@ -57,28 +58,26 @@ export async function updateCartItemAction(formData: FormData) {
     await updateCartItem(await getCartCookie(), itemId, parsedQuantity.data)
   }
 
-  revalidatePath(`/${locale}/panier`)
-  redirect(`/${locale}/panier`)
+  revalidatePath(routePath(`/panier`))
+  redirect(`/panier`)
 }
 
 export async function removeCartItemAction(formData: FormData) {
-  const locale = asLocale(formString(formData, 'locale'))
   const itemId = formString(formData, 'itemId')
 
   if (itemId) {
     await removeCartItem(await getCartCookie(), itemId)
   }
 
-  revalidatePath(`/${locale}/panier`)
-  redirect(`/${locale}/panier`)
+  revalidatePath(routePath(`/panier`))
+  redirect(`/panier`)
 }
 
-export async function clearCartAction(formData: FormData) {
-  const locale = asLocale(formString(formData, 'locale'))
+export async function clearCartAction(_formData: FormData) {
   await clearCart(await getCartCookie())
   await clearCartCookie()
-  revalidatePath(`/${locale}/panier`)
-  redirect(`/${locale}/panier`)
+  revalidatePath(routePath(`/panier`))
+  redirect(`/panier`)
 }
 
 export async function createOrderAction(formData: FormData) {
@@ -101,17 +100,17 @@ export async function createOrderAction(formData: FormData) {
   })
 
   if (!parsed.success) {
-    redirect(`/${locale}/commande?error=validation`)
+    redirect(`/commande?error=validation`)
   }
 
   const result = await createCashOnDeliveryOrder(await getCartCookie(), locale, parsed.data, await getCurrentUser())
 
   if (!result.ok) {
     const error = result.fieldErrors ? Object.values(result.fieldErrors)[0] : result.formError
-    redirect(`/${locale}/commande?error=${error}`)
+    redirect(`/commande?error=${error}`)
   }
 
   await clearCartCookie()
-  revalidatePath(`/${locale}/panier`)
-  redirect(`/${locale}/commande/confirmation/${result.orderNumber}?token=${result.token}`)
+  revalidatePath(routePath(`/panier`))
+  redirect(`/commande/confirmation/${result.orderNumber}?token=${result.token}`)
 }

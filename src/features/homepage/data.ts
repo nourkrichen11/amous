@@ -2,6 +2,7 @@ import { getPayloadClient } from '@/lib/payload/getPayload'
 import { STOREFRONT_REVALIDATE, STOREFRONT_TAGS, cacheByLocale } from '@/lib/cache/storefront'
 import type { MediaItem } from '@/features/catalogue/types'
 import type { Locale } from '@/i18n/config'
+import { toStorefrontPath } from '@/i18n/paths'
 import { t } from '@/i18n/config'
 
 import { upgradeLegacyBrandsLink } from './navigation'
@@ -51,15 +52,15 @@ type HeroSlideDoc = {
 
 function getFallbackNavigation(locale: Locale): HeaderNavItem[] {
   return [
-    { id: 'home', label: t(locale, 'navigation.home'), url: `/${locale}` },
-    { id: 'shop', label: t(locale, 'navigation.shop'), url: `/${locale}/boutique` },
-    { id: 'categories', isCategoryTrigger: true, label: t(locale, 'navigation.categories'), url: `/${locale}/nos-categories` },
-    { id: 'brands', label: t(locale, 'navigation.brands'), url: `/${locale}/marques` },
-    { id: 'promotions', label: t(locale, 'navigation.promotions'), url: `/${locale}/boutique?promotion=1` },
-    { id: 'new', label: t(locale, 'navigation.newArrivals'), url: `/${locale}/boutique?sort=new` },
-    { id: 'pro', label: t(locale, 'navigation.professionals'), url: `/${locale}/recherche?q=pro` },
-    { id: 'about', label: t(locale, 'navigation.about'), url: `/${locale}/recherche?q=amous` },
-    { id: 'contact', label: t(locale, 'navigation.contact'), url: `/${locale}/recherche?q=contact` }
+    { id: 'home', label: t(locale, 'navigation.home'), url: `/` },
+    { id: 'shop', label: t(locale, 'navigation.shop'), url: `/boutique` },
+    { id: 'categories', isCategoryTrigger: true, label: t(locale, 'navigation.categories'), url: `/nos-categories` },
+    { id: 'brands', label: t(locale, 'navigation.brands'), url: `/marques` },
+    { id: 'promotions', label: t(locale, 'navigation.promotions'), url: `/boutique?promotion=1` },
+    { id: 'new', label: t(locale, 'navigation.newArrivals'), url: `/boutique?sort=new` },
+    { id: 'pro', label: t(locale, 'navigation.professionals'), url: `/recherche?q=pro` },
+    { id: 'about', label: t(locale, 'navigation.about'), url: `/recherche?q=amous` },
+    { id: 'contact', label: t(locale, 'navigation.contact'), url: `/recherche?q=contact` }
   ]
 }
 
@@ -113,7 +114,7 @@ function mapNavigation(locale: Locale, items?: HeaderGlobalDoc['navigationItems'
         id: item.id || `nav-${index}`,
         isCategoryTrigger: item.isCategoryTrigger,
         label: item.label || '',
-        url: item.url || '#'
+        url: toStorefrontPath(item.url) || '#'
       }))
       .map((item) => upgradeLegacyBrandsLink(item, locale)) ?? []
 
@@ -139,9 +140,9 @@ function mapHeroSlide(slide: HeroSlideDoc, locale: Locale): HeroSlide | undefine
     mobileImage: resolveMedia(slide.mobileImage, locale),
     overlayStrength: slide.overlayStrength || 'medium',
     primaryCtaLabel: slide.primaryCtaLabel,
-    primaryCtaUrl: slide.primaryCtaUrl,
+    primaryCtaUrl: toStorefrontPath(slide.primaryCtaUrl),
     secondaryCtaLabel: slide.secondaryCtaLabel,
-    secondaryCtaUrl: slide.secondaryCtaUrl,
+    secondaryCtaUrl: toStorefrontPath(slide.secondaryCtaUrl),
     subtitle: slide.subtitle,
     textAlignment: slide.textAlignment || 'left',
     textTheme: slide.textTheme || 'light',

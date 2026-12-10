@@ -73,12 +73,12 @@ export async function requireCustomerUser(locale: Locale, returnTo?: string) {
   const user = await getCurrentUser()
 
   if (!user) {
-    const nextPath = returnTo && isValidReturnTo(returnTo) ? returnTo : `/${locale}/mon-compte`
-    redirect(`/${locale}/connexion?returnTo=${encodeURIComponent(nextPath)}`)
+    const nextPath = returnTo && isValidReturnTo(returnTo) ? returnTo : `/mon-compte`
+    redirect(`/connexion?returnTo=${encodeURIComponent(nextPath)}`)
   }
 
   if (user.role !== 'customer') {
-    redirect(`/${locale}`)
+    redirect(`/`)
   }
 
   return user
@@ -92,7 +92,7 @@ export async function requireAdminUser() {
   }
 
   if (user.role !== 'admin') {
-    redirect('/fr')
+    redirect('/')
   }
 
   return user

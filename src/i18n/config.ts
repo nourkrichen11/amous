@@ -4,6 +4,11 @@ import fr from './fr.json'
 export const locales = ['fr', 'ar'] as const
 export type Locale = (typeof locales)[number]
 
+// The storefront is French-only and served at the site root (no /fr prefix):
+// src/proxy.ts rewrites `/x` to the internal `/fr/x` route. Arabic stays in
+// `locales` only because Payload content still carries Arabic fields.
+export const siteLocale: Locale = 'fr'
+
 export const defaultLocale: Locale = 'fr'
 
 export const dictionaries = {

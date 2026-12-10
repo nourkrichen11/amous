@@ -54,12 +54,15 @@ const nextConfig: NextConfig = {
       // are sent to /admin (see resolveCustomerLoginRedirect). Payload's own
       // login/forgot screens are hidden behind it. Not permanent, so browsers
       // don't cache it if this ever changes.
-      { destination: '/fr/connexion', permanent: false, source: '/admin/login' },
-      { destination: '/fr/mot-de-passe-oublie', permanent: false, source: '/admin/forgot' },
-      // Singular "marque" URLs → the localized brand directory / brand pages.
-      { destination: '/fr/marques', permanent: true, source: '/marque' },
-      { destination: '/:locale/marques', permanent: true, source: '/:locale(fr|ar)/marque' },
-      { destination: '/:locale/marques/:brandSlug', permanent: true, source: '/:locale(fr|ar)/marque/:brandSlug' }
+      { destination: '/connexion', permanent: false, source: '/admin/login' },
+      { destination: '/mot-de-passe-oublie', permanent: false, source: '/admin/forgot' },
+      // Singular "marque" URLs (with or without the old /fr or /ar prefix) →
+      // the brand directory / brand pages. Other /fr and /ar URLs are
+      // redirected by src/proxy.ts.
+      { destination: '/marques', permanent: true, source: '/marque' },
+      { destination: '/marques/:brandSlug', permanent: true, source: '/marque/:brandSlug' },
+      { destination: '/marques', permanent: true, source: '/:locale(fr|ar)/marque' },
+      { destination: '/marques/:brandSlug', permanent: true, source: '/:locale(fr|ar)/marque/:brandSlug' }
     ]
   },
   async headers() {

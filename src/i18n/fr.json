@@ -49,7 +49,8 @@
     "whatsappInquiry": "Demander sur WhatsApp",
     "featured": "Sélection",
     "new": "Nouveau",
-    "promotion": "Promo"
+    "promotion": "Promo",
+    "unavailableHint": "Ce produit est momentanément indisponible. Contactez-nous pour connaître le délai de réapprovisionnement ou une alternative."
   },
   "search": {
     "title": "Recherche",

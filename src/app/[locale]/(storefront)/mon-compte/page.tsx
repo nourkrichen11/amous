@@ -14,11 +14,11 @@ type AccountDashboardPageProps = {
 export default async function AccountDashboardPage({ params }: AccountDashboardPageProps) {
   const { locale: rawLocale } = await params
   const locale = isLocale(rawLocale) ? rawLocale : 'fr'
-  const user = await requireCustomerUser(locale, `/${locale}/mon-compte`)
+  const user = await requireCustomerUser(locale, `/mon-compte`)
   const orders = await getCustomerOrders(user)
 
   return (
-    <AccountLayout currentPath={`/${locale}/mon-compte`} locale={locale} user={user}>
+    <AccountLayout currentPath={`/mon-compte`} locale={locale} user={user}>
       <div className="grid gap-4 md:grid-cols-3">
         <div className="rounded-md border border-[var(--color-border)] bg-white p-5 shadow-[var(--shadow-subtle)]">
           <p className="text-sm text-[var(--color-text-muted)]">Adresse e-mail</p>
@@ -40,7 +40,7 @@ export default async function AccountDashboardPage({ params }: AccountDashboardP
             <h2 className="text-xl font-semibold">Dernieres commandes</h2>
             <p className="mt-1 text-sm text-[var(--color-text-muted)]">Retrouvez ici vos commandes les plus recentes.</p>
           </div>
-          <Link className="text-sm font-semibold text-[var(--color-primary)] hover:underline" href={`/${locale}/mon-compte/commandes`}>
+          <Link className="text-sm font-semibold text-[var(--color-primary)] hover:underline" href={`/mon-compte/commandes`}>
             Voir tout
           </Link>
         </div>
@@ -50,7 +50,7 @@ export default async function AccountDashboardPage({ params }: AccountDashboardP
             {orders.slice(0, 5).map((order) => (
               <Link
                 className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[var(--color-border)] px-4 py-3 hover:border-[var(--color-primary)]"
-                href={`/${locale}/mon-compte/commandes/${order.orderNumber}`}
+                href={`/mon-compte/commandes/${order.orderNumber}`}
                 key={String(order.id)}
               >
                 <div>

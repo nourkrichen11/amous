@@ -27,7 +27,7 @@ export function CategoryCard({ category, locale, variant = 'compact' }: Category
   return (
     <Link
       className="group block h-full rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white shadow-[var(--shadow-subtle)] transition-[border-color,box-shadow] duration-200 hover:border-slate-300 hover:shadow-[var(--shadow-hover)] focus-visible:border-[var(--color-focus)]"
-      href={`/${locale}/c/${category.slug}`}
+      href={`/c/${category.slug}`}
     >
       <article className="flex h-full flex-col p-3 sm:p-4">
         <div

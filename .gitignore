@@ -17,3 +17,6 @@ media/
 .codex-*.log
 .layout-checks/
 .env.migration
+
+# Scraped catalogue snapshots (regenerate with npm run scrape:total)
+data/imports/

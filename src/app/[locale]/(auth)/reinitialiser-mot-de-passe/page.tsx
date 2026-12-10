@@ -29,7 +29,7 @@ export default async function ResetPasswordPage({ params, searchParams }: ResetP
       footer={
         !token ? null : (
           <AuthFooterLink
-            href={`/${locale}/connexion`}
+            href={`/connexion`}
             prefix="Vous vous souvenez de votre mot de passe ?"
             suffix="Retour à la connexion"
           />
@@ -42,7 +42,7 @@ export default async function ResetPasswordPage({ params, searchParams }: ResetP
         {token ? (
           <ResetPasswordForm locale={locale} token={token} />
         ) : (
-          <EmptyState actionHref={`/${locale}/mot-de-passe-oublie`} actionLabel="Demander un nouveau lien" title="Lien invalide" description="Le lien de reinitialisation est incomplet ou invalide." />
+          <EmptyState actionHref={`/mot-de-passe-oublie`} actionLabel="Demander un nouveau lien" title="Lien invalide" description="Le lien de reinitialisation est incomplet ou invalide." />
         )}
     </AuthLayout>
   )

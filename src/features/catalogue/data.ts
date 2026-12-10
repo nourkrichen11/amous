@@ -2,6 +2,7 @@ import { unstable_noStore as noStore } from 'next/cache'
 import type { Where } from 'payload'
 
 import type { Locale } from '@/i18n/config'
+import { toStorefrontPath } from '@/i18n/paths'
 import { STOREFRONT_REVALIDATE, STOREFRONT_TAGS, cacheByLocale, cacheBySlug, cacheWithKey } from '@/lib/cache/storefront'
 import { getPublicAddress, getPublicEmail, getPublicPhone, getPublicWhatsappNumber } from '@/lib/contact'
 import { getPayloadClient } from '@/lib/payload/getPayload'
@@ -434,7 +435,7 @@ export async function getSiteSettings(locale: Locale): Promise<SiteSettingsData>
           socialLinks:
             settings.socialLinks
               ?.filter((link): link is { label: string; url: string } => Boolean(link.label?.trim() && link.url && /^https:\/\/\S+$/i.test(link.url.trim())))
-              .map((link) => ({ label: link.label.trim(), url: link.url.trim() })) ?? [],
+              .map((link) => ({ label: link.label.trim(), url: toStorefrontPath(link.url) })) ?? [],
           whatsappNumber: getPublicWhatsappNumber(settings.whatsappNumber)
         }
       } catch {
@@ -488,7 +489,7 @@ export async function getHomepage(locale: Locale): Promise<HomepageData | null> 
               .filter((product): product is ProductItem => Boolean(product))
               .slice(0, 12) ?? [],
           heroCtaLabel: homepage.heroCtaLabel,
-          heroCtaUrl: homepage.heroCtaUrl,
+          heroCtaUrl: toStorefrontPath(homepage.heroCtaUrl),
           heroSubtitle: homepage.heroSubtitle,
           heroTitle: homepage.heroTitle
         }

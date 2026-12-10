@@ -44,11 +44,11 @@ export default async function CheckoutPage({ params, searchParams }: CheckoutPag
 
   return (
     <main className="container-page py-8" id="main-content">
-      <Breadcrumbs items={[{ href: `/${locale}/panier`, label: t(locale, 'cart.title') }, { label: t(locale, 'checkout.title') }]} locale={locale} />
+      <Breadcrumbs items={[{ href: `/panier`, label: t(locale, 'cart.title') }, { label: t(locale, 'checkout.title') }]} locale={locale} />
       <h1 className="mt-6 text-3xl font-bold">{t(locale, 'checkout.title')}</h1>
       {cart.items.length === 0 ? (
         <div className="mt-8">
-          <EmptyState actionHref={`/${locale}/boutique`} actionLabel={t(locale, 'navigation.shop')} title={t(locale, 'cart.empty')} />
+          <EmptyState actionHref={`/boutique`} actionLabel={t(locale, 'navigation.shop')} title={t(locale, 'cart.empty')} />
         </div>
       ) : (
         <>
@@ -59,10 +59,10 @@ export default async function CheckoutPage({ params, searchParams }: CheckoutPag
                 <p className="mt-1 text-sm text-[var(--color-text-muted)]">Vous pouvez continuer en tant qu&apos;invite ou vous connecter pour retrouver plus facilement vos commandes.</p>
               </div>
               <div className="flex flex-wrap gap-3">
-                <Link className="inline-flex min-h-[44px] items-center rounded-md border border-[var(--color-border)] px-4 text-sm font-semibold" href={`/${locale}/connexion?returnTo=${encodeURIComponent(`/${locale}/commande`)}`}>
+                <Link className="inline-flex min-h-[44px] items-center rounded-md border border-[var(--color-border)] px-4 text-sm font-semibold" href={`/connexion?returnTo=${encodeURIComponent(`/commande`)}`}>
                   Se connecter
                 </Link>
-                <Link className="inline-flex min-h-[44px] items-center rounded-md border border-[var(--color-border)] px-4 text-sm font-semibold" href={`/${locale}/inscription?returnTo=${encodeURIComponent(`/${locale}/commande`)}`}>
+                <Link className="inline-flex min-h-[44px] items-center rounded-md border border-[var(--color-border)] px-4 text-sm font-semibold" href={`/inscription?returnTo=${encodeURIComponent(`/commande`)}`}>
                   Creer un compte
                 </Link>
               </div>
@@ -196,7 +196,7 @@ export default async function CheckoutPage({ params, searchParams }: CheckoutPag
             <button className="mt-5 min-h-[var(--touch-target)] w-full rounded-md bg-[var(--color-primary)] px-4 font-semibold text-white" type="submit">
               {t(locale, 'checkout.placeOrder')}
             </button>
-            <Link className="mt-3 inline-flex min-h-[var(--touch-target)] w-full items-center justify-center rounded-md border border-[var(--color-border)] px-4 font-semibold" href={`/${locale}/panier`}>
+            <Link className="mt-3 inline-flex min-h-[var(--touch-target)] w-full items-center justify-center rounded-md border border-[var(--color-border)] px-4 font-semibold" href={`/panier`}>
               {t(locale, 'cart.title')}
             </Link>
           </aside>

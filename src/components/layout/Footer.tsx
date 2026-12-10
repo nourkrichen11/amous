@@ -55,13 +55,12 @@ export function Footer({ delivery, locale, logoUrl = '/logo2.jpg', settings }: F
   const primaryPhone = store.phones[0]
   const askHref = store.whatsappNumber ? `https://wa.me/${store.whatsappNumber}` : primaryPhone?.href
   const askLabel = store.whatsappNumber ? 'Poser une question sur WhatsApp' : primaryPhone ? `Poser une question par téléphone au ${primaryPhone.display}` : undefined
-  const home = `/${locale}`
 
   const shopLinks: FooterLink[] = [
-    { href: `${home}/boutique`, label: 'Tous les produits' },
-    { href: `${home}/nos-categories`, label: t(locale, 'navigation.categories') },
-    { href: `${home}/boutique?promotion=1`, label: 'Offres' },
-    { href: `${home}/marques`, label: t(locale, 'navigation.brands') }
+    { href: `/boutique`, label: 'Tous les produits' },
+    { href: `/nos-categories`, label: t(locale, 'navigation.categories') },
+    { href: `/boutique?promotion=1`, label: 'Offres' },
+    { href: `/marques`, label: t(locale, 'navigation.brands') }
   ]
   const helpLinks: FooterLink[] = [
     { href: '#faq-livraison', label: t(locale, 'footer.delivery') },
@@ -70,7 +69,7 @@ export function Footer({ delivery, locale, logoUrl = '/logo2.jpg', settings }: F
     { href: '#footer-contact', label: t(locale, 'navigation.contact') },
     { href: '#footer-store', label: 'Notre magasin' },
     { href: '#footer-faq', label: 'Questions fréquentes' },
-    { href: `${home}/mon-compte`, label: t(locale, 'navigation.account') }
+    { href: `/mon-compte`, label: t(locale, 'navigation.account') }
   ]
 
   return (
@@ -78,7 +77,7 @@ export function Footer({ delivery, locale, logoUrl = '/logo2.jpg', settings }: F
       <div className="container-wide grid gap-x-8 gap-y-9 py-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1.4fr)] lg:py-12 xl:gap-x-10">
         <section aria-labelledby="footer-store-title" className="scroll-mt-24" id="footer-store">
           <h2 className="sr-only" id="footer-store-title">Le magasin</h2>
-          <Link aria-label={`${store.legalName} — accueil`} className="relative inline-block h-[64px] w-[128px] overflow-hidden rounded-[var(--radius-sm)] align-top" href={home}>
+          <Link aria-label={`${store.legalName} — accueil`} className="relative inline-block h-[64px] w-[128px] overflow-hidden rounded-[var(--radius-sm)] align-top" href="/">
             <Image alt="" className="object-cover" fill sizes="128px" src={logoUrl} unoptimized />
           </Link>
           <p className={`mt-4 max-w-xs text-sm leading-relaxed ${mutedText}`}>{store.description}</p>

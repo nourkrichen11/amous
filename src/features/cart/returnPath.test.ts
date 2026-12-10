@@ -4,16 +4,16 @@ import { resolveCartReturnPath, withCartStatus } from './returnPath'
 
 describe('cart return path', () => {
   it('only accepts same-site paths', () => {
-    expect(resolveCartReturnPath('/fr/c/outillage?brand=bosch', '/fr/panier')).toBe('/fr/c/outillage?brand=bosch')
-    expect(resolveCartReturnPath('https://evil.example', '/fr/panier')).toBe('/fr/panier')
-    expect(resolveCartReturnPath('//evil.example', '/fr/panier')).toBe('/fr/panier')
-    expect(resolveCartReturnPath(String.raw`/\evil.example`, '/fr/panier')).toBe('/fr/panier')
-    expect(resolveCartReturnPath('', '/fr/panier')).toBe('/fr/panier')
+    expect(resolveCartReturnPath('/c/outillage?brand=bosch', '/panier')).toBe('/c/outillage?brand=bosch')
+    expect(resolveCartReturnPath('https://evil.example', '/panier')).toBe('/panier')
+    expect(resolveCartReturnPath('//evil.example', '/panier')).toBe('/panier')
+    expect(resolveCartReturnPath(String.raw`/\evil.example`, '/panier')).toBe('/panier')
+    expect(resolveCartReturnPath('', '/panier')).toBe('/panier')
   })
 
   it('appends the status to existing filters instead of corrupting them', () => {
-    expect(withCartStatus('/fr/c/outillage?brand=bosch&page=2', { cart: 'added' })).toBe('/fr/c/outillage?brand=bosch&page=2&cart=added')
-    expect(withCartStatus('/fr', { cart: 'added' })).toBe('/fr?cart=added')
-    expect(withCartStatus('/fr?cart=added', { cartError: 'out_of_stock' })).toBe('/fr?cartError=out_of_stock')
+    expect(withCartStatus('/c/outillage?brand=bosch&page=2', { cart: 'added' })).toBe('/c/outillage?brand=bosch&page=2&cart=added')
+    expect(withCartStatus('/', { cart: 'added' })).toBe('/?cart=added')
+    expect(withCartStatus('/?cart=added', { cartError: 'out_of_stock' })).toBe('/?cartError=out_of_stock')
   })
 })

@@ -15,11 +15,11 @@ type AccountOrdersPageProps = {
 export default async function AccountOrdersPage({ params }: AccountOrdersPageProps) {
   const { locale: rawLocale } = await params
   const locale = isLocale(rawLocale) ? rawLocale : 'fr'
-  const user = await requireCustomerUser(locale, `/${locale}/mon-compte/commandes`)
+  const user = await requireCustomerUser(locale, `/mon-compte/commandes`)
   const orders = await getCustomerOrders(user)
 
   return (
-    <AccountLayout currentPath={`/${locale}/mon-compte/commandes`} locale={locale} user={user}>
+    <AccountLayout currentPath={`/mon-compte/commandes`} locale={locale} user={user}>
       <div className="rounded-md border border-[var(--color-border)] bg-white p-5 shadow-[var(--shadow-subtle)]">
         <h2 className="text-xl font-semibold">Vos commandes</h2>
         <p className="mt-1 text-sm text-[var(--color-text-muted)]">Consultez l&apos;historique de vos commandes et leur statut.</p>
@@ -29,7 +29,7 @@ export default async function AccountOrdersPage({ params }: AccountOrdersPagePro
             {orders.map((order) => (
               <Link
                 className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[var(--color-border)] px-4 py-3 hover:border-[var(--color-primary)]"
-                href={`/${locale}/mon-compte/commandes/${order.orderNumber}`}
+                href={`/mon-compte/commandes/${order.orderNumber}`}
                 key={String(order.id)}
               >
                 <div>
@@ -44,7 +44,7 @@ export default async function AccountOrdersPage({ params }: AccountOrdersPagePro
           </div>
         ) : (
           <div className="mt-5">
-            <EmptyState actionHref={`/${locale}/boutique`} actionLabel="Decouvrir la boutique" title="Aucune commande" description="Vos prochaines commandes apparaitront ici." />
+            <EmptyState actionHref={`/boutique`} actionLabel="Decouvrir la boutique" title="Aucune commande" description="Vos prochaines commandes apparaitront ici." />
           </div>
         )}
       </div>

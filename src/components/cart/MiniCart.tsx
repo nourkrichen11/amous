@@ -85,7 +85,7 @@ export function MiniCart({ cart, locale }: MiniCartProps) {
                       <div className="flex gap-3">
                         <div className="h-16 w-16 flex-none rounded bg-slate-100" />
                         <div className="min-w-0 flex-1">
-                          <Link className="font-semibold hover:text-[var(--color-primary)]" href={`/${locale}/p/${item.productSlug}`}>
+                          <Link className="font-semibold hover:text-[var(--color-primary)]" href={`/p/${item.productSlug}`}>
                             {item.productName}
                           </Link>
                           <p className="text-xs text-[var(--color-text-muted)]">
@@ -112,10 +112,10 @@ export function MiniCart({ cart, locale }: MiniCartProps) {
                     <span>{formatTND(cart.total / 1000, locale)}</span>
                   </div>
                   <div className="mt-4 grid gap-2">
-                    <Link className="inline-flex min-h-[var(--touch-target)] items-center justify-center rounded-md border border-[var(--color-border)] px-4 font-semibold" href={`/${locale}/panier`}>
+                    <Link className="inline-flex min-h-[var(--touch-target)] items-center justify-center rounded-md border border-[var(--color-border)] px-4 font-semibold" href={`/panier`}>
                       {t(locale, 'cart.viewCart')}
                     </Link>
-                    <Link className="inline-flex min-h-[var(--touch-target)] items-center justify-center rounded-md bg-[var(--color-primary)] px-4 font-semibold text-white" href={`/${locale}/commande`}>
+                    <Link className="inline-flex min-h-[var(--touch-target)] items-center justify-center rounded-md bg-[var(--color-primary)] px-4 font-semibold text-white" href={`/commande`}>
                       {t(locale, 'checkout.title')}
                     </Link>
                   </div>

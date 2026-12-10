@@ -14,7 +14,7 @@ type BreadcrumbsProps = {
 }
 
 export function Breadcrumbs({ items, locale }: BreadcrumbsProps) {
-  const allItems = [{ href: `/${locale}`, label: t(locale, 'navigation.home') }, ...items]
+  const allItems = [{ href: `/`, label: t(locale, 'navigation.home') }, ...items]
 
   return (
     <nav aria-label="Breadcrumb" className="text-sm text-[var(--color-text-muted)]">

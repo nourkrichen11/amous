@@ -27,7 +27,7 @@ export default async function ForgotPasswordPage({ params, searchParams }: Forgo
     <AuthLayout
       footer={
         <AuthFooterLink
-          href={`/${locale}/connexion${returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : ''}`}
+          href={`/connexion${returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : ''}`}
           prefix="Vous vous souvenez de votre mot de passe ?"
           suffix="Retour à la connexion"
         />

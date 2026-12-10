@@ -13,7 +13,7 @@ type MainCategoriesSectionProps = {
 export function MainCategoriesSection({ categories, locale }: MainCategoriesSectionProps) {
   return (
     <HomepageSectionShell
-      actionHref={`/${locale}/nos-categories`}
+      actionHref={`/nos-categories`}
       actionLabel="Toutes les catégories"
       id="categories"
       subtitle="Trouvez rapidement tout ce dont vous avez besoin pour vos travaux."
@@ -28,7 +28,7 @@ export function MainCategoriesSection({ categories, locale }: MainCategoriesSect
           ))}
         </ul>
       ) : (
-        <EmptyState actionHref={`/${locale}/nos-categories`} actionLabel="Voir les catégories" description="Aucune catégorie n'est disponible pour le moment." title="Catégories à venir" />
+        <EmptyState actionHref={`/nos-categories`} actionLabel="Voir les catégories" description="Aucune catégorie n'est disponible pour le moment." title="Catégories à venir" />
       )}
     </HomepageSectionShell>
   )

@@ -20,8 +20,7 @@ export async function generateMetadata({ params }: BrandsPageProps): Promise<Met
 
   return {
     alternates: {
-      canonical: `/${locale}/marques`,
-      languages: { ar: '/ar/marques', fr: '/fr/marques' }
+      canonical: `/marques`
     },
     description,
     openGraph: { description, title },
@@ -38,8 +37,8 @@ export default async function BrandsPage({ params }: BrandsPageProps) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', item: `/${locale}`, name: t(locale, 'navigation.home'), position: 1 },
-      { '@type': 'ListItem', item: `/${locale}/marques`, name: title, position: 2 }
+      { '@type': 'ListItem', item: `/`, name: t(locale, 'navigation.home'), position: 1 },
+      { '@type': 'ListItem', item: `/marques`, name: title, position: 2 }
     ]
   }
 
@@ -77,7 +76,7 @@ export default async function BrandsPage({ params }: BrandsPageProps) {
               <p className="mt-1.5 text-sm text-[var(--color-text-muted)]">{t(locale, 'brands.emptyDescription')}</p>
               <Link
                 className="mt-5 inline-flex min-h-[var(--touch-target)] items-center rounded-[var(--radius-md)] bg-[var(--color-primary)] px-4 text-sm font-semibold text-white hover:bg-[#c70511]"
-                href={`/${locale}/boutique`}
+                href={`/boutique`}
               >
                 {t(locale, 'brands.browseShop')}
               </Link>

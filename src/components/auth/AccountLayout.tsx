@@ -15,7 +15,6 @@ const items = [
 export function AccountLayout({
   children,
   currentPath,
-  locale,
   user
 }: {
   children: ReactNode
@@ -37,7 +36,7 @@ export function AccountLayout({
           <nav aria-label="Navigation du compte">
             <ul className="grid gap-1">
               {items.map((item) => {
-                const href = `/${locale}${item.href}`
+                const href = `${item.href}`
                 const active = currentPath === href
 
                 return (
@@ -56,7 +55,7 @@ export function AccountLayout({
                 )
               })}
               <li className="pt-2">
-                <Link className="flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium hover:bg-slate-50" href={`/${locale}/deconnexion`}>
+                <Link className="flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium hover:bg-slate-50" href={`/deconnexion`}>
                   Se deconnecter
                 </Link>
               </li>

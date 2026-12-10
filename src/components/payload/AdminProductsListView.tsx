@@ -107,7 +107,7 @@ function activeLabel(active?: boolean | null) {
 }
 
 function productURL(product: ProductDoc) {
-  return product.slug ? `/fr/produits/${product.slug}` : null
+  return product.slug ? `/p/${product.slug}` : null
 }
 
 function filterOptions(result: unknown) {

@@ -13,7 +13,7 @@ type NewProductsSectionProps = {
 export function NewProductsSection({ locale, products }: NewProductsSectionProps) {
   return (
     <HomepageSectionShell
-      actionHref={`/${locale}/boutique?sort=new`}
+      actionHref={`/boutique?sort=new`}
       id="nouveautes"
       subtitle="Découvrez les derniers produits ajoutés à notre catalogue."
       title="Nouveautés"
@@ -21,7 +21,7 @@ export function NewProductsSection({ locale, products }: NewProductsSectionProps
       {products.length > 0 ? (
         <HomeProductGrid highlightAsNew locale={locale} products={products} />
       ) : (
-        <EmptyState actionHref={`/${locale}/boutique?sort=new`} actionLabel="Voir la boutique" description="Les derniers produits ajoutés apparaîtront ici." title="Aucune nouveauté disponible" />
+        <EmptyState actionHref={`/boutique?sort=new`} actionLabel="Voir la boutique" description="Les derniers produits ajoutés apparaîtront ici." title="Aucune nouveauté disponible" />
       )}
     </HomepageSectionShell>
   )

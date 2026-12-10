@@ -14,7 +14,7 @@ export function BrandCard({ brand, locale }: BrandCardProps) {
   return (
     <Link
       className="group flex h-full flex-col rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-3 shadow-[var(--shadow-subtle)] transition-[border-color,box-shadow] duration-200 hover:border-slate-300 hover:shadow-[var(--shadow-hover)] focus-visible:border-[var(--color-focus)] sm:p-4"
-      href={`/${locale}/marques/${encodeURIComponent(brand.slug)}`}
+      href={`/marques/${encodeURIComponent(brand.slug)}`}
     >
       <span className="flex h-24 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-image-well)] px-4 sm:h-28">
         <BrandLogo

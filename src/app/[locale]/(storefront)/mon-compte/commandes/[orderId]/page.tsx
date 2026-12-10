@@ -15,7 +15,7 @@ type AccountOrderDetailPageProps = {
 export default async function AccountOrderDetailPage({ params }: AccountOrderDetailPageProps) {
   const { locale: rawLocale, orderId } = await params
   const locale = isLocale(rawLocale) ? rawLocale : 'fr'
-  const user = await requireCustomerUser(locale, `/${locale}/mon-compte/commandes/${orderId}`)
+  const user = await requireCustomerUser(locale, `/mon-compte/commandes/${orderId}`)
   const order = await getCustomerOrderByNumber(user, orderId)
 
   if (!order) {
@@ -23,8 +23,8 @@ export default async function AccountOrderDetailPage({ params }: AccountOrderDet
   }
 
   return (
-    <AccountLayout currentPath={`/${locale}/mon-compte/commandes`} locale={locale} user={user}>
-      <Breadcrumbs items={[{ href: `/${locale}/mon-compte/commandes`, label: 'Commandes' }, { label: order.orderNumber }]} locale={locale} />
+    <AccountLayout currentPath={`/mon-compte/commandes`} locale={locale} user={user}>
+      <Breadcrumbs items={[{ href: `/mon-compte/commandes`, label: 'Commandes' }, { label: order.orderNumber }]} locale={locale} />
       <div className="rounded-md border border-[var(--color-border)] bg-white p-5 shadow-[var(--shadow-subtle)]">
         <h2 className="text-xl font-semibold">{order.orderNumber}</h2>
         <p className="mt-1 text-sm text-[var(--color-text-muted)]">

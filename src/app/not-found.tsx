@@ -9,7 +9,7 @@ export default function NotFound() {
         <p className="mt-3 text-[var(--color-text-muted)]">Cette page n’existe pas ou n’est plus disponible.</p>
         <Link
           className="mt-6 inline-flex min-h-[var(--touch-target)] items-center rounded-md bg-[var(--color-primary)] px-5 text-white"
-          href="/fr"
+          href="/"
         >
           Retour à l’accueil
         </Link>

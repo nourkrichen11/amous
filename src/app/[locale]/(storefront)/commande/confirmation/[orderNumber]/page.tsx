@@ -79,12 +79,12 @@ export default async function ConfirmationPage({ params, searchParams }: Confirm
   }
 
   const [settings, deliveryConfig] = await Promise.all([getSiteSettings(locale), getDeliveryConfig(locale)])
-  const whatsappText = encodeURIComponent(`${t(locale, 'order.supportMessage')} ${order.orderNumber}\n${getPublicSiteUrl()}/${locale}/commande/confirmation/${order.orderNumber}?token=${token}`)
+  const whatsappText = encodeURIComponent(`${t(locale, 'order.supportMessage')} ${order.orderNumber}\n${getPublicSiteUrl()}/commande/confirmation/${order.orderNumber}?token=${token}`)
   const whatsappHref = settings.whatsappNumber ? `https://wa.me/${settings.whatsappNumber}?text=${whatsappText}` : undefined
 
   return (
     <main className="container-page py-8" id="main-content">
-      <Breadcrumbs items={[{ href: `/${locale}/boutique`, label: t(locale, 'navigation.shop') }, { label: t(locale, 'order.confirmationTitle') }]} locale={locale} />
+      <Breadcrumbs items={[{ href: `/boutique`, label: t(locale, 'navigation.shop') }, { label: t(locale, 'order.confirmationTitle') }]} locale={locale} />
       <section className="mt-8 rounded-md border border-green-200 bg-green-50 p-6">
         <p className="text-sm font-semibold text-[var(--color-success)]">{t(locale, 'order.success')}</p>
         <h1 className="mt-2 text-3xl font-bold">{t(locale, 'order.confirmationTitle')}</h1>
@@ -185,7 +185,7 @@ export default async function ConfirmationPage({ params, searchParams }: Confirm
                 {t(locale, 'order.contactSupport')}
               </Link>
             ) : null}
-            <Link className="inline-flex min-h-[var(--touch-target)] items-center justify-center rounded-md border border-[var(--color-border)] px-4 font-semibold" href={`/${locale}/boutique`}>
+            <Link className="inline-flex min-h-[var(--touch-target)] items-center justify-center rounded-md border border-[var(--color-border)] px-4 font-semibold" href={`/boutique`}>
               {t(locale, 'cart.continueShopping')}
             </Link>
           </div>

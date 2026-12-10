@@ -39,7 +39,7 @@ export default async function SearchPage({ params, searchParams }: SearchPagePro
     <main className="container-page py-8" id="main-content">
       <Breadcrumbs items={[{ label: t(locale, 'search.title') }]} locale={locale} />
       <h1 className="mt-6 text-3xl font-bold">{query ? t(locale, 'search.resultsFor', { query }) : t(locale, 'search.title')}</h1>
-      <form action={`/${locale}/recherche`} className="mt-6 flex max-w-2xl gap-2">
+      <form action={`/recherche`} className="mt-6 flex max-w-2xl gap-2">
         <label className="sr-only" htmlFor="search-page-input">
           {t(locale, 'search.title')}
         </label>
@@ -60,7 +60,7 @@ export default async function SearchPage({ params, searchParams }: SearchPagePro
         {products.length > 0 ? (
           <ProductGrid locale={locale} products={products} />
         ) : (
-          <EmptyState actionHref={`/${locale}/boutique`} actionLabel={t(locale, 'navigation.shop')} title={query ? t(locale, 'search.empty') : t(locale, 'search.title')} />
+          <EmptyState actionHref={`/boutique`} actionLabel={t(locale, 'navigation.shop')} title={query ? t(locale, 'search.empty') : t(locale, 'search.title')} />
         )}
       </div>
     </main>

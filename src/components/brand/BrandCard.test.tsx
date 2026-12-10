@@ -21,7 +21,7 @@ describe('BrandCard', () => {
     render(<BrandCard brand={{ id: 1, name: 'Stanley', slug: 'stanley' }} locale="fr" />)
 
     const link = screen.getByRole('link', { name: /Stanley/ })
-    expect(link).toHaveAttribute('href', '/fr/marques/stanley')
+    expect(link).toHaveAttribute('href', '/marques/stanley')
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
   })
 
@@ -29,7 +29,7 @@ describe('BrandCard', () => {
     const { container } = render(<BrandCard brand={{ id: 2, logo: { id: 9, url: '/media/bosch.png' }, name: 'Bosch', slug: 'bosch' }} locale="ar" />)
 
     expect(container.querySelector('img')).toHaveAttribute('alt', '')
-    expect(screen.getByRole('link', { name: /Bosch/ })).toHaveAttribute('href', '/ar/marques/bosch')
+    expect(screen.getByRole('link', { name: /Bosch/ })).toHaveAttribute('href', '/marques/bosch')
     expect(screen.getByText('عرض المنتجات')).toBeInTheDocument()
   })
 })

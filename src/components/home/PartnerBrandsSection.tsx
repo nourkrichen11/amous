@@ -16,7 +16,7 @@ type PartnerBrandsSectionProps = {
 export function PartnerBrandsSection({ brands, locale }: PartnerBrandsSectionProps) {
   return (
     <HomepageSectionShell
-      actionHref={`/${locale}/marques`}
+      actionHref={`/marques`}
       actionLabel="Toutes les marques"
       id="marques"
       subtitle="Des marques reconnues pour leur qualité et leur fiabilité."
@@ -29,7 +29,7 @@ export function PartnerBrandsSection({ brands, locale }: PartnerBrandsSectionPro
               <Link
                 aria-label={`${brand.name} — ${t(locale, 'brands.viewProducts')}`}
                 className="group flex h-[76px] items-center justify-center rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white px-3 py-3 transition-[border-color,box-shadow] duration-200 hover:border-slate-300 hover:shadow-[var(--shadow-hover)] sm:h-[88px] sm:px-4"
-                href={`/${locale}/marques/${encodeURIComponent(brand.slug)}`}
+                href={`/marques/${encodeURIComponent(brand.slug)}`}
                 title={brand.name}
               >
                 {brand.logo?.url ? (
@@ -52,7 +52,7 @@ export function PartnerBrandsSection({ brands, locale }: PartnerBrandsSectionPro
           ))}
         </ul>
       ) : (
-        <EmptyState actionHref={`/${locale}/boutique`} actionLabel="Voir la boutique" description="Les marques partenaires seront affichées ici lorsqu'elles seront disponibles." title="Aucune marque disponible" />
+        <EmptyState actionHref={`/boutique`} actionLabel="Voir la boutique" description="Les marques partenaires seront affichées ici lorsqu'elles seront disponibles." title="Aucune marque disponible" />
       )}
     </HomepageSectionShell>
   )

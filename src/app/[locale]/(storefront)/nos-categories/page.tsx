@@ -4,7 +4,6 @@ import { CategoryCard } from '@/components/category/CategoryCard'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
 import { getCategoryOverview } from '@/features/catalogue/data'
 import { isLocale } from '@/i18n/config'
-import { resolveLocaleFromParams } from '@/lib/locale/resolveLocale'
 
 type CategoriesPageProps = {
   params: Promise<{ locale: string }>
@@ -18,15 +17,10 @@ const pageDescription =
 const metaDescription =
   'Découvrez toutes les catégories de produits AMOUS : outillage, quincaillerie, électricité, peinture, sécurité, jardinage et équipements professionnels.'
 
-export async function generateMetadata({ params }: CategoriesPageProps): Promise<Metadata> {
-  const locale = await resolveLocaleFromParams(params)
-
+export async function generateMetadata(): Promise<Metadata> {
   return {
     alternates: {
-      canonical: `/${locale}/nos-categories`,
-      languages: {
-        fr: '/fr/nos-categories'
-      }
+      canonical: `/nos-categories`
     },
     description: metaDescription,
     openGraph: {
@@ -46,8 +40,8 @@ export default async function CategoriesPage({ params }: CategoriesPageProps) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', item: `/${locale}`, name: 'Accueil', position: 1 },
-      { '@type': 'ListItem', item: `/${locale}/nos-categories`, name: pageTitle, position: 2 }
+      { '@type': 'ListItem', item: `/`, name: 'Accueil', position: 1 },
+      { '@type': 'ListItem', item: `/nos-categories`, name: pageTitle, position: 2 }
     ]
   }
 

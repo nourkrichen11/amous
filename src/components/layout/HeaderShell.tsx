@@ -24,14 +24,14 @@ type HeaderStateResponse = {
 }
 
 const frenchCaptureNavigation: HeaderNavItem[] = [
-  { id: 'home', label: 'Accueil', url: '/fr' },
-  { id: 'shop', label: 'Boutique', url: '/fr/boutique' },
-  { id: 'categories', isCategoryTrigger: true, label: 'Catégories', url: '/fr/nos-categories' },
-  { id: 'brands', label: 'Marques', url: '/fr/marques' },
-  { id: 'offers', label: 'Offres', url: '/fr/offres' },
-  { id: 'blog', label: 'Blog', url: '/fr/blog' },
-  { id: 'about', label: '\u00c0 propos', url: '/fr/a-propos' },
-  { id: 'contact', label: 'Contact', url: '/fr/contact' }
+  { id: 'home', label: 'Accueil', url: '/' },
+  { id: 'shop', label: 'Boutique', url: '/boutique' },
+  { id: 'categories', isCategoryTrigger: true, label: 'Catégories', url: '/nos-categories' },
+  { id: 'brands', label: 'Marques', url: '/marques' },
+  { id: 'offers', label: 'Offres', url: '/offres' },
+  { id: 'blog', label: 'Blog', url: '/blog' },
+  { id: 'about', label: '\u00c0 propos', url: '/a-propos' },
+  { id: 'contact', label: 'Contact', url: '/contact' }
 ]
 
 const activeRouteAliases: Record<string, string[]> = {
@@ -71,12 +71,12 @@ function getActiveNavItemId(pathname: string, items: HeaderNavItem[]) {
   )?.id
 }
 
-function HeaderLogo({ locale, logoUrl, siteLabel }: { locale: Locale; logoUrl?: string; siteLabel: string }) {
+function HeaderLogo({ logoUrl, siteLabel }: { logoUrl?: string; siteLabel: string }) {
   return (
     <Link
       aria-label={siteLabel}
       className="inline-flex min-h-[52px] items-center rounded-sm text-[var(--color-text)]"
-      href={`/${locale}`}
+      href={`/`}
     >
       {logoUrl ? (
         <span className="relative block h-[52px] w-[112px] shrink-0 overflow-hidden rounded-lg bg-[var(--color-secondary)] p-3">
@@ -135,7 +135,7 @@ function HeaderIconButton({
 }
 
 export function HeaderShell({ data, locale }: HeaderShellProps) {
-  const pathname = usePathname() || `/${locale}`
+  const pathname = usePathname() || `/`
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [compact, setCompact] = useState(false)
   const [cartCount, setCartCount] = useState(0)
@@ -152,7 +152,7 @@ export function HeaderShell({ data, locale }: HeaderShellProps) {
     [data.navigationItems, locale]
   )
   const activeNavId = useMemo(() => getActiveNavItemId(pathname, desktopNav), [desktopNav, pathname])
-  const accountHref = currentUser ? `/${locale}/mon-compte` : `/${locale}/connexion`
+  const accountHref = currentUser ? `/mon-compte` : `/connexion`
   const accountText = currentUser ? 'Mon compte' : locale === 'fr' ? 'Se connecter' : t(locale, 'navigation.account')
 
   useEffect(() => {
@@ -265,17 +265,17 @@ export function HeaderShell({ data, locale }: HeaderShellProps) {
             >
               <Menu aria-hidden="true" size={22} />
             </button>
-            <HeaderLogo locale={locale} logoUrl={logoUrl} siteLabel="Amous" />
+            <HeaderLogo logoUrl={logoUrl} siteLabel="Amous" />
             {data.showCart ? (
               <div className="md:hidden">
-                <HeaderIconButton badge={cartCount} href={`/${locale}/panier`} label={t(locale, 'navigation.cart')}>
+                <HeaderIconButton badge={cartCount} href={`/panier`} label={t(locale, 'navigation.cart')}>
                   <ShoppingCart aria-hidden="true" size={20} />
                 </HeaderIconButton>
               </div>
             ) : null}
           </div>
 
-          <form action={`/${locale}/recherche`} className="hidden md:block">
+          <form action={`/recherche`} className="hidden md:block">
             <label className="sr-only" htmlFor="header-search-desktop">
               {t(locale, 'navigation.search')}
             </label>
@@ -308,14 +308,14 @@ export function HeaderShell({ data, locale }: HeaderShellProps) {
               </HeaderIconButton>
             ) : null}
             {data.showCart ? (
-              <HeaderIconButton badge={cartCount} href={`/${locale}/panier`} label={t(locale, 'navigation.cart')}>
+              <HeaderIconButton badge={cartCount} href={`/panier`} label={t(locale, 'navigation.cart')}>
                 <ShoppingCart aria-hidden="true" size={31} strokeWidth={2} />
               </HeaderIconButton>
             ) : null}
           </div>
         </div>
 
-        <form action={`/${locale}/recherche`} className="mt-3 md:hidden">
+        <form action={`/recherche`} className="mt-3 md:hidden">
           <label className="sr-only" htmlFor="header-search-mobile">
             {t(locale, 'navigation.search')}
           </label>
@@ -380,7 +380,7 @@ export function HeaderShell({ data, locale }: HeaderShellProps) {
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border)] px-4 py-4">
-              <HeaderLogo locale={locale} logoUrl={logoUrl} siteLabel="Amous" />
+              <HeaderLogo logoUrl={logoUrl} siteLabel="Amous" />
               <button
                 aria-label={t(locale, 'common.close')}
                 className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-sm border border-[var(--color-border)]"

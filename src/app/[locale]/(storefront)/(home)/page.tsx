@@ -23,8 +23,7 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
 
   return {
     alternates: {
-      canonical: `/${locale}`,
-      languages: { ar: '/ar', fr: '/fr' }
+      canonical: `/`
     },
     description: metadata.description,
     title: metadata.title

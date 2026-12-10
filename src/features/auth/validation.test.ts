@@ -24,8 +24,8 @@ describe('auth validation', () => {
   })
 
   it('accepts only safe internal return URLs', () => {
-    expect(isValidReturnTo('/fr/mon-compte')).toBe(true)
-    expect(isValidReturnTo('/fr/commande')).toBe(true)
+    expect(isValidReturnTo('/mon-compte')).toBe(true)
+    expect(isValidReturnTo('/commande')).toBe(true)
     expect(isValidReturnTo('https://amous.tn/fr/mon-compte')).toBe(false)
     expect(isValidReturnTo('//evil.example')).toBe(false)
     expect(isValidReturnTo('/admin')).toBe(false)
@@ -43,7 +43,7 @@ describe('auth validation', () => {
           role: 'admin'
         },
         'fr',
-        '/fr/commande'
+        '/commande'
       )
     ).toBe('/admin')
   })
@@ -62,7 +62,7 @@ describe('auth validation', () => {
         'fr',
         'https://evil.example'
       )
-    ).toBe('/fr/mon-compte')
+    ).toBe('/mon-compte')
   })
 
   it('builds public registration data with the customer role only', () => {

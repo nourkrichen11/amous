@@ -21,14 +21,10 @@ type ShopPageProps = {
 
 export const dynamic = 'force-dynamic'
 
-export async function generateMetadata({ params }: ShopPageProps): Promise<Metadata> {
-  const { locale: rawLocale } = await params
-  const locale = isLocale(rawLocale) ? rawLocale : 'fr'
-
+export async function generateMetadata(): Promise<Metadata> {
   return {
     alternates: {
-      canonical: `/${locale}/boutique`,
-      languages: { ar: '/ar/boutique', fr: '/fr/boutique' }
+      canonical: `/boutique`
     },
     description: 'Découvrez tous les produits, outils et équipements AMOUS pour vos travaux professionnels et vos projets.',
     title: 'Boutique | AMOUS Quincaillerie'
@@ -48,7 +44,7 @@ const SHOP_DEFAULT_PAGE_SIZE = 12
 export default async function ShopPage({ params, searchParams }: ShopPageProps) {
   const { locale: rawLocale } = await params
   const locale = isLocale(rawLocale) ? rawLocale : 'fr'
-  const path = `/${locale}/boutique`
+  const path = `/boutique`
   const rawParams = normalizeSearchParams(await searchParams)
   const resolvedParams = withoutTransientParams(rawParams)
   const [categories, brands] = await Promise.all([getAllParentCategories(locale), getBrands(locale)])

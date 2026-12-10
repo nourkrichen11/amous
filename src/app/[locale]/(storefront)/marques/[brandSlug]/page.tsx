@@ -52,8 +52,7 @@ export async function generateMetadata({ params }: BrandPageProps): Promise<Meta
 
   return {
     alternates: {
-      canonical: `/${locale}/marques/${brand.slug}`,
-      languages: { ar: `/ar/marques/${brand.slug}`, fr: `/fr/marques/${brand.slug}` }
+      canonical: `/marques/${brand.slug}`
     },
     description,
     openGraph: {
@@ -141,8 +140,8 @@ async function BrandListing({ brand, brandTotal, facets, listingParams, locale, 
     results = (
       <NoResults
         actions={[
-          { href: `/${locale}/boutique`, label: t(locale, 'brands.browseShop'), primary: true },
-          { href: `/${locale}/marques`, label: t(locale, 'brands.allBrands') }
+          { href: `/boutique`, label: t(locale, 'brands.browseShop'), primary: true },
+          { href: `/marques`, label: t(locale, 'brands.allBrands') }
         ]}
         description={t(locale, 'brands.noProductsDescription', { name: brand.name })}
         title={t(locale, 'brands.noProductsTitle')}
@@ -225,7 +224,7 @@ export default async function BrandPage({ params, searchParams }: BrandPageProps
     notFound()
   }
 
-  const path = `/${locale}/marques/${brand.slug}`
+  const path = `/marques/${brand.slug}`
   const rawParams = normalizeSearchParams(await searchParams)
   // The brand comes from the path and stays fixed: a `brand` query param is dropped, so it
   // can neither widen nor change the scope, and every derived link (sort, pages, chips,
@@ -235,13 +234,13 @@ export default async function BrandPage({ params, searchParams }: BrandPageProps
   const brandTotal = facets.stock.in_stock + facets.stock.low_stock + facets.stock.out_of_stock
   const directoryLabel = t(locale, 'brands.title')
 
-  const breadcrumbs = [{ href: `/${locale}/marques`, label: directoryLabel }, { label: brand.name }]
+  const breadcrumbs = [{ href: `/marques`, label: directoryLabel }, { label: brand.name }]
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', item: `/${locale}`, name: t(locale, 'navigation.home'), position: 1 },
-      { '@type': 'ListItem', item: `/${locale}/marques`, name: directoryLabel, position: 2 },
+      { '@type': 'ListItem', item: `/`, name: t(locale, 'navigation.home'), position: 1 },
+      { '@type': 'ListItem', item: `/marques`, name: directoryLabel, position: 2 },
       { '@type': 'ListItem', item: path, name: brand.name, position: 3 }
     ]
   }

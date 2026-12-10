@@ -19,7 +19,7 @@ export function HomeProductGrid({ highlightAsNew = false, limit = 8, locale, pro
     <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:gap-5 xl:grid-cols-4" role="list">
       {products.slice(0, limit).map((product) => (
         <li className="min-w-0" key={String(product.id)}>
-          <ProductCard headingLevel="h3" highlightAsNew={highlightAsNew} locale={locale} product={product} sourcePath={`/${locale}`} />
+          <ProductCard headingLevel="h3" highlightAsNew={highlightAsNew} locale={locale} product={product} sourcePath={`/`} />
         </li>
       ))}
     </ul>

@@ -11,10 +11,10 @@ type AccountAddressesPageProps = {
 export default async function AccountAddressesPage({ params }: AccountAddressesPageProps) {
   const { locale: rawLocale } = await params
   const locale = isLocale(rawLocale) ? rawLocale : 'fr'
-  const user = await requireCustomerUser(locale, `/${locale}/mon-compte/adresses`)
+  const user = await requireCustomerUser(locale, `/mon-compte/adresses`)
 
   return (
-    <AccountLayout currentPath={`/${locale}/mon-compte/adresses`} locale={locale} user={user}>
+    <AccountLayout currentPath={`/mon-compte/adresses`} locale={locale} user={user}>
       <div className="grid gap-6">
         {user.addresses.length > 0 ? (
           <div className="grid gap-4">

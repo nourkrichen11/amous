@@ -18,7 +18,7 @@ vi.mock('next/image', () => ({
 }))
 
 const pathnameState = {
-  value: '/fr'
+  value: '/'
 }
 
 vi.mock('next/navigation', () => ({
@@ -28,9 +28,9 @@ vi.mock('next/navigation', () => ({
 const baseHeader: HeaderData = {
   announcementText: 'Livraison rapide',
   navigationItems: [
-    { id: 'home', label: 'Accueil', url: '/fr' },
-    { id: 'shop', label: 'Boutique', url: '/fr/boutique' },
-    { id: 'categories', isCategoryTrigger: true, label: 'Catégories', url: '/fr/nos-categories' }
+    { id: 'home', label: 'Accueil', url: '/' },
+    { id: 'shop', label: 'Boutique', url: '/boutique' },
+    { id: 'categories', isCategoryTrigger: true, label: 'Catégories', url: '/nos-categories' }
   ],
   searchPlaceholder: 'Rechercher un produit, une marque ou une référence...',
   showAccount: true,
@@ -41,7 +41,7 @@ const baseHeader: HeaderData = {
 
 describe('HeaderShell', () => {
   beforeEach(() => {
-    pathnameState.value = '/fr/boutique'
+    pathnameState.value = '/boutique'
     vi.stubGlobal(
       'fetch',
       vi.fn(async () =>
@@ -65,7 +65,7 @@ describe('HeaderShell', () => {
     expect(screen.getAllByRole('link', { name: 'Boutique' })[0]).toHaveAttribute('aria-current', 'page')
     expect(screen.getAllByRole('link', { name: 'Accueil' })[0]).not.toHaveAttribute('aria-current')
     expect(screen.getAllByRole('link', { name: 'Marques' })[0]).not.toHaveAttribute('aria-current')
-    expect(screen.getAllByRole('link', { name: /Catégories/ })[0]).toHaveAttribute('href', '/fr/nos-categories')
+    expect(screen.getAllByRole('link', { name: /Catégories/ })[0]).toHaveAttribute('href', '/nos-categories')
     expect(screen.getAllByRole('link', { name: 'Panier' })[0]).toBeInTheDocument()
   })
 
@@ -84,15 +84,15 @@ describe('HeaderShell', () => {
   })
 
   it('uses the RTL drawer side for Arabic', () => {
-    pathnameState.value = '/ar'
+    pathnameState.value = '/'
 
     render(
       <HeaderShell
         data={{
           ...baseHeader,
           navigationItems: [
-            { id: 'home', label: 'الرئيسية', url: '/ar' },
-            { id: 'shop', label: 'المتجر', url: '/ar/boutique' }
+            { id: 'home', label: 'الرئيسية', url: '/' },
+            { id: 'shop', label: 'المتجر', url: '/boutique' }
           ],
           searchPlaceholder: 'ابحث عن منتج أو علامة تجارية أو مرجع...'
         }}

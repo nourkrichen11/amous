@@ -2,7 +2,7 @@ import { revalidateTag, unstable_cache } from 'next/cache'
 
 import type { Locale } from '@/i18n/config'
 
-const STOREFRONT_CACHE_VERSION = 'v2'
+const STOREFRONT_CACHE_VERSION = 'v3'
 
 export const STOREFRONT_TAGS = {
   brands: 'brands',
@@ -48,5 +48,16 @@ export function cacheBySlug<T>(
 export async function revalidateStorefrontTags(tags: string[]) {
   const uniqueTags = [...new Set(tags)]
 
-  await Promise.all(uniqueTags.map((tag) => revalidateTag(tag, 'max')))
+  try {
+    await Promise.all(uniqueTags.map((tag) => revalidateTag(tag, 'max')))
+  } catch (error) {
+    // Outside a Next.js server (CLI scripts: seed, catalogue import) there is
+    // no cache store to invalidate; the storefront caches then expire on
+    // their own (STOREFRONT_REVALIDATE, at most 1h). Anything else rethrows.
+    if (error instanceof Error && error.message.includes('static generation store missing')) {
+      return
+    }
+
+    throw error
+  }
 }

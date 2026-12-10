@@ -49,7 +49,8 @@
     "whatsappInquiry": "استفسار عبر واتساب",
     "featured": "مختار",
     "new": "جديد",
-    "promotion": "عرض"
+    "promotion": "عرض",
+    "unavailableHint": "هذا المنتج غير متوفر حالياً. تواصل معنا لمعرفة موعد التوفر أو بديل مناسب."
   },
   "search": {
     "title": "البحث",

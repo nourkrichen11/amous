@@ -39,7 +39,7 @@ export default async function CartPage({ params }: CartPageProps) {
       </div>
       {cart.items.length === 0 ? (
         <div className="mt-8">
-          <EmptyState actionHref={`/${locale}/boutique`} actionLabel={t(locale, 'navigation.shop')} description={t(locale, 'cart.emptyDescription')} title={t(locale, 'cart.empty')} />
+          <EmptyState actionHref={`/boutique`} actionLabel={t(locale, 'navigation.shop')} description={t(locale, 'cart.emptyDescription')} title={t(locale, 'cart.empty')} />
         </div>
       ) : (
         <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
@@ -59,7 +59,7 @@ export default async function CartPage({ params }: CartPageProps) {
                 <div className="grid gap-4 sm:grid-cols-[5rem_1fr_auto]">
                   <div className="h-20 rounded bg-slate-100" />
                   <div>
-                    <Link className="font-semibold hover:text-[var(--color-primary)]" href={`/${locale}/p/${item.productSlug}`}>
+                    <Link className="font-semibold hover:text-[var(--color-primary)]" href={`/p/${item.productSlug}`}>
                       {item.productName}
                     </Link>
                     <p className="mt-1 text-sm text-[var(--color-text-muted)]">
@@ -115,10 +115,10 @@ export default async function CartPage({ params }: CartPageProps) {
             </dl>
             <p className="mt-3 text-sm text-[var(--color-text-muted)]">{t(locale, 'cart.deliveryAtCheckout')}</p>
             <div className="mt-5 grid gap-2">
-              <Link className="inline-flex min-h-[var(--touch-target)] items-center justify-center rounded-md bg-[var(--color-primary)] px-4 font-semibold text-white" href={`/${locale}/commande`}>
+              <Link className="inline-flex min-h-[var(--touch-target)] items-center justify-center rounded-md bg-[var(--color-primary)] px-4 font-semibold text-white" href={`/commande`}>
                 {t(locale, 'cart.checkout')}
               </Link>
-              <Link className="inline-flex min-h-[var(--touch-target)] items-center justify-center rounded-md border border-[var(--color-border)] px-4 font-semibold" href={`/${locale}/boutique`}>
+              <Link className="inline-flex min-h-[var(--touch-target)] items-center justify-center rounded-md border border-[var(--color-border)] px-4 font-semibold" href={`/boutique`}>
                 {t(locale, 'cart.continueShopping')}
               </Link>
               <form action={clearCartAction}>

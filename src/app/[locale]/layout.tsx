@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 
-import { getDirection, isLocale, locales, type Locale } from '@/i18n/config'
+import { getDirection, siteLocale, type Locale } from '@/i18n/config'
 import { getSiteSettings } from '@/features/catalogue/data'
 import { resolveLocaleFromParams } from '@/lib/locale/resolveLocale'
 
@@ -11,10 +11,11 @@ type LocaleLayoutProps = {
   params: Promise<{ locale: string }>
 }
 
-// Declaring the locales lets Next.js treat pages under [locale] as static/ISR
+// Declaring the locale lets Next.js treat pages under [locale] as static/ISR
 // (honouring their `revalidate` exports) instead of rendering every request.
+// Only French is served; any other segment 404s (see LocaleLayout).
 export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }))
+  return [{ locale: siteLocale }]
 }
 
 export async function generateMetadata({ params }: LocaleLayoutProps): Promise<Metadata> {
@@ -23,11 +24,7 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
 
   return {
     alternates: {
-      canonical: `/${locale}`,
-      languages: {
-        ar: '/ar',
-        fr: '/fr'
-      }
+      canonical: `/`
     },
     description: settings.defaultSeoDescription || 'Amous, boutique de quincaillerie et bricolage.',
     title: {
@@ -40,7 +37,7 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
 export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {
   const locale = await resolveLocaleFromParams(params)
 
-  if (!isLocale(locale)) {
+  if (locale !== siteLocale) {
     notFound()
   }
 

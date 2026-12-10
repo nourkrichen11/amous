@@ -38,7 +38,7 @@ function mapUserSummary(user: Record<string, unknown>): AuthUserSummary {
   }
 }
 
-function resolveReturnTo(locale: Locale, returnTo?: string | null, fallback = `/${locale}/mon-compte`) {
+function resolveReturnTo(locale: Locale, returnTo?: string | null, fallback = `/mon-compte`) {
   return isValidReturnTo(returnTo) ? String(returnTo) : fallback
 }
 
@@ -314,7 +314,7 @@ export async function requestPasswordReset(input: { email: string; locale: Local
     })
 
     if (token) {
-      const resetUrl = `${getPublicSiteUrl()}/${input.locale}/reinitialiser-mot-de-passe?token=${token}`
+      const resetUrl = `${getPublicSiteUrl()}/reinitialiser-mot-de-passe?token=${token}`
       // Never let email delivery failure change the response, and never log
       // the token itself — only that a send attempt failed.
       await sendPasswordResetEmail({ locale: input.locale, resetUrl, to: normalizeEmail(parsed.data.email) }).catch((error) => {
@@ -330,7 +330,7 @@ export async function requestPasswordReset(input: { email: string; locale: Local
   }
 }
 
-export async function resetPassword(input: { password: string; passwordConfirmation: string; token: string }, locale: Locale): Promise<AuthResult> {
+export async function resetPassword(input: { password: string; passwordConfirmation: string; token: string }, _locale: Locale): Promise<AuthResult> {
   const parsed = resetPasswordSchema.safeParse(input)
 
   if (!parsed.success) {
@@ -379,7 +379,7 @@ export async function resetPassword(input: { password: string; passwordConfirmat
 
     return {
       ok: true,
-      redirectTo: `/${locale}/connexion?status=password-reset-success`
+      redirectTo: `/connexion?status=password-reset-success`
     }
   } catch {
     return {

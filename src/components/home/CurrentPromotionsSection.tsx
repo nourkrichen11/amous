@@ -20,7 +20,7 @@ export function CurrentPromotionsSection({ locale, products }: CurrentPromotions
   }
 
   return (
-    <HomepageSectionShell actionHref={`/${locale}/boutique?promotion=1`} id="promotions" title="Promotions du moment">
+    <HomepageSectionShell actionHref={`/boutique?promotion=1`} id="promotions" title="Promotions du moment">
       <div className={`grid gap-4 ${products.length > 1 ? 'lg:grid-cols-2' : ''}`}>
         {products.slice(0, 2).map((product) => {
           const image = product.images[0]
@@ -30,7 +30,7 @@ export function CurrentPromotionsSection({ locale, products }: CurrentPromotions
           return (
             <Link
               className="group overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-subtle)] transition-[border-color,box-shadow] duration-200 hover:border-slate-300 hover:shadow-[var(--shadow-hover)]"
-              href={`/${locale}/p/${product.slug}`}
+              href={`/p/${product.slug}`}
               key={String(product.id)}
             >
               <div className="grid min-h-[260px] md:grid-cols-[1.2fr_0.8fr]">

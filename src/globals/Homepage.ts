@@ -23,7 +23,7 @@ export const Homepage: GlobalConfig = {
     { name: 'heroSubtitle', type: 'textarea', localized: true },
     { name: 'heroImage', type: 'upload', relationTo: 'media' },
     { name: 'heroCtaLabel', type: 'text', localized: true },
-    { name: 'heroCtaUrl', type: 'text', defaultValue: '/fr/boutique' },
+    { name: 'heroCtaUrl', type: 'text', defaultValue: '/boutique' },
     {
       name: 'featuredCategories',
       type: 'relationship',

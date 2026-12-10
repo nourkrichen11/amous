@@ -1,19 +1,19 @@
 import type { MetadataRoute } from 'next'
 
 import { getBrands, getCategories, getProducts } from '@/features/catalogue/data'
-import { locales } from '@/i18n/config'
+import { siteLocale } from '@/i18n/config'
 import { getPublicSiteUrl } from '@/lib/env'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getPublicSiteUrl()
   const entries: MetadataRoute.Sitemap = []
 
-  for (const locale of locales) {
+  for (const locale of [siteLocale]) {
     entries.push(
-      { changeFrequency: 'daily', priority: 1, url: `${siteUrl}/${locale}` },
-      { changeFrequency: 'daily', priority: 0.9, url: `${siteUrl}/${locale}/boutique` },
-      { changeFrequency: 'weekly', priority: 0.85, url: `${siteUrl}/${locale}/nos-categories` },
-      { changeFrequency: 'weekly', priority: 0.8, url: `${siteUrl}/${locale}/marques` }
+      { changeFrequency: 'daily', priority: 1, url: `${siteUrl}/` },
+      { changeFrequency: 'daily', priority: 0.9, url: `${siteUrl}/boutique` },
+      { changeFrequency: 'weekly', priority: 0.85, url: `${siteUrl}/nos-categories` },
+      { changeFrequency: 'weekly', priority: 0.8, url: `${siteUrl}/marques` }
     )
 
     const [categories, products, brands] = await Promise.all([
@@ -27,7 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       entries.push({
         changeFrequency: 'weekly',
         priority: 0.7,
-        url: `${siteUrl}/${locale}/marques/${encodeURIComponent(brand.slug)}`
+        url: `${siteUrl}/marques/${encodeURIComponent(brand.slug)}`
       })
     })
 
@@ -35,7 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       entries.push({
         changeFrequency: 'weekly',
         priority: 0.8,
-        url: `${siteUrl}/${locale}/c/${category.slug}`
+        url: `${siteUrl}/c/${category.slug}`
       })
     })
 
@@ -43,7 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       entries.push({
         changeFrequency: 'weekly',
         priority: 0.7,
-        url: `${siteUrl}/${locale}/p/${product.slug}`
+        url: `${siteUrl}/p/${product.slug}`
       })
     })
   }

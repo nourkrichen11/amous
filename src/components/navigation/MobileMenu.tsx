@@ -34,7 +34,7 @@ export function MobileMenu({ categories, locale }: MobileMenuProps) {
             className="ms-auto flex h-full w-[min(88vw,24rem)] flex-col bg-[var(--color-surface)] p-4 shadow-lg"
           >
             <div className="flex items-center justify-between gap-4">
-              <Link className="text-xl font-bold" href={`/${locale}`} onClick={() => setOpen(false)}>
+              <Link className="text-xl font-bold" href={`/`} onClick={() => setOpen(false)}>
                 Amous
               </Link>
               <button
@@ -47,10 +47,10 @@ export function MobileMenu({ categories, locale }: MobileMenuProps) {
               </button>
             </div>
             <nav className="mt-6 grid gap-2">
-              <Link className="rounded-md px-3 py-3 hover:bg-slate-100" href={`/${locale}`} onClick={() => setOpen(false)}>
+              <Link className="rounded-md px-3 py-3 hover:bg-slate-100" href={`/`} onClick={() => setOpen(false)}>
                 {t(locale, 'navigation.home')}
               </Link>
-              <Link className="rounded-md px-3 py-3 hover:bg-slate-100" href={`/${locale}/boutique`} onClick={() => setOpen(false)}>
+              <Link className="rounded-md px-3 py-3 hover:bg-slate-100" href={`/boutique`} onClick={() => setOpen(false)}>
                 {t(locale, 'navigation.shop')}
               </Link>
               <div className="mt-4 border-t border-[var(--color-border)] pt-4">
@@ -59,7 +59,7 @@ export function MobileMenu({ categories, locale }: MobileMenuProps) {
                   {categories.map((category) => (
                     <Link
                       className="rounded-md px-3 py-3 hover:bg-slate-100"
-                      href={`/${locale}/c/${category.slug}`}
+                      href={`/c/${category.slug}`}
                       key={String(category.id)}
                       onClick={() => setOpen(false)}
                     >

@@ -10,10 +10,10 @@ type AccountSecurityPageProps = {
 export default async function AccountSecurityPage({ params }: AccountSecurityPageProps) {
   const { locale: rawLocale } = await params
   const locale = isLocale(rawLocale) ? rawLocale : 'fr'
-  const user = await requireCustomerUser(locale, `/${locale}/mon-compte/securite`)
+  const user = await requireCustomerUser(locale, `/mon-compte/securite`)
 
   return (
-    <AccountLayout currentPath={`/${locale}/mon-compte/securite`} locale={locale} user={user}>
+    <AccountLayout currentPath={`/mon-compte/securite`} locale={locale} user={user}>
       <div className="rounded-md border border-[var(--color-border)] bg-white p-5 shadow-[var(--shadow-subtle)]">
         <h2 className="text-xl font-semibold">Securite</h2>
         <p className="mt-1 text-sm text-[var(--color-text-muted)]">Changez votre mot de passe et protegez l&apos;acces a votre compte.</p>

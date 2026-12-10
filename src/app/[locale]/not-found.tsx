@@ -13,7 +13,7 @@ export default function LocaleNotFound() {
         <p className="mt-3 text-[var(--color-text-muted)]">{t(locale, 'catalogue.empty')}</p>
         <Link
           className="mt-6 inline-flex min-h-[var(--touch-target)] items-center rounded-md bg-[var(--color-primary)] px-5 text-white"
-          href={`/${locale}`}
+          href={`/`}
         >
           {t(locale, 'navigation.home')}
         </Link>

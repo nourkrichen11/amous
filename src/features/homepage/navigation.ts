@@ -16,7 +16,7 @@ function pathOf(url: string) {
  * (no query/hash) is rewritten, so the separate Boutique link, `/boutique?…` links and any
  * custom navigation are preserved.
  */
-export function upgradeLegacyBrandsLink(item: HeaderNavItem, locale: Locale): HeaderNavItem {
+export function upgradeLegacyBrandsLink(item: HeaderNavItem, _locale: Locale): HeaderNavItem {
   const label = item.label.trim().toLocaleLowerCase('fr')
   const url = item.url.trim()
   const isShopRoot = !/[?#]/.test(url) && /^(\/(fr|ar))?\/boutique$/.test(pathOf(url))
@@ -25,5 +25,5 @@ export function upgradeLegacyBrandsLink(item: HeaderNavItem, locale: Locale): He
     return item
   }
 
-  return { ...item, id: 'brands', url: `/${locale}/marques` }
+  return { ...item, id: 'brands', url: `/marques` }
 }

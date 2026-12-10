@@ -28,7 +28,7 @@ export function LoginForm({ locale, returnTo }: { locale: Locale; returnTo?: str
         </label>
         <Link
           className="text-sm font-medium text-[#0756C9] underline-offset-4 hover:underline"
-          href={`/${locale}/mot-de-passe-oublie${returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : ''}`}
+          href={`/mot-de-passe-oublie${returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : ''}`}
         >
           Mot de passe oublié ?
         </Link>

@@ -6,6 +6,8 @@ import { cn } from '@/lib/utils/cn'
 type ProductImageProps = {
   className?: string
   image?: MediaItem
+  /** Padding/extra classes on the <img>; defaults to a light inset. */
+  imageClassName?: string
   name: string
   priority?: boolean
   sizes?: string
@@ -34,13 +36,15 @@ export function ProductImageFallback({ className, name }: ProductImageFallbackPr
   )
 }
 
-export function ProductImage({ className, image, name, priority, sizes = '(max-width: 767px) 50vw, (max-width: 1279px) 33vw, 320px' }: ProductImageProps) {
+export function ProductImage({ className, image, imageClassName, name, priority, sizes = '(max-width: 767px) 50vw, (max-width: 1279px) 33vw, 320px' }: ProductImageProps) {
   return (
-    <div className={cn('aspect-[var(--product-image-ratio)] overflow-hidden rounded-[var(--radius-md)] bg-[var(--color-image-well)]', className)}>
+    <div className={cn('relative aspect-[var(--product-image-ratio)] overflow-hidden rounded-[var(--radius-md)] bg-white', className)}>
       {image?.url ? (
         <Image
           alt={image.alt || name}
-          className="h-full w-full object-contain p-3 transition-transform duration-200 group-hover:scale-[1.03] sm:p-4"
+          // mix-blend-multiply melts the white studio background of supplier
+          // photos into the card instead of showing a white box on grey.
+          className={cn('h-full w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.04]', imageClassName ?? 'p-2 sm:p-3')}
           height={image.height || 480}
           priority={priority}
           sizes={sizes}

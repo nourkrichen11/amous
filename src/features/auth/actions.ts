@@ -3,6 +3,8 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
+import { routePath } from '@/i18n/paths'
+
 import type { Locale } from '@/i18n/config'
 import { getClientIp } from '@/lib/security/getClientIp'
 import { checkRateLimit } from '@/lib/security/rateLimit'
@@ -54,7 +56,7 @@ export async function loginAction(_: AuthFormState, formData: FormData): Promise
     }
   }
 
-  redirect(result.redirectTo || `/${locale}/mon-compte`)
+  redirect(result.redirectTo || `/mon-compte`)
 }
 
 export async function registerAction(_: AuthFormState, formData: FormData): Promise<AuthFormState> {
@@ -83,7 +85,7 @@ export async function registerAction(_: AuthFormState, formData: FormData): Prom
     }
   }
 
-  redirect(`${result.redirectTo || `/${locale}/mon-compte`}?status=registered`)
+  redirect(`${result.redirectTo || `/mon-compte`}?status=registered`)
 }
 
 export async function forgotPasswordAction(_: AuthFormState, formData: FormData): Promise<AuthFormState> {
@@ -130,12 +132,12 @@ export async function resetPasswordAction(_: AuthFormState, formData: FormData):
     }
   }
 
-  redirect(result.redirectTo || `/${locale}/connexion`)
+  redirect(result.redirectTo || `/connexion`)
 }
 
 export async function updateProfileAction(_: AuthFormState, formData: FormData): Promise<AuthFormState> {
   const locale = asLocale(getValue(formData, 'locale'))
-  const user = await requireCustomerUser(locale, `/${locale}/mon-compte/profil`)
+  const user = await requireCustomerUser(locale, `/mon-compte/profil`)
   const result = await updateOwnProfile(user, {
     email: getValue(formData, 'email'),
     firstName: getValue(formData, 'firstName'),
@@ -150,8 +152,8 @@ export async function updateProfileAction(_: AuthFormState, formData: FormData):
     }
   }
 
-  revalidatePath(`/${locale}/mon-compte`)
-  revalidatePath(`/${locale}/mon-compte/profil`)
+  revalidatePath(routePath(`/mon-compte`))
+  revalidatePath(routePath(`/mon-compte/profil`))
 
   return {
     message: 'Votre profil a ete mis a jour.',
@@ -161,7 +163,7 @@ export async function updateProfileAction(_: AuthFormState, formData: FormData):
 
 export async function changePasswordAction(_: AuthFormState, formData: FormData): Promise<AuthFormState> {
   const locale = asLocale(getValue(formData, 'locale'))
-  const user = await requireCustomerUser(locale, `/${locale}/mon-compte/securite`)
+  const user = await requireCustomerUser(locale, `/mon-compte/securite`)
 
   if (checkRateLimit('change-password', String(user.id)).allowed === false) {
     return { message: RATE_LIMIT_MESSAGE }
@@ -188,7 +190,7 @@ export async function changePasswordAction(_: AuthFormState, formData: FormData)
 
 export async function saveAddressAction(_: AuthFormState, formData: FormData): Promise<AuthFormState> {
   const locale = asLocale(getValue(formData, 'locale'))
-  const user = await requireCustomerUser(locale, `/${locale}/mon-compte/adresses`)
+  const user = await requireCustomerUser(locale, `/mon-compte/adresses`)
   const result = await saveAddress({
     addressLine1: getValue(formData, 'addressLine1'),
     addressLine2: getValue(formData, 'addressLine2') || undefined,
@@ -212,8 +214,8 @@ export async function saveAddressAction(_: AuthFormState, formData: FormData): P
     }
   }
 
-  revalidatePath(`/${locale}/mon-compte`)
-  revalidatePath(`/${locale}/mon-compte/adresses`)
+  revalidatePath(routePath(`/mon-compte`))
+  revalidatePath(routePath(`/mon-compte/adresses`))
 
   return {
     message: 'Adresse enregistree avec succes.',
@@ -223,7 +225,7 @@ export async function saveAddressAction(_: AuthFormState, formData: FormData): P
 
 export async function deleteAddressAction(formData: FormData) {
   const locale = asLocale(getValue(formData, 'locale'))
-  const user = await requireCustomerUser(locale, `/${locale}/mon-compte/adresses`)
+  const user = await requireCustomerUser(locale, `/mon-compte/adresses`)
   const addressId = getValue(formData, 'addressId')
 
   if (addressId) {
@@ -233,16 +235,16 @@ export async function deleteAddressAction(formData: FormData) {
     })
   }
 
-  revalidatePath(`/${locale}/mon-compte`)
-  revalidatePath(`/${locale}/mon-compte/adresses`)
+  revalidatePath(routePath(`/mon-compte`))
+  revalidatePath(routePath(`/mon-compte/adresses`))
 }
 
-export async function logoutAction(locale: Locale) {
+export async function logoutAction(_locale: Locale) {
   await logoutCurrentUser()
-  redirect(`/${locale}?status=logged-out`)
+  redirect(`/?status=logged-out`)
 }
 
-export async function getAuthenticatedCheckoutPrefill(locale: Locale) {
+export async function getAuthenticatedCheckoutPrefill(_locale: Locale) {
   const user = await getCurrentUser()
 
   if (!user || user.role !== 'customer') {
@@ -260,6 +262,6 @@ export async function getAuthenticatedCheckoutPrefill(locale: Locale) {
     lastName: defaultAddress?.lastName || user.lastName,
     phone: defaultAddress?.phone || user.phone || '',
     postalCode: defaultAddress?.postalCode || '',
-    returnToLogin: `/${locale}/commande`
+    returnToLogin: `/commande`
   }
 }

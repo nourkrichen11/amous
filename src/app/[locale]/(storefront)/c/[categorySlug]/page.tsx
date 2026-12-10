@@ -46,11 +46,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
 
   return {
     alternates: {
-      canonical: `/${locale}/c/${category.slug}`,
-      languages: {
-        ar: `/ar/c/${category.slug}`,
-        fr: `/fr/c/${category.slug}`
-      }
+      canonical: `/c/${category.slug}`
     },
     description: category.seo?.metaDescription || category.shortDescription,
     openGraph: {
@@ -97,7 +93,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
     notFound()
   }
 
-  const path = `/${locale}/c/${category.slug}`
+  const path = `/c/${category.slug}`
   const rawParams = normalizeSearchParams(await searchParams)
   const listingParams = withoutTransientParams(rawParams)
   const subcategories = await getActiveSubcategories(locale, category.id)
@@ -143,8 +139,8 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
   }
 
   const breadcrumbs = [
-    { href: `/${locale}/nos-categories`, label: 'Nos catégories' },
-    ...(category.parent ? [{ href: `/${locale}/c/${category.parent.slug}`, label: category.parent.name }] : []),
+    { href: `/nos-categories`, label: 'Nos catégories' },
+    ...(category.parent ? [{ href: `/c/${category.parent.slug}`, label: category.parent.name }] : []),
     { label: category.name }
   ]
 
@@ -152,7 +148,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', item: `/${locale}`, name: t(locale, 'navigation.home'), position: 1 },
+      { '@type': 'ListItem', item: `/`, name: t(locale, 'navigation.home'), position: 1 },
       ...breadcrumbs.map((item, index) => ({
         '@type': 'ListItem',
         item: item.href ?? path,
@@ -195,8 +191,8 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
     results = (
       <NoResults
         actions={[
-          { href: `/${locale}/boutique`, label: 'Voir la boutique', primary: true },
-          { href: `/${locale}/nos-categories`, label: 'Toutes les catégories' }
+          { href: `/boutique`, label: 'Voir la boutique', primary: true },
+          { href: `/nos-categories`, label: 'Toutes les catégories' }
         ]}
         description="Aucun produit n’est encore disponible dans cette catégorie."
         title="Bientôt disponible"

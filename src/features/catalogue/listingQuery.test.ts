@@ -64,22 +64,22 @@ describe('active filters', () => {
       { name: 'Stanley', slug: 'stanley' }
     ],
     params,
-    path: '/fr/c/quincaillerie',
+    path: '/c/quincaillerie',
     subcategories: [{ name: 'Visserie', slug: 'visserie' }]
   })
 
   it('lists each selected filter with a link that removes only that filter', () => {
     expect(filters.map((filter) => filter.label)).toEqual(['« vis »', 'Visserie', 'Bosch', 'Stanley', 'En stock', '10 DT – 50 DT'])
     const bosch = filters.find((filter) => filter.key === 'brand-bosch')
-    expect(bosch?.href).toBe('/fr/c/quincaillerie?brand=stanley&limit=32&maxPrice=50&minPrice=10&q=vis&sort=name&stock=in_stock&sub=visserie')
+    expect(bosch?.href).toBe('/c/quincaillerie?brand=stanley&limit=32&maxPrice=50&minPrice=10&q=vis&sort=name&stock=in_stock&sub=visserie')
   })
 
   it('orders an inverted price range in the chip label', () => {
-    const [price] = getActiveFilters({ brands: [], params: { maxPrice: '1', minPrice: '200' }, path: '/fr/c/x' })
+    const [price] = getActiveFilters({ brands: [], params: { maxPrice: '1', minPrice: '200' }, path: '/c/x' })
     expect(price.label).toBe('1 DT – 200 DT')
   })
 
   it('clears filters and search but keeps display preferences', () => {
-    expect(getClearFiltersHref('/fr/c/quincaillerie', params)).toBe('/fr/c/quincaillerie?sort=name&limit=32')
+    expect(getClearFiltersHref('/c/quincaillerie', params)).toBe('/c/quincaillerie?sort=name&limit=32')
   })
 })

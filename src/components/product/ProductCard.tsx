@@ -24,7 +24,7 @@ const badgeBase = 'inline-flex h-6 items-center rounded-[var(--radius-sm)] px-2 
 
 export function ProductCard({ headingLevel = 'h2', highlightAsNew = false, layout = 'grid', locale, product, sourcePath }: ProductCardProps) {
   const isList = layout === 'list'
-  const productHref = `/${locale}/p/${product.slug}`
+  const productHref = `/p/${product.slug}`
   const discountPercent = getDiscountPercent(product)
   const hasDiscount = discountPercent > 0
   const isNew = Boolean(product.newProduct || highlightAsNew)
@@ -72,7 +72,7 @@ export function ProductCard({ headingLevel = 'h2', highlightAsNew = false, layou
         </Heading>
 
         <p className="mt-1 truncate text-xs text-[var(--color-text-muted)]">
-          {t(locale, 'product.sku')} <span dir="ltr">{product.sku}</span>
+          {t(locale, 'product.sku')} <span dir="ltr">{product.manufacturerReference || product.sku}</span>
         </p>
 
         {isList && product.shortDescription ? <p className="mt-3 line-clamp-2 text-sm leading-6 text-[var(--color-text-muted)]">{product.shortDescription}</p> : null}
@@ -108,7 +108,7 @@ export function ProductCard({ headingLevel = 'h2', highlightAsNew = false, layou
                 className="mt-3 grid"
                 locale={locale}
                 product={product}
-                sourcePath={sourcePath || `/${locale}/boutique`}
+                sourcePath={sourcePath || `/boutique`}
               />
             )}
           </div>

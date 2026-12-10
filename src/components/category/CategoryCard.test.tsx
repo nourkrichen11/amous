@@ -33,7 +33,7 @@ describe('CategoryCard', () => {
   it('renders the French content, image alt text, and action label', () => {
     render(<CategoryCard category={category} locale="fr" variant="detailed" />)
 
-    expect(screen.getByRole('link', { name: /Outillage à main/i })).toHaveAttribute('href', '/fr/c/outillage-a-main')
+    expect(screen.getByRole('link', { name: /Outillage à main/i })).toHaveAttribute('href', '/c/outillage-a-main')
     expect(screen.getByText('Outillage à main')).toBeInTheDocument()
     expect(screen.getByText(/Marteaux, tournevis/)).toBeInTheDocument()
     expect(screen.getByText('Découvrir')).toBeInTheDocument()

@@ -13,7 +13,7 @@ type BestSellingProductsSectionProps = {
 export function BestSellingProductsSection({ locale, products }: BestSellingProductsSectionProps) {
   return (
     <HomepageSectionShell
-      actionHref={`/${locale}/boutique`}
+      actionHref={`/boutique`}
       id="meilleures-ventes"
       subtitle="Les produits les plus appréciés par nos clients."
       title="Meilleures ventes"
@@ -21,7 +21,7 @@ export function BestSellingProductsSection({ locale, products }: BestSellingProd
       {products.length > 0 ? (
         <HomeProductGrid locale={locale} products={products} />
       ) : (
-        <EmptyState actionHref={`/${locale}/boutique`} actionLabel="Voir la boutique" description="Les meilleures ventes apparaîtront ici dès qu'elles seront disponibles." title="Aucun produit mis en avant" />
+        <EmptyState actionHref={`/boutique`} actionLabel="Voir la boutique" description="Les meilleures ventes apparaîtront ici dès qu'elles seront disponibles." title="Aucun produit mis en avant" />
       )}
     </HomepageSectionShell>
   )

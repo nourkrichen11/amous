@@ -27,14 +27,14 @@ export default async function RegisterPage({ params, searchParams }: RegisterPag
   const currentUser = await getCurrentUser()
 
   if (currentUser?.role === 'customer') {
-    redirect(`/${locale}/mon-compte`)
+    redirect(`/mon-compte`)
   }
 
   return (
     <AuthLayout
       footer={
         <AuthFooterLink
-          href={`/${locale}/connexion${returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : ''}`}
+          href={`/connexion${returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : ''}`}
           prefix="Vous avez déjà un compte ?"
           suffix="Se connecter"
         />

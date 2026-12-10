@@ -33,7 +33,7 @@ export function CartStatusNotice({ locale, params }: CartStatusNoticeProps) {
       <CartUpdatedSignal />
       {issue ? <CircleAlert aria-hidden="true" className="shrink-0" size={18} /> : <CheckCircle2 aria-hidden="true" className="shrink-0" size={18} />}
       <p className="min-w-0 flex-1 font-medium">{issue ? t(locale, `cart.issue.${issue}` as TranslationKey) : 'Produit ajouté au panier.'}</p>
-      <Link className="font-semibold underline underline-offset-2" href={`/${locale}/panier`}>
+      <Link className="font-semibold underline underline-offset-2" href={`/panier`}>
         {t(locale, 'cart.viewCart')}
       </Link>
     </div>

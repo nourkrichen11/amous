@@ -28,7 +28,7 @@ export default async function LoginPage({ params, searchParams }: LoginPageProps
   const currentUser = await getCurrentUser()
 
   if (currentUser?.role === 'customer') {
-    redirect(`/${locale}/mon-compte`)
+    redirect(`/mon-compte`)
   }
 
   if (currentUser?.role === 'admin') {
@@ -39,7 +39,7 @@ export default async function LoginPage({ params, searchParams }: LoginPageProps
     <AuthLayout
       footer={
         <AuthFooterLink
-          href={`/${locale}/inscription${returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : ''}`}
+          href={`/inscription${returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : ''}`}
           prefix="Vous n’avez pas encore de compte ?"
           suffix="Créer un compte"
         />
