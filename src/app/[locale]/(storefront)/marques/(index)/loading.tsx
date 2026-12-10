@@ -2,16 +2,24 @@ import { Skeleton } from '@/components/ui/Skeleton'
 
 export default function BrandsLoading() {
   return (
-    <main className="bg-[var(--color-background)] py-5 sm:py-6 lg:pb-8 lg:pt-10">
-      <div className="container-catalog">
-        <Skeleton className="h-4 w-40" />
-        <Skeleton className="mt-4 h-10 w-64" />
-        <Skeleton className="mt-3 h-5 w-full max-w-2xl" />
-        <div aria-busy="true" className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6" role="status">
-          {Array.from({ length: 10 }).map((_, index) => (
-            <Skeleton className="h-[164px] rounded-[var(--radius-lg)]" key={index} />
-          ))}
+    <main className="bg-[var(--color-background)] pb-8 lg:pb-12">
+      <div className="border-b border-[var(--color-border)] bg-white">
+        <div className="container-catalog pb-6 pt-4 sm:pb-8 sm:pt-5 lg:pb-10">
+          <Skeleton className="h-4 w-40" />
+          <Skeleton className="mt-7 h-3 w-28" />
+          <Skeleton className="mt-3 h-10 w-64" />
+          <Skeleton className="mt-3 h-5 w-full max-w-2xl" />
+          <div className="mt-5 flex gap-3">
+            <Skeleton className="h-9 w-28 rounded-full" />
+            <Skeleton className="h-9 w-32 rounded-full" />
+            <Skeleton className="h-9 w-32 rounded-full" />
+          </div>
         </div>
+      </div>
+      <div aria-busy="true" className="container-catalog mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-8 lg:grid-cols-3 lg:gap-5" role="status">
+        {Array.from({ length: 6 }).map((_, index) => (
+          <Skeleton className="h-[300px] rounded-[var(--radius-lg)]" key={index} />
+        ))}
       </div>
     </main>
   )

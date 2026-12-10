@@ -195,6 +195,15 @@
     "firstPage": "العودة إلى الصفحة الأولى",
     "allBrands": "كل العلامات",
     "brandMetaTitle": "منتجات {name}",
-    "brandMetaDescription": "اكتشف منتجات {name} المتوفّرة لدى أموس: الأسعار والتوفّر والتوصيل في تونس."
+    "brandMetaDescription": "اكتشف منتجات {name} المتوفّرة لدى أموس: الأسعار والتوفّر والتوصيل في تونس.",
+    "eyebrow": "كتالوج أموس",
+    "mainCategories": "الأقسام الرئيسية",
+    "letterNav": "الوصول السريع حسب الحرف",
+    "letterGroup": "العلامات التي تبدأ بحرف {letter}",
+    "ctaTitle": "لم تجد ما تبحث عنه؟",
+    "ctaDescription": "تصفّح جميع أقسامنا أو اكتشف المتجر بالكامل.",
+    "ctaCategories": "عرض الأقسام",
+    "productsIn": "{category}: {count} منتج",
+    "visitBrand": "عرض صفحة {name}"
   }
 }

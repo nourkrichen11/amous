@@ -195,6 +195,15 @@
     "firstPage": "Revenir à la première page",
     "allBrands": "Toutes les marques",
     "brandMetaTitle": "Produits {name}",
-    "brandMetaDescription": "Découvrez les produits {name} disponibles chez AMOUS : prix, disponibilité et livraison en Tunisie."
+    "brandMetaDescription": "Découvrez les produits {name} disponibles chez AMOUS : prix, disponibilité et livraison en Tunisie.",
+    "eyebrow": "Catalogue AMOUS",
+    "mainCategories": "Univers principaux",
+    "letterNav": "Accès rapide par lettre",
+    "letterGroup": "Marques commençant par {letter}",
+    "ctaTitle": "Vous ne trouvez pas ce que vous cherchez ?",
+    "ctaDescription": "Parcourez toutes nos catégories ou explorez l’ensemble de la boutique.",
+    "ctaCategories": "Voir les catégories",
+    "productsIn": "{category} : {count} produits",
+    "visitBrand": "Voir la page {name}"
   }
 }

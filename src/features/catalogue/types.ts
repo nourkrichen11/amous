@@ -51,6 +51,12 @@ export type BrandItem = {
   }
 }
 
+/** Brand as listed on the /marques directory: published product count and main categories. */
+export type BrandDirectoryItem = BrandItem & {
+  productCount: number
+  topCategories: Array<{ name: string; productCount: number; slug: string }>
+}
+
 export type ProductAttribute = {
   label: string
   value: string

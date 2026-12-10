@@ -8,6 +8,7 @@ import { getPublicAddress, getPublicEmail, getPublicPhone, getPublicWhatsappNumb
 import { getPayloadClient } from '@/lib/payload/getPayload'
 
 import type {
+  BrandDirectoryItem,
   BrandItem,
   CategoryItem,
   HomepageData,
@@ -784,6 +785,92 @@ export async function getBrands(locale: Locale): Promise<BrandItem[]> {
     {
       revalidate: STOREFRONT_REVALIDATE.brands,
       tags: [STOREFRONT_TAGS.brands]
+    }
+  )
+}
+
+/**
+ * Active brands for the /marques directory, each with its published product count and its
+ * main top-level categories (sub-categories roll up to their parent).
+ */
+export async function getBrandDirectory(locale: Locale): Promise<BrandDirectoryItem[]> {
+  return cacheByLocale(
+    'brand-directory',
+    locale,
+    async () => {
+      try {
+        const payload = await getPayloadClient()
+        const [brands, productsResult, categoriesResult] = await Promise.all([
+          getBrands(locale),
+          payload.find({
+            collection: 'products',
+            depth: 0,
+            locale,
+            pagination: false,
+            select: { brand: true, category: true },
+            where: { and: [PUBLISHED_PRODUCT, { brand: { exists: true } }] }
+          }),
+          payload.find({
+            collection: 'categories',
+            depth: 0,
+            draft: false,
+            limit: 500,
+            locale,
+            select: { active: true, name: true, parent: true, slug: true },
+            where: { active: { equals: true } }
+          })
+        ])
+
+        type CategoryRow = { id: ID; name?: string; parent?: ID | { id: ID } | null; slug?: string }
+        const categories = new Map<string, CategoryRow>()
+        ;(categoriesResult.docs as CategoryRow[]).forEach((category) => categories.set(String(category.id), category))
+
+        const topLevelOf = (categoryId: ID): CategoryRow | undefined => {
+          let current = categories.get(String(categoryId))
+          for (let depth = 0; current && depth < 5; depth += 1) {
+            const parentId = typeof current.parent === 'object' && current.parent ? current.parent.id : current.parent
+            if (parentId === undefined || parentId === null) return current
+            const parent = categories.get(String(parentId))
+            if (!parent) return current
+            current = parent
+          }
+          return current
+        }
+
+        const stats = new Map<string, { categories: Map<string, number>; count: number }>()
+        type Row = { brand?: ID | { id: ID } | null; category?: ID | { id: ID } | null }
+        ;(productsResult.docs as Row[]).forEach((doc) => {
+          const brandId = typeof doc.brand === 'object' && doc.brand ? doc.brand.id : doc.brand
+          if (brandId === undefined || brandId === null) return
+          const entry = stats.get(String(brandId)) ?? { categories: new Map<string, number>(), count: 0 }
+          entry.count += 1
+          const categoryId = typeof doc.category === 'object' && doc.category ? doc.category.id : doc.category
+          const topLevel = categoryId !== undefined && categoryId !== null ? topLevelOf(categoryId) : undefined
+          if (topLevel) {
+            entry.categories.set(String(topLevel.id), (entry.categories.get(String(topLevel.id)) ?? 0) + 1)
+          }
+          stats.set(String(brandId), entry)
+        })
+
+        return brands.map((brand) => {
+          const entry = stats.get(String(brand.id))
+          const topCategories = [...(entry?.categories ?? new Map<string, number>()).entries()]
+            .map(([id, productCount]) => ({ category: categories.get(id), productCount }))
+            .filter((item): item is { category: CategoryRow & { name: string; slug: string }; productCount: number } =>
+              Boolean(item.category?.name && item.category?.slug)
+            )
+            .sort((a, b) => b.productCount - a.productCount)
+            .map(({ category, productCount }) => ({ name: category.name, productCount, slug: category.slug }))
+
+          return { ...brand, productCount: entry?.count ?? 0, topCategories }
+        })
+      } catch {
+        return []
+      }
+    },
+    {
+      revalidate: STOREFRONT_REVALIDATE.brands,
+      tags: [STOREFRONT_TAGS.brands, STOREFRONT_TAGS.products, STOREFRONT_TAGS.categories]
     }
   )
 }

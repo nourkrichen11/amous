@@ -125,16 +125,19 @@ const categories: SeedCategory[] = [
 ]
 
 const brands: SeedBrand[] = [
-  { descriptionAr: 'أدوات موثوقة للأعمال اليومية.', descriptionFr: 'Outils fiables pour les travaux quotidiens.', featured: true, name: 'Bosch', slug: 'bosch' },
-  { descriptionAr: 'حلول عملية للورش والمنازل.', descriptionFr: 'Solutions pratiques pour ateliers et maisons.', featured: true, name: 'Stanley', slug: 'stanley' },
-  { descriptionAr: 'دهانات وتشطيبات عالية الجودة.', descriptionFr: 'Peintures et finitions de qualité.', featured: true, name: 'Astral', slug: 'astral' },
-  { descriptionAr: 'مستلزمات احترافية للسباكة.', descriptionFr: 'Équipements fiables pour la plomberie.', featured: true, name: 'Sopal', slug: 'sopal' }
+  {
+    descriptionAr: 'أدوات يدوية وكهربائية احترافية للورش والبناء والاستعمال المنزلي.',
+    descriptionFr: 'Outillage à main et électroportatif professionnel pour l’atelier, le chantier et la maison.',
+    featured: true,
+    name: 'TOTAL',
+    slug: 'total'
+  }
 ]
 
 const products: SeedProduct[] = [
   {
     attributes: [{ labelAr: 'الوزن', labelFr: 'Poids', unit: 'g', valueAr: '500', valueFr: '500' }],
-    brand: 'stanley',
+    brand: 'total',
     category: 'outillage-a-main',
     featured: true,
     fullAr: 'مطرقة متعددة الاستخدامات للمنازل والورش.',
@@ -151,7 +154,7 @@ const products: SeedProduct[] = [
     unit: 'piece'
   },
   {
-    brand: 'stanley',
+    brand: 'total',
     category: 'outillage-a-main',
     fullAr: 'مفك مسطح للاستخدامات الكهربائية والميكانيكية الخفيفة.',
     fullFr: 'Tournevis plat pour les usages électriques et mécaniques légers.',
@@ -168,13 +171,13 @@ const products: SeedProduct[] = [
   },
   {
     attributes: [{ labelAr: 'الطاقة', labelFr: 'Puissance', unit: 'W', valueAr: '650', valueFr: '650' }],
-    brand: 'bosch',
+    brand: 'total',
     category: 'outillage-electroportatif',
     featured: true,
     fullAr: 'مثقاب كهربائي مناسب للخشب والمعدن والجدران الخفيفة.',
     fullFr: 'Perceuse électrique adaptée au bois, au métal et aux murs légers.',
-    nameAr: 'مثقاب بوش 650 واط',
-    nameFr: 'Perceuse Bosch 650 W',
+    nameAr: 'مثقاب 650 واط',
+    nameFr: 'Perceuse 650 W',
     newProduct: true,
     previousPrice: 189000,
     price: 169000,
@@ -182,13 +185,13 @@ const products: SeedProduct[] = [
     shortAr: 'مثقاب قوي للاستخدام المنزلي.',
     shortFr: 'Perceuse puissante pour usage domestique.',
     sku: 'AM-BOS-650',
-    slug: 'perceuse-bosch-650w',
+    slug: 'perceuse-650w',
     stockQuantity: 14,
     stockStatus: 'in_stock',
     unit: 'piece'
   },
   {
-    brand: 'bosch',
+    brand: 'total',
     category: 'outillage-electroportatif',
     fullAr: 'قرص قطع قطر 115 مم للمعادن.',
     fullFr: 'Disque de coupe 115 mm pour métaux.',
@@ -204,7 +207,7 @@ const products: SeedProduct[] = [
     unit: 'piece'
   },
   {
-    brand: 'astral',
+    brand: 'total',
     category: 'peinture',
     featured: true,
     fullAr: 'دهان أبيض داخلي بسعة 5 لتر.',
@@ -223,7 +226,7 @@ const products: SeedProduct[] = [
     unit: 'litre'
   },
   {
-    brand: 'astral',
+    brand: 'total',
     category: 'peinture',
     fullAr: 'رولة دهان للجدران والأسقف.',
     fullFr: 'Rouleau de peinture pour murs et plafonds.',
@@ -239,7 +242,7 @@ const products: SeedProduct[] = [
     unit: 'piece'
   },
   {
-    brand: 'sopal',
+    brand: 'total',
     category: 'plomberie',
     fullAr: 'أنبوب مرن يباع بالمتر.',
     fullFr: 'Tuyau flexible vendu au mètre.',
@@ -257,7 +260,7 @@ const products: SeedProduct[] = [
     unit: 'metre'
   },
   {
-    brand: 'sopal',
+    brand: 'total',
     category: 'plomberie',
     fullAr: 'علبة وصلات نحاسية للصيانة.',
     fullFr: 'Boîte de raccords en laiton pour maintenance.',
@@ -273,7 +276,7 @@ const products: SeedProduct[] = [
     unit: 'box'
   },
   {
-    brand: 'bosch',
+    brand: 'total',
     category: 'electricite',
     fullAr: 'مصباح LED اقتصادي.',
     fullFr: 'Ampoule LED économique.',
@@ -290,7 +293,7 @@ const products: SeedProduct[] = [
     unit: 'piece'
   },
   {
-    brand: 'stanley',
+    brand: 'total',
     category: 'electricite',
     fullAr: 'شريط عازل للاستعمالات الكهربائية.',
     fullFr: 'Ruban isolant pour usages électriques.',
@@ -307,7 +310,7 @@ const products: SeedProduct[] = [
   },
   {
     attributes: [{ labelAr: 'المقاس', labelFr: 'Dimension', valueAr: '6x40', valueFr: '6x40' }],
-    brand: 'stanley',
+    brand: 'total',
     category: 'visserie-et-fixation',
     fullAr: 'علبة براغي مقاومة للصدأ.',
     fullFr: 'Boîte de vis inox résistantes à la corrosion.',
@@ -323,7 +326,7 @@ const products: SeedProduct[] = [
     unit: 'box'
   },
   {
-    brand: 'stanley',
+    brand: 'total',
     category: 'visserie-et-fixation',
     fullAr: 'علبة مقابض ومثبتات متنوعة.',
     fullFr: 'Pack de chevilles et fixations assorties.',
