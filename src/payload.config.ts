@@ -1,6 +1,5 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
-import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { config as loadEnv } from 'dotenv'
 import path from 'node:path'
 import { buildConfig } from 'payload'
@@ -102,16 +101,6 @@ export default buildConfig({
       { code: 'ar', label: 'العربية', rtl: true }
     ]
   },
-  plugins: [
-    vercelBlobStorage({
-      collections: {
-        media: {
-          disablePayloadAccessControl: true
-        }
-      },
-      token: env.BLOB_READ_WRITE_TOKEN
-    })
-  ],
   secret: env.PAYLOAD_SECRET,
   serverURL: env.NEXT_PUBLIC_SITE_URL,
   sharp,

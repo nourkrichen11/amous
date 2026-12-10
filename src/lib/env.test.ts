@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-const ENV_KEYS = ['BLOB_READ_WRITE_TOKEN', 'DATABASE_URI', 'NEXT_PUBLIC_SITE_URL', 'PAYLOAD_SECRET', 'SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASSWORD', 'SMTP_FROM'] as const
+const ENV_KEYS = ['MEDIA_DIR', 'DATABASE_URI', 'NEXT_PUBLIC_SITE_URL', 'PAYLOAD_SECRET', 'SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASSWORD', 'SMTP_FROM'] as const
 
 function snapshotEnv() {
   return Object.fromEntries(ENV_KEYS.map((key) => [key, process.env[key]]))
@@ -47,7 +47,7 @@ describe('getServerEnv', () => {
       vi.stubEnv('NODE_ENV', 'production')
       process.env.DATABASE_URI = 'postgres://test'
       process.env.PAYLOAD_SECRET = 'a'.repeat(20)
-      process.env.BLOB_READ_WRITE_TOKEN = 'blob-token'
+      process.env.MEDIA_DIR = '/srv/amous/shared/media'
       delete process.env.SMTP_HOST
       delete process.env.SMTP_PORT
       delete process.env.SMTP_USER
@@ -72,10 +72,10 @@ describe('getServerEnv', () => {
       process.env.SMTP_USER = 'user'
       process.env.SMTP_PASSWORD = 'pass'
       process.env.SMTP_FROM = 'no-reply@example.com'
-      delete process.env.BLOB_READ_WRITE_TOKEN
+      delete process.env.MEDIA_DIR
 
       const { getServerEnv } = await import('./env')
-      expect(() => getServerEnv()).toThrow(/BLOB_READ_WRITE_TOKEN/)
+      expect(() => getServerEnv()).toThrow(/MEDIA_DIR/)
     } finally {
       restoreEnv(snapshot)
     }
@@ -102,7 +102,7 @@ describe('getServerEnv', () => {
       vi.stubEnv('NODE_ENV', 'production')
       process.env.DATABASE_URI = 'postgres://test'
       process.env.PAYLOAD_SECRET = 'a'.repeat(20)
-      process.env.BLOB_READ_WRITE_TOKEN = 'blob-token'
+      process.env.MEDIA_DIR = '/srv/amous/shared/media'
       process.env.SMTP_HOST = 'smtp.example.com'
       process.env.SMTP_PORT = '587'
       process.env.SMTP_USER = 'user'

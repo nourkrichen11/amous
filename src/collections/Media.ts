@@ -19,7 +19,10 @@ export const Media: CollectionConfig = {
     update: isAdmin
   },
   upload: {
-    staticDir: 'media',
+    // Uploads live on the server's disk. In production MEDIA_DIR points to a
+    // folder outside the release directories (see src/lib/env.ts), so files
+    // survive every deploy.
+    staticDir: process.env.MEDIA_DIR || 'media',
     mimeTypes: ['image/*'],
     imageSizes: [
       {

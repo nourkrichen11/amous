@@ -5,7 +5,8 @@ IPv4 `91.134.142.187`, IPv6 `2001:41d0:305:2100::1:82af`.
 
 Setup: Node.js serves the Next.js + Payload app on port 3000. `pm2` keeps it running.
 Caddy sits in front on ports 80/443 and gets HTTPS certificates automatically.
-Media stays on Vercel Blob (it works from any server with `BLOB_READ_WRITE_TOKEN`).
+Uploaded media is stored on the VPS disk, in `/srv/amous/shared/media` (`MEDIA_DIR`), outside the release folders, so it survives every deployment.
+It was restored from Vercel Blob (blocked) with [scripts/restore-media.mjs](../scripts/restore-media.mjs).
 For the database, you can keep your current Postgres or install one on the VPS (step 9).
 
 Replace `amous.tn` below with your real domain.
@@ -215,7 +216,7 @@ DATABASE_URI=postgresql://amous:PASSWORD@127.0.0.1:5432/amous
 PAYLOAD_SECRET=<generate one: openssl rand -hex 32>
 NEXT_PUBLIC_SITE_URL=https://amous.tn
 NEXT_PUBLIC_DEFAULT_LOCALE=fr
-BLOB_READ_WRITE_TOKEN=<same as on Vercel>
+MEDIA_DIR=/srv/amous/shared/media
 SMTP_HOST=...
 SMTP_PORT=...
 SMTP_USER=...

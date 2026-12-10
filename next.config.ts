@@ -3,6 +3,16 @@ import type { NextConfig } from 'next'
 
 const isProduction = process.env.NODE_ENV === 'production'
 
+function siteImagePattern(): Array<{ protocol: 'http' | 'https'; hostname: string }> {
+  try {
+    const site = new URL(process.env.NEXT_PUBLIC_SITE_URL || '')
+    if (site.hostname === 'localhost') return []
+    return [{ protocol: site.protocol === 'http:' ? 'http' : 'https', hostname: site.hostname }]
+  } catch {
+    return []
+  }
+}
+
 // Conservative starter policy: `unsafe-inline`/`unsafe-eval` are kept as a
 // safety margin for Next.js and Payload Admin's own inline styles/scripts —
 // this has not been verified against a live browser session of /admin, so
@@ -42,10 +52,9 @@ const nextConfig: NextConfig = {
         protocol: 'http',
         hostname: 'localhost'
       },
-      {
-        protocol: 'https',
-        hostname: '*.public.blob.vercel-storage.com'
-      }
+      // Payload media URLs are absolute (serverURL + /api/media/file/...),
+      // so the site's own host must be allowed for next/image.
+      ...siteImagePattern()
     ]
   },
   async redirects() {

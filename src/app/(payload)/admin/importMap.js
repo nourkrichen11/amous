@@ -41,7 +41,6 @@ import { AdminIcon as AdminIcon_32d8daaece48a5e237f6bbc9b04ba8da } from '@/compo
 import { AdminLogo as AdminLogo_32d8daaece48a5e237f6bbc9b04ba8da } from '@/components/payload/AdminLoginBrand'
 import { AdminTopbarTools as AdminTopbarTools_33fb985a9c1e399edf143de6140fa276 } from '@/components/payload/AdminTopbarTools'
 import { AdminLoginBrand as AdminLoginBrand_32d8daaece48a5e237f6bbc9b04ba8da } from '@/components/payload/AdminLoginBrand'
-import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
 import { AdminDashboard as AdminDashboard_90396af18c2250adfc20df25d311cd9a } from '@/components/payload/AdminDashboard'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
@@ -90,7 +89,6 @@ export const importMap = {
   "@/components/payload/AdminLoginBrand#AdminLogo": AdminLogo_32d8daaece48a5e237f6bbc9b04ba8da,
   "@/components/payload/AdminTopbarTools#AdminTopbarTools": AdminTopbarTools_33fb985a9c1e399edf143de6140fa276,
   "@/components/payload/AdminLoginBrand#AdminLoginBrand": AdminLoginBrand_32d8daaece48a5e237f6bbc9b04ba8da,
-  "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e,
   "@/components/payload/AdminDashboard#AdminDashboard": AdminDashboard_90396af18c2250adfc20df25d311cd9a,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }
