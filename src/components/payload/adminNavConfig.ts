@@ -4,6 +4,7 @@ import {
   Boxes,
   FileImage,
   LayoutDashboard,
+  Mail,
   MapPinned,
   Megaphone,
   Package,
@@ -33,7 +34,8 @@ export const adminNavSections: NavSection[] = [
     items: [
       { href: '/admin/collections/orders', icon: ShoppingCart, label: 'Commandes' },
       { href: '/admin/collections/returns', icon: Archive, label: 'Retours' },
-      { href: '/admin/collections/users', icon: Users, label: 'Clients' }
+      { href: '/admin/collections/users', icon: Users, label: 'Clients' },
+      { href: '/admin/collections/contact-messages', icon: Mail, label: 'Messages' }
     ],
     label: 'Ventes'
   },

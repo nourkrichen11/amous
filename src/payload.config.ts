@@ -14,6 +14,7 @@ import { Brands } from '@/collections/Brands'
 import { Carts } from '@/collections/Carts'
 import { Carriers } from '@/collections/Carriers'
 import { Categories } from '@/collections/Categories'
+import { ContactMessages } from '@/collections/ContactMessages'
 import { CouponCodes } from '@/collections/CouponCodes'
 import { AuditLogs } from '@/collections/AuditLogs'
 import { DeliveryZones } from '@/collections/DeliveryZones'
@@ -64,7 +65,7 @@ export default buildConfig({
       titleSuffix: '- Administration AMOUS'
     }
   },
-  collections: [Users, Media, Categories, Brands, Products, HeroSlides, Carts, Orders, OrderEvents, StockMovements, Returns, Promotions, CouponCodes, DeliveryZones, Carriers, Shipments, AuditLogs],
+  collections: [Users, Media, Categories, Brands, Products, HeroSlides, Carts, Orders, OrderEvents, StockMovements, Returns, Promotions, CouponCodes, DeliveryZones, Carriers, Shipments, AuditLogs, ContactMessages],
   db: postgresAdapter({
     migrationDir: path.resolve(dirname, 'migrations'),
     pool: {

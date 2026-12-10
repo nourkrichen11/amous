@@ -23,6 +23,9 @@ const serverSchema = z
     SMTP_USER: z.string().optional(),
     SMTP_PASSWORD: z.string().optional(),
     SMTP_FROM: z.string().optional(),
+    // Inbox that receives contact-form notifications. Falls back to the
+    // store's public e-mail; messages are always saved in the admin anyway.
+    CONTACT_INBOX_EMAIL: z.string().email().optional().or(z.literal('').transform(() => undefined)),
     SMTP_SECURE: z
       .string()
       .optional()
