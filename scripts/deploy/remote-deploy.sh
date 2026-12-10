@@ -36,7 +36,13 @@ npm ci --no-audit --no-fund
 export NODE_OPTIONS=--max-old-space-size=3072
 
 log "Running database migrations"
-npm run migrate
+# No stdin and a time limit: if Payload ever asks an interactive question
+# (e.g. it finds a "dev" push marker in payload_migrations), fail clearly
+# instead of hanging until the workflow times out.
+if ! timeout 300 npm run migrate </dev/null; then
+  echo "Migrations failed or timed out (5 min). Check payload_migrations for a 'dev' row." >&2
+  exit 1
+fi
 
 log "Building"
 npm run build
