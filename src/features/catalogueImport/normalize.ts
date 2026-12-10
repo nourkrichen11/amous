@@ -307,7 +307,7 @@ export function priceToMillimes(value: string | null | undefined): number | unde
   return Number.isFinite(amount) ? Math.round(amount * 1000) : undefined
 }
 
-export function normalizeProduct(product: ShopifyProduct): NormalizedProduct {
+export function normalizeProduct(product: ShopifyProduct, origin = TOTAL_SOURCE_ORIGIN, skuPrefix = 'TOT'): NormalizedProduct {
   const variant = product.variants[0]
   const publicPrice = priceToMillimes(variant?.price) ?? 0
   const compareAt = priceToMillimes(variant?.compare_at_price)
@@ -329,10 +329,10 @@ export function normalizeProduct(product: ShopifyProduct): NormalizedProduct {
     previousPrice: compareAt && compareAt > publicPrice ? compareAt : undefined,
     publicPrice,
     shortDescription: shortFrom(fullDescription) || name,
-    sku: `TOT-${manufacturerReference ?? variant?.sku ?? product.id}`.toUpperCase().slice(0, 60),
+    sku: `${skuPrefix}-${manufacturerReference ?? variant?.sku ?? product.id}`.toUpperCase().slice(0, 60),
     slug: product.handle,
     sourceId: product.id,
-    sourceUrl: `${TOTAL_SOURCE_ORIGIN}/products/${product.handle}`,
+    sourceUrl: `${origin}/products/${product.handle}`,
     technicalAttributes: extractTechnicalAttributes(html)
   }
 }

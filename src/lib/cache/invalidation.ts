@@ -45,7 +45,12 @@ async function invalidate(tags: Array<string | undefined>) {
   await revalidateStorefrontTags(resolvedTags)
 }
 
-export const revalidateProductAfterChange: CollectionAfterChangeHook = async ({ doc, previousDoc }) => {
+export const revalidateProductAfterChange: CollectionAfterChangeHook = async ({ context, doc, previousDoc }) => {
+  // Bulk imports invalidate once at the end instead of once per product.
+  if (context?.skipRevalidation) {
+    return doc
+  }
+
   await invalidate([
     STOREFRONT_TAGS.products,
     STOREFRONT_TAGS.homepage,
@@ -90,7 +95,11 @@ export const revalidateCategoryAfterDelete: CollectionAfterDeleteHook = async ({
   ])
 }
 
-export const revalidateBrandAfterChange: CollectionAfterChangeHook = async ({ doc, previousDoc }) => {
+export const revalidateBrandAfterChange: CollectionAfterChangeHook = async ({ context, doc, previousDoc }) => {
+  if (context?.skipRevalidation) {
+    return doc
+  }
+
   await invalidate([
     STOREFRONT_TAGS.brands,
     STOREFRONT_TAGS.homepage,

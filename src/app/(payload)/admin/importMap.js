@@ -42,6 +42,7 @@ import { AdminLogo as AdminLogo_32d8daaece48a5e237f6bbc9b04ba8da } from '@/compo
 import { AdminTopbarTools as AdminTopbarTools_33fb985a9c1e399edf143de6140fa276 } from '@/components/payload/AdminTopbarTools'
 import { AdminLoginBrand as AdminLoginBrand_32d8daaece48a5e237f6bbc9b04ba8da } from '@/components/payload/AdminLoginBrand'
 import { AdminDashboard as AdminDashboard_90396af18c2250adfc20df25d311cd9a } from '@/components/payload/AdminDashboard'
+import { AdminCatalogueImportView as AdminCatalogueImportView_76833096ca93884d6ac595d5099ed452 } from '@/components/payload/AdminCatalogueImportView'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -90,5 +91,6 @@ export const importMap = {
   "@/components/payload/AdminTopbarTools#AdminTopbarTools": AdminTopbarTools_33fb985a9c1e399edf143de6140fa276,
   "@/components/payload/AdminLoginBrand#AdminLoginBrand": AdminLoginBrand_32d8daaece48a5e237f6bbc9b04ba8da,
   "@/components/payload/AdminDashboard#AdminDashboard": AdminDashboard_90396af18c2250adfc20df25d311cd9a,
+  "@/components/payload/AdminCatalogueImportView#AdminCatalogueImportView": AdminCatalogueImportView_76833096ca93884d6ac595d5099ed452,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

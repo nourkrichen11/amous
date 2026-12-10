@@ -32,6 +32,7 @@ import { DeliveryConfig } from '@/globals/DeliveryConfig'
 import { HeaderGlobal } from '@/globals/Header'
 import { Homepage } from '@/globals/Homepage'
 import { SiteSettings } from '@/globals/SiteSettings'
+import { catalogueImportEndpoints } from '@/features/catalogueImport/endpoints'
 import { getServerEnv } from '@/lib/env'
 
 const filename = fileURLToPath(import.meta.url)
@@ -58,6 +59,10 @@ export default buildConfig({
       views: {
         dashboard: {
           Component: '@/components/payload/AdminDashboard#AdminDashboard'
+        },
+        catalogueImport: {
+          Component: '@/components/payload/AdminCatalogueImportView#AdminCatalogueImportView',
+          path: '/import'
         }
       }
     },
@@ -80,6 +85,7 @@ export default buildConfig({
     push: false
   }),
   editor: lexicalEditor(),
+  endpoints: catalogueImportEndpoints,
   globals: [HeaderGlobal, Homepage, SiteSettings, DeliveryConfig],
   // Payload's own UI chrome (search placeholders, "No results", "Create
   // New", pagination, filter labels...) defaults to English regardless of

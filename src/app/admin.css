@@ -2863,3 +2863,193 @@
     flex: 0 0 auto;
   }
 }
+
+/* Catalogue → Import (/admin/import) */
+.amous-import {
+  display: grid;
+  gap: var(--admin-space-4);
+  margin-block: var(--admin-space-4) var(--admin-space-8);
+}
+
+.amous-import .amous-form-section__body {
+  padding: var(--admin-space-4) var(--admin-space-5);
+}
+
+.amous-import__grid {
+  display: grid;
+  gap: var(--admin-space-4);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.amous-import__field {
+  display: grid;
+  gap: var(--admin-space-1);
+  font-size: var(--admin-font-size-secondary);
+}
+
+.amous-import__field > span {
+  font-weight: 600;
+  color: var(--admin-text);
+}
+
+.amous-import__field input {
+  height: var(--admin-control-md);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius-md);
+  background: var(--admin-surface);
+  padding: 0 var(--admin-space-3);
+  color: var(--admin-text);
+  font-size: var(--admin-font-size-body);
+}
+
+.amous-import__field input:focus-visible {
+  outline: none;
+  box-shadow: var(--admin-focus-ring);
+}
+
+.amous-import__field small,
+.amous-import__check small {
+  color: var(--admin-text-secondary);
+  font-size: var(--admin-font-size-meta);
+}
+
+.amous-import__checks {
+  display: grid;
+  gap: var(--admin-space-3);
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+}
+
+.amous-import__check {
+  display: flex;
+  gap: var(--admin-space-3);
+  align-items: flex-start;
+  border: 1px solid var(--admin-border-subtle);
+  border-radius: var(--admin-radius-md);
+  padding: var(--admin-space-3);
+  cursor: pointer;
+}
+
+.amous-import__check input {
+  margin-top: 0.2rem;
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--admin-primary);
+}
+
+.amous-import__check span {
+  display: grid;
+  gap: 2px;
+  font-size: var(--admin-font-size-secondary);
+}
+
+.amous-import__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--admin-space-2);
+}
+
+.amous-import__error {
+  margin-top: var(--admin-space-3);
+  border-radius: var(--admin-radius-md);
+  background: color-mix(in srgb, var(--admin-danger) 10%, transparent);
+  padding: var(--admin-space-2) var(--admin-space-3);
+  color: var(--admin-danger);
+  font-size: var(--admin-font-size-secondary);
+}
+
+.amous-import__preview {
+  margin-top: var(--admin-space-4);
+}
+
+.amous-import__stats {
+  display: grid;
+  gap: var(--admin-space-2);
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  margin: var(--admin-space-3) 0 0;
+}
+
+.amous-import__stats > div {
+  border: 1px solid var(--admin-border-subtle);
+  border-radius: var(--admin-radius-md);
+  background: var(--admin-surface-subtle);
+  padding: var(--admin-space-2) var(--admin-space-3);
+}
+
+.amous-import__stats dt {
+  color: var(--admin-text-secondary);
+  font-size: var(--admin-font-size-meta);
+}
+
+.amous-import__stats dd {
+  margin: 2px 0 0;
+  color: var(--admin-text);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.amous-import__categories {
+  margin-top: var(--admin-space-3);
+  color: var(--admin-text-secondary);
+  font-size: var(--admin-font-size-meta);
+  line-height: 1.6;
+}
+
+.amous-import__phase {
+  margin: 0;
+  font-weight: 600;
+  color: var(--admin-text);
+}
+
+.amous-import__phase--failed {
+  color: var(--admin-danger);
+}
+
+.amous-import__phase--fetching,
+.amous-import__phase--importing {
+  color: var(--admin-primary);
+}
+
+.amous-import__progress {
+  overflow: hidden;
+  margin-top: var(--admin-space-3);
+  height: 0.6rem;
+  border-radius: 999px;
+  background: var(--admin-surface-subtle);
+}
+
+.amous-import__progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--admin-primary);
+  transition: width 0.4s ease;
+}
+
+.amous-import__progress-label {
+  margin: var(--admin-space-1) 0 0;
+  color: var(--admin-text-secondary);
+  font-size: var(--admin-font-size-meta);
+}
+
+.amous-import__log {
+  overflow: auto;
+  margin: var(--admin-space-4) 0 0;
+  max-height: 18rem;
+  border-radius: var(--admin-radius-md);
+  background: #0f172a;
+  padding: var(--admin-space-3);
+  color: #e2e8f0;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.amous-import__actions .amous-admin-button {
+  padding: 0 var(--admin-space-4);
+  cursor: pointer;
+}
+
+.amous-import__actions .amous-admin-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

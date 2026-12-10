@@ -2,6 +2,7 @@ import {
   Archive,
   BadgePercent,
   Boxes,
+  CloudDownload,
   FileImage,
   LayoutDashboard,
   Mail,
@@ -44,6 +45,7 @@ export const adminNavSections: NavSection[] = [
       { href: '/admin/collections/products', icon: Package, label: 'Produits' },
       { href: '/admin/collections/categories', icon: Boxes, label: 'Catégories' },
       { href: '/admin/collections/brands', icon: BadgePercent, label: 'Marques' },
+      { href: '/admin/import', icon: CloudDownload, label: 'Import' },
       {
         breadcrumbLabel: 'Stock',
         href: '/admin/collections/products?where[stockStatus][not_equals]=in_stock&sort=availableStock',
