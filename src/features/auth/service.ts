@@ -1,6 +1,6 @@
 import { cookies as getCookies } from 'next/headers'
 import type { ResponseCookie } from 'next/dist/compiled/@edge-runtime/cookies'
-import { generatePayloadCookie } from 'payload'
+import { createLocalReq, generatePayloadCookie, loginOperation } from 'payload'
 
 import type { Locale } from '@/i18n/config'
 import { sendPasswordResetEmail } from '@/lib/email'
@@ -83,11 +83,10 @@ async function setAuthCookie(token: string) {
   }
 
   const cookieStore = await getCookies()
-  const cookieExpiration = authConfig.tokenExpiration ? new Date(Date.now() + authConfig.tokenExpiration) : undefined
+  // Expiry comes from authConfig.tokenExpiration (seconds), computed by Payload.
   const payloadCookie = generatePayloadCookie({
     collectionAuthConfig: authConfig,
     cookiePrefix: payload.config.cookiePrefix,
-    expires: cookieExpiration,
     returnCookieAsObject: true,
     token
   })
@@ -120,17 +119,26 @@ async function updateLastLoginAt(userId: number | string) {
 
 export async function authenticateUser(input: { email: string; password: string }) {
   const payload = await getPayloadClient()
-  const result = await payload.login({
-    collection: authCollectionSlug,
+  // Not payload.login(): with `removeTokenFromResponses: true` (Users.ts) the
+  // local API deletes `token` from its result, so no session cookie was ever
+  // set and every storefront login bounced back to /connexion. The underlying
+  // operation returns the token; it never leaves the server (it only goes
+  // into the httpOnly cookie below).
+  const result = await loginOperation({
+    collection: payload.collections[authCollectionSlug],
     data: {
       email: normalizeEmail(input.email),
       password: input.password
-    }
+    },
+    overrideAccess: true,
+    req: await createLocalReq({}, payload)
   })
 
-  if (result.token) {
-    await setAuthCookie(result.token)
+  if (!result.token) {
+    throw new Error('Login succeeded but Payload returned no token.')
   }
+
+  await setAuthCookie(result.token)
 
   const user = mapUserSummary(result.user as Record<string, unknown>)
 
