@@ -205,5 +205,23 @@
     "ctaCategories": "عرض الأقسام",
     "productsIn": "{category}: {count} منتج",
     "visitBrand": "عرض صفحة {name}"
+  },
+  "contact": {
+    "eyebrow": "خدمة العملاء",
+    "title": "اتصل بنا",
+    "description": "لديك سؤال حول منتج أو طلب أو عرض سعر؟ اتصل بنا أو راسلنا عبر واتساب أو أرسل لنا رسالة، وسيرد فريقنا بسرعة.",
+    "metaTitle": "اتصل بنا",
+    "metaDescription": "تواصل مع ETS AMOUS D'ÉQUIPEMENT في صفاقس: الهاتف ونموذج الاتصال والعنوان ومواعيد عمل المتجر.",
+    "quickTitle": "تواصل معنا مباشرة",
+    "call": "اتصال",
+    "whatsapp": "واتساب",
+    "whatsappHint": "رد سريع عبر الرسائل",
+    "email": "البريد الإلكتروني",
+    "formTitle": "أرسل لنا رسالة",
+    "formDescription": "املأ النموذج وسنعاود الاتصال بك في أقرب وقت.",
+    "storeTitle": "متجرنا",
+    "hoursTitle": "مواعيد العمل",
+    "hoursUnknown": "اتصل بنا لمعرفة مواعيد العمل قبل القدوم.",
+    "directions": "الاتجاهات"
   }
 }

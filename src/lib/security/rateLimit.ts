@@ -5,7 +5,7 @@
  * if this app ever runs on multiple instances; nothing at the call sites
  * (auth routes/actions) would need to change.
  */
-export type RateLimitBucket = 'change-password' | 'forgot-password' | 'login' | 'register' | 'reset-password'
+export type RateLimitBucket = 'change-password' | 'contact' | 'forgot-password' | 'login' | 'register' | 'reset-password'
 
 export type RateLimitResult = {
   allowed: boolean
@@ -14,6 +14,7 @@ export type RateLimitResult = {
 
 const LIMITS: Record<RateLimitBucket, { max: number; windowMs: number }> = {
   'change-password': { max: 10, windowMs: 60 * 60 * 1000 },
+  contact: { max: 5, windowMs: 60 * 60 * 1000 },
   'forgot-password': { max: 5, windowMs: 60 * 60 * 1000 },
   login: { max: 10, windowMs: 15 * 60 * 1000 },
   register: { max: 5, windowMs: 60 * 60 * 1000 },

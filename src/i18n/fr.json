@@ -205,5 +205,23 @@
     "ctaCategories": "Voir les catégories",
     "productsIn": "{category} : {count} produits",
     "visitBrand": "Voir la page {name}"
+  },
+  "contact": {
+    "eyebrow": "Service client",
+    "title": "Contactez-nous",
+    "description": "Une question sur un produit, une commande ou un devis ? Appelez-nous, écrivez-nous sur WhatsApp ou envoyez-nous un message : notre équipe vous répond rapidement.",
+    "metaTitle": "Contact",
+    "metaDescription": "Contactez ETS AMOUS D'ÉQUIPEMENT à Sfax : téléphone, formulaire de contact, adresse et horaires du magasin de quincaillerie et d'outillage.",
+    "quickTitle": "Nous joindre directement",
+    "call": "Appeler",
+    "whatsapp": "WhatsApp",
+    "whatsappHint": "Réponse rapide par message",
+    "email": "E-mail",
+    "formTitle": "Envoyez-nous un message",
+    "formDescription": "Remplissez le formulaire, nous vous recontactons dans les meilleurs délais.",
+    "storeTitle": "Notre magasin",
+    "hoursTitle": "Horaires d'ouverture",
+    "hoursUnknown": "Appelez-nous pour connaître nos horaires d'ouverture avant de vous déplacer.",
+    "directions": "Itinéraire"
   }
 }

@@ -13,7 +13,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       { changeFrequency: 'daily', priority: 1, url: `${siteUrl}/` },
       { changeFrequency: 'daily', priority: 0.9, url: `${siteUrl}/boutique` },
       { changeFrequency: 'weekly', priority: 0.85, url: `${siteUrl}/nos-categories` },
-      { changeFrequency: 'weekly', priority: 0.8, url: `${siteUrl}/marques` }
+      { changeFrequency: 'weekly', priority: 0.8, url: `${siteUrl}/marques` },
+      { changeFrequency: 'monthly', priority: 0.5, url: `${siteUrl}/contact` }
     )
 
     const [categories, products, brands] = await Promise.all([

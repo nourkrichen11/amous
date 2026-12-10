@@ -66,7 +66,7 @@ export function Footer({ delivery, locale, logoUrl = '/logo2.jpg', settings }: F
     { href: '#faq-livraison', label: t(locale, 'footer.delivery') },
     { href: '#faq-paiement', label: t(locale, 'footer.payment') },
     { href: '#faq-retours', label: t(locale, 'footer.returns') },
-    { href: '#footer-contact', label: t(locale, 'navigation.contact') },
+    { href: '/contact', label: t(locale, 'navigation.contact') },
     { href: '#footer-store', label: 'Notre magasin' },
     { href: '#footer-faq', label: 'Questions fréquentes' },
     { href: `/mon-compte`, label: t(locale, 'navigation.account') }

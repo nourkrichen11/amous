@@ -6,6 +6,9 @@ import { CONTACT_SUBJECT_VALUES, SUBJECTS_WITH_ORDER_NUMBER, type ContactSubject
 
 export const CONTACT_MESSAGE_MAX = 2000
 
+/** Name of the hidden honeypot input. Humans never see or fill it. */
+export const HONEYPOT_FIELD = 'website'
+
 export type ContactMessageInput = {
   name: string
   phone: string

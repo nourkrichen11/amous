@@ -8,6 +8,8 @@ import { getOpenStatus } from '@/features/store/hours'
 type StoreOpenStatusProps = {
   rules: OpeningHoursRule[]
   timeZone: string
+  /** `dark` for the footer, `light` on white backgrounds (contact page). */
+  tone?: 'dark' | 'light'
 }
 
 // Re-evaluate once a minute; the server snapshot is null so nothing is rendered
@@ -20,7 +22,7 @@ function subscribe(onChange: () => void) {
 const getMinute = () => Math.floor(Date.now() / 60_000)
 const getServerMinute = () => null
 
-export function StoreOpenStatus({ rules, timeZone }: StoreOpenStatusProps) {
+export function StoreOpenStatus({ rules, timeZone, tone = 'dark' }: StoreOpenStatusProps) {
   const minute = useSyncExternalStore(subscribe, getMinute, getServerMinute)
   const status = minute === null ? undefined : getOpenStatus(rules, new Date(minute * 60_000), timeZone)
 
@@ -34,7 +36,13 @@ export function StoreOpenStatus({ rules, timeZone }: StoreOpenStatusProps) {
     <span
       className={[
         'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold',
-        isOpen ? 'bg-emerald-400/10 text-emerald-300' : 'bg-white/5 text-[var(--color-footer-muted)]'
+        tone === 'light'
+          ? isOpen
+            ? 'bg-emerald-50 text-emerald-700'
+            : 'bg-[var(--color-background)] text-[var(--color-text-muted)]'
+          : isOpen
+            ? 'bg-emerald-400/10 text-emerald-300'
+            : 'bg-white/5 text-[var(--color-footer-muted)]'
       ].join(' ')}
       role="status"
     >
