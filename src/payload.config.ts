@@ -1,6 +1,8 @@
+// Must stay first: loads .env before any collection reads process.env.
+import '@/lib/loadEnv'
+
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
-import { config as loadEnv } from 'dotenv'
 import path from 'node:path'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
@@ -30,9 +32,6 @@ import { HeaderGlobal } from '@/globals/Header'
 import { Homepage } from '@/globals/Homepage'
 import { SiteSettings } from '@/globals/SiteSettings'
 import { getServerEnv } from '@/lib/env'
-
-loadEnv({ path: '.env.local', quiet: true })
-loadEnv({ quiet: true })
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)

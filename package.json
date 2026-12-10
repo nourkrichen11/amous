@@ -17,7 +17,8 @@
     "generate:category-images": "tsx src/scripts/generateCategoryImages.ts",
     "payload": "payload",
     "scrape:total": "tsx src/scripts/totalTunisia/scrape.ts",
-    "import:total": "tsx src/scripts/totalTunisia/import.ts"
+    "import:total": "tsx src/scripts/totalTunisia/import.ts",
+    "brand:logo": "tsx src/scripts/setBrandLogo.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.87.0",
