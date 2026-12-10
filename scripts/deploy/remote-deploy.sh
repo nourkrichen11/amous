@@ -49,7 +49,11 @@ npm run build
 
 start_release() {
   pm2 delete "$APP_NAME" >/dev/null 2>&1 || true
-  pm2 start npm --name "$APP_NAME" --cwd "$1" -- run start -- -H 127.0.0.1 -p "$PORT"
+  # Must be "localhost", not "127.0.0.1": Next normalizes 127.0.0.1 to
+  # localhost inside src/proxy.ts, so with -H 127.0.0.1 the "/" -> "/fr"
+  # rewrite looks like a different origin and Next proxies it to itself
+  # (500 behind Caddy, or a 308 loop). Port 3000 stays closed by ufw.
+  pm2 start npm --name "$APP_NAME" --cwd "$1" -- run start -- -H localhost -p "$PORT"
 }
 
 healthy() {

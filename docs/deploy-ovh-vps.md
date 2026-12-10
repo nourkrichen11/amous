@@ -285,7 +285,7 @@ Manual rollback to an older release:
 ```bash
 ls -1t /srv/amous/releases/                 # the most recent ones first
 ln -sfn /srv/amous/releases/<sha> /srv/amous/current
-pm2 delete amous && pm2 start npm --name amous --cwd /srv/amous/releases/<sha> -- run start -- -H 127.0.0.1 -p 3000 && pm2 save
+pm2 delete amous && pm2 start npm --name amous --cwd /srv/amous/releases/<sha> -- run start -- -H localhost -p 3000 && pm2 save
 ```
 
 ### Useful commands
