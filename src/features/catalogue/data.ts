@@ -5,6 +5,7 @@ import type { Locale } from '@/i18n/config'
 import { toStorefrontPath } from '@/i18n/paths'
 import { STOREFRONT_REVALIDATE, STOREFRONT_TAGS, cacheByLocale, cacheBySlug, cacheWithKey } from '@/lib/cache/storefront'
 import { getPublicAddress, getPublicEmail, getPublicPhone, getPublicWhatsappNumber } from '@/lib/contact'
+import { normalizeMediaUrl } from '@/lib/mediaUrl'
 import { getPayloadClient } from '@/lib/payload/getPayload'
 
 import type {
@@ -143,27 +144,6 @@ function resolveRelation<T extends { id: ID }>(value: Relation<T>): T | undefine
   return isObject(value) && 'id' in value ? (value as T) : undefined
 }
 
-function normalizeMediaUrl(url?: string) {
-  if (!url) {
-    return undefined
-  }
-
-  if (url.startsWith('/')) {
-    return url
-  }
-
-  try {
-    const parsed = new URL(url)
-
-    if (['localhost', '127.0.0.1', '::1'].includes(parsed.hostname)) {
-      return `${parsed.pathname}${parsed.search}`
-    }
-  } catch {
-    return url
-  }
-
-  return url
-}
 
 function mapMedia(media: Relation<MediaDoc>, locale: Locale): MediaItem | undefined {
   const doc = resolveRelation(media)

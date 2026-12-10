@@ -1,4 +1,5 @@
 import { getPayloadClient } from '@/lib/payload/getPayload'
+import { normalizeMediaUrl } from '@/lib/mediaUrl'
 import { STOREFRONT_REVALIDATE, STOREFRONT_TAGS, cacheByLocale } from '@/lib/cache/storefront'
 import type { MediaItem } from '@/features/catalogue/types'
 import type { Locale } from '@/i18n/config'
@@ -68,27 +69,6 @@ function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
 }
 
-function normalizeMediaUrl(url?: string) {
-  if (!url) {
-    return undefined
-  }
-
-  if (url.startsWith('/')) {
-    return url
-  }
-
-  try {
-    const parsed = new URL(url)
-
-    if (['localhost', '127.0.0.1', '::1'].includes(parsed.hostname)) {
-      return `${parsed.pathname}${parsed.search}`
-    }
-  } catch {
-    return url
-  }
-
-  return url
-}
 
 function resolveMedia(value: MediaDoc | string | number | null | undefined, locale: Locale): MediaItem | undefined {
   if (!isObject(value) || !('id' in value)) {
