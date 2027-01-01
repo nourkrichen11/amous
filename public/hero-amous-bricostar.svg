@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2172" height="724" viewBox="0 0 2172 724" role="img" aria-label="Amous BricoStar — Tout pour vos travaux, le meilleur pour vos projets">
+  <title>Amous BricoStar — Tout pour vos travaux, le meilleur pour vos projets</title>
+  <rect width="2172" height="724" fill="#082B46"/>
+  <path d="M1240 0H2172V724H1020Z" fill="#0B3A5E"/>
+  <path d="M1420 0H2172V724H1250Z" fill="#0E4670"/>
+  <g transform="translate(1420 40) scale(1.55)" opacity="0.18"><path fill="#FFFFFF" d="M212 0L284 156L175 282L221 280L68 409L117 286L201 201C226 210 250 192 252 164L226 177L207 168L207 149L236 130C203 114 167 137 176 177L118 246L0 148H145Z"/><path fill="#ED1428" d="M302 148H423L299 248L350 409L213 332L96 397L284 256H229Z"/></g>
+  <g transform="translate(1530 112) scale(1.12)"><path fill="#FFFFFF" d="M212 0L284 156L175 282L221 280L68 409L117 286L201 201C226 210 250 192 252 164L226 177L207 168L207 149L236 130C203 114 167 137 176 177L118 246L0 148H145Z"/><path fill="#ED1428" d="M302 148H423L299 248L350 409L213 332L96 397L284 256H229Z"/></g>
+  <g font-family="Montserrat, 'Arial Black', Arial, sans-serif" fill="#FFFFFF">
+    <text x="110" y="150" font-size="40" font-weight="700" letter-spacing="14">AMOUS</text>
+    <text x="106" y="262" font-size="120" font-weight="900">BRICO<tspan fill="#ED1428">STAR</tspan></text>
+    <rect x="110" y="300" width="610" height="62" fill="#ED1428"/>
+    <text x="134" y="343" font-size="32" font-weight="800" letter-spacing="2">QUINCAILLERIE · OUTILLAGE</text>
+    <text x="110" y="440" font-size="46" font-weight="700">Tout pour vos travaux,</text>
+    <text x="110" y="498" font-size="46" font-weight="700">le meilleur pour vos projets.</text>
+    <g font-size="28" font-weight="600" fill="#CFE0EE">
+      <circle cx="124" cy="582" r="10" fill="#ED1428"/><text x="148" y="592">Produits de qualité</text>
+      <circle cx="470" cy="582" r="10" fill="#ED1428"/><text x="494" y="592">Conseils d’experts</text>
+      <circle cx="800" cy="582" r="10" fill="#ED1428"/><text x="824" y="592">Livraison en Tunisie</text>
+    </g>
+    <text x="110" y="664" font-size="26" font-weight="600" fill="#8FB1CC">Route Manzel Cheker, KM 4 — Sfax</text>
+  </g>
+</svg>

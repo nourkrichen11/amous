@@ -67,7 +67,7 @@ describe('contact e-mails', () => {
   })
 
   it('sends the confirmation to the customer', () => {
-    const mail = buildCustomerConfirmation({ ...input, email: 'client@gmail.com' }, 'ETS AMOUS')
+    const mail = buildCustomerConfirmation({ ...input, email: 'client@gmail.com' }, 'Amous BricoStar')
     expect(mail.to).toBe('client@gmail.com')
     expect(mail.html).toContain('Ali &lt;b&gt;')
   })
@@ -79,7 +79,7 @@ describe('buildLocalBusinessJsonLd', () => {
     brandName: 'Amous BricoStar',
     description: 'Quincaillerie',
     hasOpeningHours: false,
-    legalName: 'ETS AMOUS',
+    legalName: 'Amous BricoStar',
     openingHours: [],
     openingRules: [],
     phones: [{ display: '+216 97 230 340', href: 'tel:+21697230340' }],

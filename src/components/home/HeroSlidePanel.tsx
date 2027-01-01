@@ -8,30 +8,36 @@ type HeroSlidePanelProps = {
   slide: HeroSlide
 }
 
-function getHeroImageSrc(src?: string) {
-  if (!src) {
-    return '/hero1.jpg'
+// Animated banner on desktop; phones get the still mobile version (the animation would be too small there).
+const DEFAULT_HERO = '/hero-amous-bricostar-animated.svg'
+const DEFAULT_HERO_MOBILE = '/hero-amous-bricostar-mobile.png'
+
+/** The seeded slide (and any slide still using the pre-rebrand banner) shows the Amous BricoStar banner. */
+function isDefaultHero(src?: string) {
+  return !src || src.endsWith('/hero1.jpg') || src.includes('hero-amous-bricostar')
+}
+
+function getHeroImageSrc(src: string | undefined, variant: 'desktop' | 'mobile') {
+  if (isDefaultHero(src)) {
+    return variant === 'mobile' ? DEFAULT_HERO_MOBILE : DEFAULT_HERO
   }
 
-  if (src.endsWith('/hero1.jpg')) {
-    return '/hero1.jpg'
-  }
-
-  return src
+  return src as string
 }
 
 export function HeroSlidePanel({ asH1 = false, priority = false, slide }: HeroSlidePanelProps) {
   void asH1
   const mobileImage = slide.mobileImage || slide.desktopImage
-  const mobileSrc = getHeroImageSrc(mobileImage.url)
-  const desktopSrc = getHeroImageSrc(slide.desktopImage.url)
+  const mobileSrc = getHeroImageSrc(mobileImage.url, 'mobile')
+  const desktopSrc = getHeroImageSrc(slide.desktopImage.url, 'desktop')
+  const mobilePosition = mobileSrc === DEFAULT_HERO_MOBILE ? 'object-center' : 'object-[62%_center]'
 
   return (
     <article className="w-full overflow-hidden bg-slate-100">
       <div className="relative h-[220px] sm:hidden">
         <Image
           alt={mobileImage.alt || slide.desktopImage.alt || slide.title}
-          className="object-cover object-[62%_center]"
+          className={`object-cover ${mobilePosition}`}
           fill
           loading={priority ? 'eager' : 'lazy'}
           priority={priority}
@@ -40,7 +46,7 @@ export function HeroSlidePanel({ asH1 = false, priority = false, slide }: HeroSl
           unoptimized
         />
       </div>
-      <div className="relative hidden aspect-[16/5] w-full bg-slate-100 sm:block">
+      <div className={`relative hidden aspect-[16/5] w-full sm:block ${desktopSrc === DEFAULT_HERO ? 'bg-[#082B46]' : 'bg-slate-100'}`}>
         <Image
           alt={slide.desktopImage.alt || slide.title}
           className="object-contain object-center"

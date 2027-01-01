@@ -28,11 +28,11 @@ export function AuthBrandPanel() {
       <div className="absolute inset-y-0 right-0 w-px bg-white/10" />
       <div className="absolute inset-x-0 bottom-0 h-72 overflow-hidden opacity-25">
         <Image
-          alt={`Façade du magasin ${BRAND_NAME}`}
-          className="h-full w-full object-cover object-center"
+          alt=""
+          className="h-full w-full object-cover object-right"
           fill
           sizes="42vw"
-          src="/hero1.jpg"
+          src="/hero-amous-bricostar.png"
           unoptimized
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#061F4A] via-[#061F4A]/88 to-transparent" />

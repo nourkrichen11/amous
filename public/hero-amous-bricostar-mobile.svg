@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="634" viewBox="0 0 1080 634" role="img" aria-label="Amous BricoStar — Tout pour vos travaux, le meilleur pour vos projets">
+  <title>Amous BricoStar — Tout pour vos travaux, le meilleur pour vos projets</title>
+  <rect width="1080" height="634" fill="#082B46"/>
+  <path d="M700 0H1080V634H560Z" fill="#0E4670"/>
+  <g transform="translate(700 150) scale(0.78)"><path fill="#FFFFFF" d="M212 0L284 156L175 282L221 280L68 409L117 286L201 201C226 210 250 192 252 164L226 177L207 168L207 149L236 130C203 114 167 137 176 177L118 246L0 148H145Z"/><path fill="#ED1428" d="M302 148H423L299 248L350 409L213 332L96 397L284 256H229Z"/></g>
+  <g font-family="Montserrat, 'Arial Black', Arial, sans-serif" fill="#FFFFFF">
+    <text x="64" y="150" font-size="38" font-weight="700" letter-spacing="12">AMOUS</text>
+    <text x="60" y="250" font-size="104" font-weight="900">BRICO</text>
+    <text x="60" y="350" font-size="104" font-weight="900" fill="#ED1428">STAR</text>
+    <text x="64" y="450" font-size="40" font-weight="700">Tout pour vos travaux,</text>
+    <text x="64" y="502" font-size="40" font-weight="700">le meilleur pour vos projets.</text>
+    <text x="64" y="572" font-size="28" font-weight="600" fill="#8FB1CC">Quincaillerie · Outillage — Sfax</text>
+  </g>
+</svg>

@@ -346,9 +346,9 @@ const products: SeedProduct[] = [
 
 const mediaAssets = {
   hero: {
-    altAr: 'مشهد أدوات ومواد لمشاريع البناء والإصلاح',
-    altFr: 'Scène d’outillage et de matériaux pour les projets de construction et de réparation',
-    filePath: path.resolve('public/hero1.jpg'),
+    altAr: 'أموس بريكوستار — كل ما تحتاجه لأشغالك، الأفضل لمشاريعك',
+    altFr: 'Amous BricoStar — Tout pour vos travaux, le meilleur pour vos projets',
+    filePath: path.resolve('public/hero-amous-bricostar.png'),
     source: 'local-placeholder'
   },
   logo: {
