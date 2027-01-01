@@ -86,7 +86,7 @@ export function FormField({
 
   return (
     <div className="grid gap-2">
-      <label className="text-sm font-semibold text-[#152033]" htmlFor={inputId}>
+      <label className="text-sm font-semibold text-[var(--color-navy)]" htmlFor={inputId}>
         {label}
       </label>
       <div className="relative">
@@ -100,11 +100,11 @@ export function FormField({
           aria-invalid={error ? true : undefined}
           autoComplete={autoComplete}
           className={cn(
-            'min-h-[54px] w-full rounded-2xl border bg-white px-4 text-sm text-[#152033] shadow-[0_1px_2px_rgba(15,23,42,0.04)] outline-none transition',
+            'min-h-[54px] w-full rounded-2xl border bg-white px-4 text-sm text-[var(--color-navy)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] outline-none transition',
             Icon ? 'pl-11' : '',
             error
               ? 'border-red-300 focus:border-red-400'
-              : 'border-[#DDE3EA] focus:border-[#0756C9] hover:border-[#BFC9D5]'
+              : 'border-[#DDE3EA] focus:border-[var(--color-navy-mid)] hover:border-[#BFC9D5]'
           )}
           defaultValue={defaultValue}
           id={inputId}
@@ -144,7 +144,7 @@ export function PasswordField({
 
   return (
     <div className="grid gap-2">
-      <label className="text-sm font-semibold text-[#152033]" htmlFor={inputId}>
+      <label className="text-sm font-semibold text-[var(--color-navy)]" htmlFor={inputId}>
         {label}
       </label>
       <div className="relative">
@@ -156,10 +156,10 @@ export function PasswordField({
           aria-invalid={error ? true : undefined}
           autoComplete={autoComplete}
           className={cn(
-            'min-h-[54px] w-full rounded-2xl border bg-white px-4 pl-11 pr-12 text-sm text-[#152033] shadow-[0_1px_2px_rgba(15,23,42,0.04)] outline-none transition',
+            'min-h-[54px] w-full rounded-2xl border bg-white px-4 pl-11 pr-12 text-sm text-[var(--color-navy)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] outline-none transition',
             error
               ? 'border-red-300 focus:border-red-400'
-              : 'border-[#DDE3EA] focus:border-[#0756C9] hover:border-[#BFC9D5]'
+              : 'border-[#DDE3EA] focus:border-[var(--color-navy-mid)] hover:border-[#BFC9D5]'
           )}
           id={inputId}
           name={name}
@@ -169,7 +169,7 @@ export function PasswordField({
         />
         <button
           aria-label={visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
-          className="absolute inset-y-0 right-1 inline-flex w-11 items-center justify-center rounded-xl text-[#526173] transition hover:text-[#152033]"
+          className="absolute inset-y-0 right-1 inline-flex w-11 items-center justify-center rounded-xl text-[#526173] transition hover:text-[var(--color-navy)]"
           onClick={() => setVisible((current) => !current)}
           type="button"
         >
@@ -193,7 +193,7 @@ export function PasswordRequirements({ password }: { password: string }) {
 
   return (
     <div className="rounded-2xl border border-[#DDE3EA] bg-[#F5F7FA] p-4">
-      <p className="text-sm font-semibold text-[#152033]">Votre mot de passe doit contenir :</p>
+      <p className="text-sm font-semibold text-[var(--color-navy)]">Votre mot de passe doit contenir :</p>
       <ul className="mt-3 grid gap-2">
         {checks.map((check) => (
           <li
@@ -214,7 +214,7 @@ export function SubmitButton({ idleLabel, pendingLabel }: { idleLabel: string; p
 
   return (
     <Button
-      className="min-h-[54px] w-full rounded-2xl bg-[#E31E24] py-3 text-[15px] font-semibold text-white shadow-[0_14px_32px_rgba(227,30,36,0.24)] hover:bg-[#C81A20]"
+      className="min-h-[54px] w-full rounded-2xl bg-[var(--color-primary)] py-3 text-[15px] font-semibold text-white shadow-[0_14px_32px_rgba(227,30,36,0.24)] hover:bg-[var(--color-primary-hover)]"
       disabled={pending}
       type="submit"
     >
@@ -245,7 +245,7 @@ export function AuthFooterLink({
   return (
     <p className="text-sm leading-6 text-[#526173]">
       {prefix}{' '}
-      <Link className="font-semibold text-[#0756C9] underline-offset-4 hover:underline" href={href}>
+      <Link className="font-semibold text-[var(--color-navy-mid)] underline-offset-4 hover:underline" href={href}>
         {suffix}
       </Link>
     </p>

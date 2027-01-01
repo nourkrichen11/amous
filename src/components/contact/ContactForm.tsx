@@ -60,7 +60,7 @@ function SubmitButton() {
 
   return (
     <button
-      className="inline-flex min-h-[var(--touch-target)] w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-md)] bg-[var(--color-primary)] px-6 text-sm font-bold text-white transition-colors hover:bg-[#c70511] disabled:cursor-wait disabled:opacity-70 sm:w-auto"
+      className="inline-flex min-h-[var(--touch-target)] w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-md)] bg-[var(--color-primary)] px-6 text-sm font-bold text-white transition-colors hover:bg-[var(--color-primary-hover)] disabled:cursor-wait disabled:opacity-70 sm:w-auto"
       disabled={pending}
       type="submit"
     >

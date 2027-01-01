@@ -1,3 +1,4 @@
+import { pageTitle } from '@/config/brand'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -52,10 +53,10 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     openGraph: {
       description: category.seo?.metaDescription || category.shortDescription,
       images: category.image?.url ? [category.image.url] : [],
-      title: category.seo?.metaTitle || category.name
+      title: pageTitle(category.seo?.metaTitle || category.name)
     },
     robots: category.seo?.noIndex ? { index: false, follow: false } : undefined,
-    title: category.seo?.metaTitle || category.name
+    title: pageTitle(category.seo?.metaTitle || category.name)
   }
 }
 
@@ -70,7 +71,7 @@ function NoResults({ actions, description, title }: { actions: Array<{ href: str
           <Link
             className={
               action.primary
-                ? 'inline-flex min-h-[var(--touch-target)] items-center rounded-[var(--radius-md)] bg-[var(--color-primary)] px-4 text-sm font-semibold text-white hover:bg-[#c70511]'
+                ? 'inline-flex min-h-[var(--touch-target)] items-center rounded-[var(--radius-md)] bg-[var(--color-primary)] px-4 text-sm font-semibold text-white hover:bg-[var(--color-primary-hover)]'
                 : 'inline-flex min-h-[var(--touch-target)] items-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white px-4 text-sm font-semibold text-[var(--color-navy)] hover:border-[var(--color-navy)]'
             }
             href={action.href}

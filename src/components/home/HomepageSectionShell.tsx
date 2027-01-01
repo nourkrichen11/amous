@@ -25,7 +25,7 @@ export function HomepageSectionShell({ actionHref, actionLabel = 'Voir tout', ch
         </div>
         {actionHref ? (
           <Link
-            className="group/action inline-flex min-h-[var(--touch-target)] shrink-0 items-center gap-1.5 rounded-[var(--radius-sm)] text-sm font-semibold text-[var(--color-primary)] hover:text-[#c70511]"
+            className="group/action inline-flex min-h-[var(--touch-target)] shrink-0 items-center gap-1.5 rounded-[var(--radius-sm)] text-sm font-semibold text-[var(--color-primary)] hover:text-[var(--color-primary-hover)]"
             href={actionHref}
           >
             {actionLabel}

@@ -23,8 +23,8 @@ const benefits = [
 
 export function AuthBrandPanel() {
   return (
-    <aside className="relative hidden overflow-hidden bg-[#061F4A] text-white lg:flex lg:flex-col">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(227,30,36,0.16),_transparent_34%),linear-gradient(135deg,_rgba(7,86,201,0.18),_transparent_45%)]" />
+    <aside className="relative hidden overflow-hidden bg-[var(--color-navy)] text-white lg:flex lg:flex-col">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(237,20,40,0.16),_transparent_34%),linear-gradient(135deg,_rgba(14,70,112,0.45),_transparent_45%)]" />
       <div className="absolute inset-y-0 right-0 w-px bg-white/10" />
       <div className="absolute inset-x-0 bottom-0 h-72 overflow-hidden opacity-25">
         <Image
@@ -35,7 +35,7 @@ export function AuthBrandPanel() {
           src="/hero-amous-bricostar.png"
           unoptimized
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#061F4A] via-[#061F4A]/88 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-navy)] via-[var(--color-navy)]/88 to-transparent" />
       </div>
 
       <div className="relative z-10 flex h-full flex-col justify-center gap-5 p-8 2xl:gap-6 2xl:p-10">
@@ -53,7 +53,7 @@ export function AuthBrandPanel() {
           <div className="mt-4 space-y-2 2xl:mt-5">
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/70">Votre espace client</p>
             <h2 className="max-w-sm text-[26px] font-semibold leading-tight 2xl:text-[28px]">{BRAND_NAME}</h2>
-            <p className="text-base font-medium text-[#D9E7FF]">Quincaillerie générale</p>
+            <p className="text-base font-medium text-[var(--color-footer-muted)]">Quincaillerie générale</p>
             <p className="line-clamp-3 max-w-md text-sm leading-5 text-white/78">
               Accédez à votre compte pour suivre vos commandes, gérer vos informations de livraison et retrouver
               rapidement les produits adaptés à vos besoins.
@@ -68,7 +68,7 @@ export function AuthBrandPanel() {
               key={title}
             >
               <div className="flex items-center gap-3">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#E31E24] text-white shadow-[0_10px_24px_rgba(227,30,36,0.28)]">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-primary)] text-white shadow-[0_10px_24px_rgba(227,30,36,0.28)]">
                   <Icon size={18} />
                 </span>
                 <p className="text-sm font-semibold">{title}</p>

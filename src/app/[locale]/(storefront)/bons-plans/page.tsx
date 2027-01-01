@@ -37,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: { canonical: PATH },
     description: DESCRIPTION,
     openGraph: { description: DESCRIPTION, title: TITLE },
-    title: `${TITLE} | Amous BricoStar`
+    title: TITLE
   }
 }
 
@@ -195,7 +195,7 @@ export default async function BonsPlansPage({ params, searchParams }: BonsPlansP
                   {hasFilters ? 'Retirez un filtre pour voir plus de promotions.' : 'De nouvelles promotions arrivent régulièrement. En attendant, découvrez toute la boutique.'}
                 </p>
                 <Link
-                  className="mt-5 inline-flex min-h-[var(--touch-target)] items-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-primary)] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#c70511]"
+                  className="mt-5 inline-flex min-h-[var(--touch-target)] items-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-primary)] px-5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-primary-hover)]"
                   href={hasFilters ? clearHref : '/boutique'}
                 >
                   {hasFilters ? 'Réinitialiser les filtres' : 'Voir la boutique'}
@@ -214,7 +214,7 @@ export default async function BonsPlansPage({ params, searchParams }: BonsPlansP
             </p>
           </div>
           <Link
-            className="mt-5 inline-flex min-h-[var(--touch-target)] shrink-0 items-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-primary)] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#c70511] lg:mt-0"
+            className="mt-5 inline-flex min-h-[var(--touch-target)] shrink-0 items-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-primary)] px-5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-primary-hover)] lg:mt-0"
             href="/contact"
           >
             Demander un devis

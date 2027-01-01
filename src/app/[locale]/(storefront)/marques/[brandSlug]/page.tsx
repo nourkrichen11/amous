@@ -75,7 +75,7 @@ function NoResults({ actions, description, title }: { actions: Array<{ href: str
           <Link
             className={
               action.primary
-                ? 'inline-flex min-h-[var(--touch-target)] items-center rounded-[var(--radius-md)] bg-[var(--color-primary)] px-4 text-sm font-semibold text-white hover:bg-[#c70511]'
+                ? 'inline-flex min-h-[var(--touch-target)] items-center rounded-[var(--radius-md)] bg-[var(--color-primary)] px-4 text-sm font-semibold text-white hover:bg-[var(--color-primary-hover)]'
                 : 'inline-flex min-h-[var(--touch-target)] items-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white px-4 text-sm font-semibold text-[var(--color-navy)] hover:border-[var(--color-navy)]'
             }
             href={action.href}

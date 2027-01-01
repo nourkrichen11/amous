@@ -240,7 +240,7 @@ export function HeaderShell({ categories = [], data, locale }: HeaderShellProps)
   return (
     <header
       // Not sticky: the header scrolls away with the page.
-      className="relative z-40 border-t-4 border-[var(--color-primary)] text-white shadow-[0_6px_20px_rgb(4_20_52/0.25)]"
+      className="relative z-40 border-t-4 border-[var(--color-primary)] text-white shadow-[0_6px_20px_rgb(6_31_51/0.3)]"
       style={{ backgroundColor: 'var(--color-header-bg)' }}
     >
       <div className="container-wide">
@@ -305,7 +305,7 @@ export function HeaderShell({ categories = [], data, locale }: HeaderShellProps)
           <ul className="w-[17rem] shrink-0 xl:w-[20rem]">
             <CategoriesDropdown
               categories={categories}
-              className="inline-flex min-h-[52px] w-full items-center justify-between gap-3 rounded-lg bg-[var(--color-primary)] px-5 text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_6px_16px_rgb(227_6_19/0.35)] transition-colors hover:bg-[#c90511]"
+              className="inline-flex min-h-[52px] w-full items-center justify-between gap-3 rounded-lg bg-[var(--color-primary)] px-5 text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_6px_16px_rgb(227_6_19/0.35)] transition-colors hover:bg-[var(--color-primary-hover)]"
               href="/nos-categories"
               isRtl={isRtl}
               label={
@@ -334,7 +334,7 @@ export function HeaderShell({ categories = [], data, locale }: HeaderShellProps)
                 />
               </div>
               <button
-                className="shrink-0 bg-[var(--color-primary)] px-7 text-sm font-extrabold uppercase tracking-wide text-white transition-colors hover:bg-[#c90511]"
+                className="shrink-0 bg-[var(--color-primary)] px-7 text-sm font-extrabold uppercase tracking-wide text-white transition-colors hover:bg-[var(--color-primary-hover)]"
                 type="submit"
               >
                 {searchButtonLabel}
@@ -389,7 +389,7 @@ export function HeaderShell({ categories = [], data, locale }: HeaderShellProps)
             aria-label={t(locale, 'navigation.menu')}
             aria-modal="true"
             className={[
-              'absolute top-0 flex h-full w-[min(90vw,24rem)] flex-col border-[var(--color-border)] bg-[var(--color-surface)] shadow-xl',
+              'absolute top-0 flex h-full w-[min(90vw,24rem)] flex-col border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] shadow-xl',
               isRtl ? 'right-0 border-l' : 'left-0 border-r'
             ].join(' ')}
             role="dialog"

@@ -1,3 +1,4 @@
+import { pageTitle } from '@/config/brand'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
       canonical: `/p/${product.slug}`
     },
     description: product.seoDescription || product.shortDescription,
-    title: product.seoTitle || product.name
+    title: pageTitle(product.seoTitle || product.name)
   }
 }
 
@@ -214,7 +215,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <Link
                 className={
                   isUnavailable
-                    ? 'mt-3 inline-flex min-h-[var(--touch-target)] w-full items-center justify-center rounded-md bg-[var(--color-primary)] px-4 font-semibold text-white hover:bg-[#c70511]'
+                    ? 'mt-3 inline-flex min-h-[var(--touch-target)] w-full items-center justify-center rounded-md bg-[var(--color-primary)] px-4 font-semibold text-white hover:bg-[var(--color-primary-hover)]'
                     : 'mt-3 inline-flex min-h-[var(--touch-target)] w-full items-center justify-center rounded-md border border-[var(--color-navy)] px-4 font-semibold text-[var(--color-navy)] hover:bg-[var(--color-navy-soft)]'
                 }
                 href={whatsappHref}

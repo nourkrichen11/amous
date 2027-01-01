@@ -46,7 +46,7 @@ export function HeroSlidePanel({ asH1 = false, priority = false, slide }: HeroSl
           unoptimized
         />
       </div>
-      <div className={`relative hidden aspect-[16/5] w-full sm:block ${desktopSrc === DEFAULT_HERO ? 'bg-[#082B46]' : 'bg-slate-100'}`}>
+      <div className={`relative hidden aspect-[16/5] w-full sm:block ${desktopSrc === DEFAULT_HERO ? 'bg-[linear-gradient(90deg,var(--color-navy)_50%,var(--color-navy-mid)_50%)]' : 'bg-slate-100'}`}>
         <Image
           alt={slide.desktopImage.alt || slide.title}
           className="object-contain object-center"

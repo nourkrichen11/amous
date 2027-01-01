@@ -32,8 +32,8 @@ function CategoryRailItem({ active, category, href, label }: CategoryRailItemPro
       aria-current={active ? 'page' : undefined}
       className={`category-rail-item inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-sm font-semibold transition duration-200 focus-visible:outline-offset-2 md:h-11 md:gap-2 md:px-4 ${
         active
-          ? 'border-[#1d4ed8] bg-[#1d4ed8] text-white shadow-[0_8px_18px_rgb(29_78_216_/_0.22)]'
-          : 'border-[#d8dee6] bg-white text-[#172033] shadow-[0_1px_2px_rgb(15_23_42_/_0.04)] hover:-translate-y-px hover:border-[#93c5fd] hover:bg-[#eff6ff] hover:shadow-[0_8px_18px_rgb(15_23_42_/_0.08)]'
+          ? 'border-[var(--color-navy)] bg-[var(--color-navy)] text-white shadow-[0_8px_18px_rgb(8_43_70_/_0.22)]'
+          : 'border-[#d8dee6] bg-white text-[var(--color-navy)] shadow-[0_1px_2px_rgb(15_23_42_/_0.04)] hover:-translate-y-px hover:border-[var(--color-navy-mid)] hover:bg-[var(--color-navy-soft)] hover:shadow-[0_8px_18px_rgb(15_23_42_/_0.08)]'
       }`}
       data-active={active ? 'true' : undefined}
       href={href}
@@ -169,7 +169,7 @@ export function CategoryRail({ categories, params, path }: CategoryRailProps) {
       {canScrollPrevious ? (
         <button
           aria-label="Faire defiler les categories vers la gauche"
-          className="absolute start-1 top-1/2 hidden size-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#d8dee6] bg-white text-[#172033] shadow-[0_8px_20px_rgb(15_23_42_/_0.14)] transition hover:border-[#93c5fd] hover:bg-[#eff6ff] md:inline-flex"
+          className="absolute start-1 top-1/2 hidden size-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#d8dee6] bg-white text-[var(--color-navy)] shadow-[0_8px_20px_rgb(15_23_42_/_0.14)] transition hover:border-[var(--color-navy-mid)] hover:bg-[var(--color-navy-soft)] md:inline-flex"
           onClick={() => scrollToItem('previous')}
           type="button"
         >
@@ -180,7 +180,7 @@ export function CategoryRail({ categories, params, path }: CategoryRailProps) {
       {canScrollNext ? (
         <button
           aria-label="Faire defiler les categories vers la droite"
-          className="absolute end-1 top-1/2 hidden size-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#d8dee6] bg-white text-[#172033] shadow-[0_8px_20px_rgb(15_23_42_/_0.14)] transition hover:border-[#93c5fd] hover:bg-[#eff6ff] md:inline-flex"
+          className="absolute end-1 top-1/2 hidden size-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#d8dee6] bg-white text-[var(--color-navy)] shadow-[0_8px_20px_rgb(15_23_42_/_0.14)] transition hover:border-[var(--color-navy-mid)] hover:bg-[var(--color-navy-soft)] md:inline-flex"
           onClick={() => scrollToItem('next')}
           type="button"
         >

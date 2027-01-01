@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
       canonical: `/boutique`
     },
     description: 'Découvrez tous les produits, outils et équipements Amous BricoStar pour vos travaux professionnels et vos projets.',
-    title: 'Boutique | Amous BricoStar'
+    title: 'Boutique'
   }
 }
 

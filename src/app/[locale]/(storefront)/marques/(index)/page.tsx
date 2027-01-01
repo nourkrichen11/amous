@@ -100,7 +100,7 @@ export default async function BrandsPage({ params }: BrandsPageProps) {
               <h2 className="text-lg font-bold text-[var(--color-navy)]">{t(locale, 'brands.emptyTitle')}</h2>
               <p className="mt-1.5 text-sm text-[var(--color-text-muted)]">{t(locale, 'brands.emptyDescription')}</p>
               <Link
-                className="mt-5 inline-flex min-h-[var(--touch-target)] items-center rounded-[var(--radius-md)] bg-[var(--color-primary)] px-4 text-sm font-semibold text-white hover:bg-[#c70511]"
+                className="mt-5 inline-flex min-h-[var(--touch-target)] items-center rounded-[var(--radius-md)] bg-[var(--color-primary)] px-4 text-sm font-semibold text-white hover:bg-[var(--color-primary-hover)]"
                 href={`/boutique`}
               >
                 {t(locale, 'brands.browseShop')}
@@ -129,7 +129,7 @@ export default async function BrandsPage({ params }: BrandsPageProps) {
           </div>
           <div className="mt-5 flex flex-wrap gap-3 lg:mt-0 lg:shrink-0">
             <Link
-              className="inline-flex min-h-[var(--touch-target)] items-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-primary)] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#c70511]"
+              className="inline-flex min-h-[var(--touch-target)] items-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-primary)] px-5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-primary-hover)]"
               href={`/nos-categories`}
             >
               {t(locale, 'brands.ctaCategories')}

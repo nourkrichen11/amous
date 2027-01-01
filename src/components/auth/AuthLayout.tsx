@@ -29,10 +29,10 @@ export function AuthLayout({ children, footer, locale, subtitle, title }: AuthLa
                 </div>
 
                 <div className="space-y-1.5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0756C9]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-navy-mid)]">
                     {locale === 'fr' ? 'Espace client' : 'مساحة العميل'}
                   </p>
-                  <h1 className="text-[28px] font-semibold leading-tight text-[#152033] sm:text-[30px]">{title}</h1>
+                  <h1 className="text-[28px] font-semibold leading-tight text-[var(--color-navy)] sm:text-[30px]">{title}</h1>
                   <p className="text-sm leading-6 text-[#526173]">{subtitle}</p>
                 </div>
 

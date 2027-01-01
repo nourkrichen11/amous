@@ -1,3 +1,4 @@
+import { pageTitle } from '@/config/brand'
 import type { Metadata } from 'next'
 import { BestSellingProductsSection } from '@/components/home/BestSellingProductsSection'
 import { CurrentPromotionsSection } from '@/components/home/CurrentPromotionsSection'
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
       canonical: `/`
     },
     description: metadata.description,
-    title: metadata.title
+    title: pageTitle(metadata.title)
   }
 }
 

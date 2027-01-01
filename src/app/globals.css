@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --color-primary: #e30613;
+  /* Brand colours from the Amous BricoStar logo and hero banner. */
+  --color-primary: #ed1428;
+  --color-primary-hover: #c8101f;
   --color-primary-foreground: #ffffff;
-  --color-secondary: #111827;
-  --color-accent: #e30613;
+  --color-secondary: #061f33;
+  --color-accent: #ed1428;
   --color-background: #f8fafc;
   --color-surface: #ffffff;
   --color-text: #111827;
@@ -14,15 +16,15 @@
   --color-warning: #b45309;
   --color-error: #b91c1c;
   --color-focus: #2563eb;
-  --color-navy: #17233b;
-  --color-navy-strong: #111c34;
-  --color-navy-soft: #eef2f8;
-  /* Navy taken from the logo's background in the brand banner. */
-  --color-header-bg: #011737;
+  --color-navy: #082b46;
+  --color-navy-strong: #061f33;
+  --color-navy-mid: #0e4670;
+  --color-navy-soft: #eaf1f7;
+  --color-header-bg: #082b46;
   --color-image-well: #f5f7fa;
-  --color-footer-bg: #101827;
-  --color-footer-deep: #0b1220;
-  --color-footer-muted: #9aa8bf;
+  --color-footer-bg: #082b46;
+  --color-footer-deep: #061f33;
+  --color-footer-muted: #9fb7cc;
   --color-footer-line: rgb(255 255 255 / 0.08);
   --container-page: 1200px;
   --container-wide: 1520px;

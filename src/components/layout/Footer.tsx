@@ -167,7 +167,7 @@ export function Footer({ locale, logoUrl = BRAND_LOGO_WHITE, settings }: FooterP
           {askHref && askLabel ? (
             <a
               aria-label={askLabel}
-              className="mt-5 inline-flex min-h-[var(--touch-target)] w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-primary)] px-5 text-sm font-bold text-white transition-colors hover:bg-[#c70511] sm:w-auto"
+              className="mt-5 inline-flex min-h-[var(--touch-target)] w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-primary)] px-5 text-sm font-bold text-white transition-colors hover:bg-[var(--color-primary-hover)] sm:w-auto"
               href={askHref}
               {...(store.whatsappNumber ? { rel: 'noopener noreferrer', target: '_blank' } : {})}
             >

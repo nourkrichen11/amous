@@ -23,7 +23,7 @@ function SubmitButton({ className, disabled, locale }: { className?: string; dis
   return (
     <button
       className={cn(
-        'min-h-[var(--touch-target)] rounded-md bg-[var(--color-primary)] px-4 font-semibold text-white transition-colors hover:bg-[#c70511] disabled:cursor-not-allowed disabled:opacity-60',
+        'min-h-[var(--touch-target)] rounded-md bg-[var(--color-primary)] px-4 font-semibold text-white transition-colors hover:bg-[var(--color-primary-hover)] disabled:cursor-not-allowed disabled:opacity-60',
         className
       )}
       disabled={disabled || status.pending}

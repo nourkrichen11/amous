@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description: metaDescription,
       title: 'Nos catégories | Amous BricoStar'
     },
-    title: 'Nos catégories | Amous BricoStar'
+    title: 'Nos catégories'
   }
 }
 
