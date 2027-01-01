@@ -11,8 +11,12 @@ export type StoreProfile = {
   addressLines: string[]
   /** Undefined until confirmed coordinates are configured. */
   mapEmbedUrl?: string
+  /** Opens the store's Google Maps listing (or its pin when no listing id is set). */
+  mapPlaceUrl?: string
   directionsUrl?: string
   phones: Array<{ display: string; href: string }>
+  /** The single number shown publicly (contact page, footer): storeConfig.contactPhone, else the first valid phone. */
+  contactPhone?: { display: string; href: string }
   whatsappNumber?: string
   email?: string
   socialLinks: Array<{ label: string; url: string }>
@@ -23,8 +27,19 @@ export type StoreProfile = {
 }
 
 export function getMapEmbedUrl(config: StoreConfig = storeConfig): string | undefined {
+  if (config.map.placeCid) {
+    return `https://maps.google.com/maps?cid=${config.map.placeCid}&hl=fr&z=16&output=embed`
+  }
   const point = config.map.coordinates
   return point ? `https://www.google.com/maps?q=${point.lat},${point.lng}&hl=fr&z=16&output=embed` : undefined
+}
+
+export function getMapPlaceUrl(config: StoreConfig = storeConfig): string | undefined {
+  if (config.map.placeCid) {
+    return `https://maps.google.com/?cid=${config.map.placeCid}`
+  }
+  const point = config.map.coordinates
+  return point ? `https://www.google.com/maps/search/?api=1&query=${point.lat},${point.lng}` : undefined
 }
 
 export function getDirectionsUrl(config: StoreConfig = storeConfig): string | undefined {
@@ -60,9 +75,11 @@ export function getStoreProfile(settings: SiteSettingsData, config: StoreConfig 
     hasOpeningHours: hasOpeningHours(config.openingHours),
     legalName: config.legalName,
     mapEmbedUrl: getMapEmbedUrl(config),
+    mapPlaceUrl: getMapPlaceUrl(config),
     openingHours: groupOpeningHours(config.openingHours),
     openingRules: config.openingHours,
     phones,
+    contactPhone: getPublicPhone(config.contactPhone) ?? phones[0],
     socialLinks: settings.socialLinks ?? [],
     timezone: config.timezone,
     whatsappNumber: getPublicWhatsappNumber(settings.whatsappNumber) ?? getPublicWhatsappNumber(config.whatsappNumber)

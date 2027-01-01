@@ -5,7 +5,7 @@ import { storeConfig } from '@/config/store'
 import type { DeliveryConfigView } from '@/features/cart/types'
 
 import { buildFooterFaq } from './faq'
-import { getDirectionsUrl, getMapEmbedUrl, getStoreProfile } from './profile'
+import { getDirectionsUrl, getMapEmbedUrl, getMapPlaceUrl, getStoreProfile } from './profile'
 
 const delivery: DeliveryConfigView = {
   defaultDeliveryFee: 7000,
@@ -29,7 +29,8 @@ describe('store profile', () => {
     expect(profile.phones.map((phone) => phone.href)).toEqual(['tel:+21697230340', 'tel:+21621028038'])
     expect(profile.addressLines).toEqual(storeConfig.address.lines)
     expect(profile.email).toBeUndefined()
-    expect(profile.whatsappNumber).toBeUndefined()
+    // Placeholder CMS WhatsApp is dropped; the confirmed store line is used instead.
+    expect(profile.whatsappNumber).toBe('21621028038')
     expect(profile.hasOpeningHours).toBe(false)
   })
 
@@ -42,13 +43,21 @@ describe('store profile', () => {
   })
 
   it('only exposes a map and directions once confirmed coordinates are configured', () => {
-    expect(getMapEmbedUrl()).toBeUndefined()
-    expect(getDirectionsUrl()).toBeUndefined()
+    const withoutMap: StoreConfig = { ...storeConfig, map: {} }
+    expect(getMapEmbedUrl(withoutMap)).toBeUndefined()
+    expect(getMapPlaceUrl(withoutMap)).toBeUndefined()
+    expect(getDirectionsUrl(withoutMap)).toBeUndefined()
 
     const withCoordinates: StoreConfig = { ...storeConfig, map: { coordinates: { lat: 34.8, lng: 10.7 } } }
     expect(getMapEmbedUrl(withCoordinates)).toBe('https://www.google.com/maps?q=34.8,10.7&hl=fr&z=16&output=embed')
     expect(getDirectionsUrl(withCoordinates)).toBe('https://www.google.com/maps/dir/?api=1&destination=34.8,10.7')
     expect(getStoreProfile({ siteName: 'Amous' }, withCoordinates).mapEmbedUrl).toContain('output=embed')
+  })
+
+  it('links straight to the Google Maps listing when its id is known', () => {
+    const withListing: StoreConfig = { ...storeConfig, map: { coordinates: { lat: 34.8, lng: 10.7 }, placeCid: '123' } }
+    expect(getMapPlaceUrl(withListing)).toBe('https://maps.google.com/?cid=123')
+    expect(getMapEmbedUrl(withListing)).toBe('https://maps.google.com/maps?cid=123&hl=fr&z=16&output=embed')
   })
 })
 

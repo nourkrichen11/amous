@@ -65,7 +65,7 @@ describe('HeaderShell', () => {
     expect(screen.getAllByRole('link', { name: 'Boutique' })[0]).toHaveAttribute('aria-current', 'page')
     expect(screen.getAllByRole('link', { name: 'Accueil' })[0]).not.toHaveAttribute('aria-current')
     expect(screen.getAllByRole('link', { name: 'Marques' })[0]).not.toHaveAttribute('aria-current')
-    expect(screen.getAllByRole('link', { name: /Catégories/ })[0]).toHaveAttribute('href', '/nos-categories')
+    expect(screen.getAllByRole('link', { name: /catégories/i })[0]).toHaveAttribute('href', '/nos-categories')
     expect(screen.getAllByRole('link', { name: 'Panier' })[0]).toBeInTheDocument()
   })
 

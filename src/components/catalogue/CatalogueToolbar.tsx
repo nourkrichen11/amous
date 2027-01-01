@@ -16,7 +16,8 @@ type CatalogueToolbarProps = {
   defaultPageSize: number
   defaultSort: string
   /** Props for the mobile filter drawer (same data as the desktop sidebar). */
-  filterProps: Omit<CatalogueFiltersProps, 'variant'>
+  /** Omit to hide the mobile "Filtres" button (pages without filters). */
+  filterProps?: Omit<CatalogueFiltersProps, 'variant'>
   page: number
   pageSize: number
   params: Record<string, string | undefined>
@@ -72,9 +73,11 @@ export function CatalogueToolbar({ activeFilters, clearHref, defaultPageSize, de
         </p>
 
         <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-          <div className="lg:hidden">
-            <CatalogueFilters {...filterProps} variant="mobile" />
-          </div>
+          {filterProps ? (
+            <div className="lg:hidden">
+              <CatalogueFilters {...filterProps} variant="mobile" />
+            </div>
+          ) : null}
           <div className="min-w-[10.5rem] flex-1 sm:flex-none">
             <SubmitSelect id="catalogue-sort" label="Trier par" name="sort" options={sortOptions} params={params} path={path} value={sortValue} />
           </div>

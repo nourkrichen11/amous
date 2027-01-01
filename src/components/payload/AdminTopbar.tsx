@@ -1,6 +1,6 @@
 'use client'
 
-import { Logout, useAuth } from '@payloadcms/ui'
+import { useAuth } from '@payloadcms/ui'
 import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { Bell, ChevronDown, Package, Search, ShoppingCart, Users, X } from 'lucide-react'
@@ -216,7 +216,9 @@ function AdminProfile() {
           <Link href="/admin/account" onClick={() => setIsOpen(false)}>Mon profil</Link>
           <Link href="/admin/globals/site-settings" onClick={() => setIsOpen(false)}>Parametres</Link>
           <div className="amous-topbar-profile__divider" />
-          <Logout />
+          {/* Full page load: /deconnexion is a Route Handler that redirects home. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a className="amous-admin-logout" href="/deconnexion">Se deconnecter</a>
         </div>
       ) : null}
     </div>

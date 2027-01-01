@@ -17,6 +17,8 @@
   --color-navy: #17233b;
   --color-navy-strong: #111c34;
   --color-navy-soft: #eef2f8;
+  /* Navy taken from the logo's background in the brand banner. */
+  --color-header-bg: #011737;
   --color-image-well: #f5f7fa;
   --color-footer-bg: #101827;
   --color-footer-deep: #0b1220;

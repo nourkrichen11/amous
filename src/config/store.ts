@@ -32,9 +32,16 @@ export type StoreConfig = {
      * ("Route Menzel Chaker Km 4, Sfax" is read by Google as directions Menzel Chaker → Sfax).
      */
     coordinates?: { lat: number; lng: number }
+    /**
+     * Google Maps listing id ("cid") of the store. When set, links open the
+     * listing itself (name, photos, reviews) instead of a bare pin.
+     */
+    placeCid?: string
   }
   /** Public phone numbers, in display order. */
   phones: string[]
+  /** The single number shown on the contact page (also used in its SEO data). */
+  contactPhone: string
   /** Only set once the number is confirmed as an active WhatsApp line. */
   whatsappNumber?: string
   /** Only set once the address is confirmed as monitored. */
@@ -52,10 +59,14 @@ export const storeConfig: StoreConfig = {
   email: undefined,
   legalName: "ETS AMOUS D'ÉQUIPEMENT",
   map: {
-    coordinates: undefined
+    // "quincaillerie amous" listing, QP36+9RJ Route Manzel Chaker, Sfax (checked 2026-12-10).
+    coordinates: { lat: 34.7534526, lng: 10.7120236 },
+    placeCid: '17913148349060189081'
   },
   openingHours: [],
   phones: ['+216 97 230 340', '+216 21 028 038'],
+  contactPhone: '+216 21 028 038',
   timezone: commerceConfig.timezone,
-  whatsappNumber: undefined
+  // Same line the site header already advertises as WhatsApp.
+  whatsappNumber: '+216 21 028 038'
 }

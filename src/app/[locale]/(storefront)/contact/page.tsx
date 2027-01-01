@@ -1,4 +1,4 @@
-import { Clock, ExternalLink, Mail, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react'
+import { ChevronRight, Clock, ExternalLink, Mail, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
@@ -39,41 +39,41 @@ function QuickCard({
   href,
   icon,
   label,
-  value
+  value,
+  valueDir
 }: {
-  accent?: 'primary' | 'whatsapp'
+  accent?: 'primary' | 'whatsapp' | 'navy'
   external?: boolean
   hint?: string
   href: string
   icon: ReactNode
   label: string
-  value?: string
+  value: string
+  valueDir?: 'ltr'
 }) {
+  const iconTone = {
+    navy: 'bg-[var(--color-navy-soft)] text-[var(--color-navy)] group-hover:bg-[var(--color-navy)] group-hover:text-white',
+    primary: 'bg-[#fde8ea] text-[var(--color-primary)] group-hover:bg-[var(--color-primary)] group-hover:text-white',
+    whatsapp: 'bg-emerald-50 text-emerald-600 group-hover:bg-emerald-500 group-hover:text-white'
+  }[accent]
+
   return (
     <a
-      className="group flex min-h-[88px] items-center gap-4 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-4 transition hover:-translate-y-0.5 hover:border-[var(--color-navy)]/30 hover:shadow-[0_8px_24px_rgba(15,23,42,0.08)] sm:p-5"
+      className="group flex h-full items-center gap-3.5 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-3.5 transition hover:-translate-y-0.5 hover:border-[var(--color-navy)]/30 hover:shadow-[0_8px_24px_rgba(15,23,42,0.08)] sm:gap-4 sm:p-5"
       href={href}
       {...(external ? { rel: 'noopener noreferrer', target: '_blank' } : {})}
     >
-      <span
-        aria-hidden="true"
-        className={
-          accent === 'whatsapp'
-            ? 'inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 transition-colors group-hover:bg-emerald-500 group-hover:text-white'
-            : 'inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#fde8ea] text-[var(--color-primary)] transition-colors group-hover:bg-[var(--color-primary)] group-hover:text-white'
-        }
-      >
+      <span aria-hidden="true" className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors sm:h-12 sm:w-12 ${iconTone}`}>
         {icon}
       </span>
-      <span className="min-w-0">
+      <span className="min-w-0 flex-1">
         <span className="block text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-text-muted)]">{label}</span>
-        {value ? (
-          <span className="mt-0.5 block break-all text-base font-bold text-[var(--color-navy)] tabular-nums" dir="ltr">
-            {value}
-          </span>
-        ) : null}
+        <span className="mt-0.5 block text-base font-bold leading-snug text-[var(--color-navy)] tabular-nums [overflow-wrap:anywhere]" dir={valueDir}>
+          {value}
+        </span>
         {hint ? <span className="mt-0.5 block text-sm text-[var(--color-text-muted)]">{hint}</span> : null}
       </span>
+      <ChevronRight aria-hidden="true" className="shrink-0 text-[var(--color-text-muted)] transition-transform group-hover:translate-x-0.5 rtl:rotate-180" size={18} />
       {external ? <span className="sr-only"> (nouvel onglet)</span> : null}
     </a>
   )
@@ -82,7 +82,9 @@ function QuickCard({
 export default async function ContactPage({ params }: ContactPageProps) {
   const locale = await resolveLocaleFromParams(params)
   const settings = await getSiteSettings(locale)
-  const store = getStoreProfile(settings)
+  const profile = getStoreProfile(settings)
+  // The contact page shows a single number (storeConfig.contactPhone).
+  const store = { ...profile, phones: profile.contactPhone ? [profile.contactPhone] : [] }
   const siteUrl = getPublicSiteUrl().replace(/\/$/, '')
   const title = t(locale, 'contact.title')
 
@@ -102,23 +104,27 @@ export default async function ContactPage({ params }: ContactPageProps) {
     <main className="bg-[var(--color-background)] pb-8 lg:pb-12" id="main-content">
       <script dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll('<', '\\u003c') }} type="application/ld+json" />
 
-      <header className="border-b border-[var(--color-border)] bg-white">
-        <div className="container-catalog pb-6 pt-4 sm:pb-8 sm:pt-5 lg:pb-10">
-          <Breadcrumbs items={[{ label: title }]} locale={locale} />
-          <div className="mt-5 lg:mt-7">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-primary)]">{t(locale, 'contact.eyebrow')}</p>
-            <h1 className="mt-2 text-3xl font-bold tracking-normal text-[var(--color-navy)] sm:text-4xl lg:text-[44px] lg:leading-[1.12]">{title}</h1>
-            <p className="mt-3 max-w-[760px] text-base leading-7 text-[var(--color-text-muted)] sm:text-lg">{t(locale, 'contact.description')}</p>
-          </div>
-        </div>
-      </header>
+      <div className="container-catalog pt-4 sm:pt-5">
+        <Breadcrumbs items={[{ label: title }]} locale={locale} />
+        <h1 className="mt-3 text-2xl font-bold text-[var(--color-navy)] sm:text-3xl">{title}</h1>
 
-      <div className="container-catalog">
-        <section aria-labelledby="contact-quick-title" className="mt-6 lg:mt-8">
+        <section aria-labelledby="contact-quick-title" className="mt-5">
           <h2 className="sr-only" id="contact-quick-title">
             {t(locale, 'contact.quickTitle')}
           </h2>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4" role="list">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4 [&>li]:min-w-0" role="list">
+            {store.phones.map((phone) => (
+              <li key={phone.href}>
+                <QuickCard
+                  hint={t(locale, 'contact.callHint')}
+                  href={phone.href}
+                  icon={<Phone size={20} />}
+                  label={t(locale, 'contact.call')}
+                  value={phone.display}
+                  valueDir="ltr"
+                />
+              </li>
+            ))}
             {store.whatsappNumber ? (
               <li>
                 <QuickCard
@@ -126,19 +132,28 @@ export default async function ContactPage({ params }: ContactPageProps) {
                   external
                   hint={t(locale, 'contact.whatsappHint')}
                   href={`https://wa.me/${store.whatsappNumber}`}
-                  icon={<MessageCircle size={22} />}
+                  icon={<MessageCircle size={20} />}
                   label={t(locale, 'contact.whatsapp')}
+                  value={t(locale, 'contact.whatsappValue')}
                 />
               </li>
             ) : null}
-            {store.phones.map((phone) => (
-              <li key={phone.href}>
-                <QuickCard href={phone.href} icon={<Phone size={22} />} label={t(locale, 'contact.call')} value={phone.display} />
+            {store.mapPlaceUrl ? (
+              <li>
+                <QuickCard
+                  accent="navy"
+                  external
+                  hint={t(locale, 'contact.openMaps')}
+                  href={store.mapPlaceUrl}
+                  icon={<MapPin size={20} />}
+                  label={t(locale, 'contact.findUs')}
+                  value={store.addressLines.join(', ')}
+                />
               </li>
-            ))}
+            ) : null}
             {store.email ? (
               <li>
-                <QuickCard href={`mailto:${store.email}`} icon={<Mail size={22} />} label={t(locale, 'contact.email')} value={store.email} />
+                <QuickCard href={`mailto:${store.email}`} icon={<Mail size={20} />} label={t(locale, 'contact.email')} value={store.email} valueDir="ltr" />
               </li>
             ) : null}
           </ul>
@@ -184,19 +199,21 @@ export default async function ContactPage({ params }: ContactPageProps) {
                 </div>
               ) : null}
 
-              {store.directionsUrl ? (
-                <a
-                  className="mt-4 inline-flex min-h-[var(--touch-target)] items-center gap-2 rounded-[var(--radius-md)] border border-[var(--color-border)] px-4 text-sm font-semibold text-[var(--color-navy)] transition-colors hover:border-[var(--color-navy)]/40 hover:bg-[var(--color-navy-soft)]"
-                  href={store.directionsUrl}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <Navigation aria-hidden="true" size={16} />
-                  {t(locale, 'contact.directions')}
-                  <span className="sr-only"> (ouvre Google Maps dans un nouvel onglet)</span>
-                  <ExternalLink aria-hidden="true" className="opacity-60" size={14} />
-                </a>
-              ) : null}
+              <div className="mt-4">
+                {store.directionsUrl ? (
+                  <a
+                    className="flex min-h-[var(--touch-target)] w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-navy)] px-4 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-navy-strong)]"
+                    href={store.directionsUrl}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <Navigation aria-hidden="true" size={16} />
+                    {t(locale, 'contact.directions')}
+                    <span className="sr-only"> (ouvre Google Maps dans un nouvel onglet)</span>
+                    <ExternalLink aria-hidden="true" className="opacity-60" size={14} />
+                  </a>
+                ) : null}
+              </div>
             </section>
 
             <section aria-labelledby="contact-hours-title" className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-5 sm:p-6">

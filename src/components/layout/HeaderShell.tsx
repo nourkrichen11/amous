@@ -12,7 +12,13 @@ import type { HeaderData, HeaderNavItem } from '@/features/homepage/types'
 import type { Locale } from '@/i18n/config'
 import { t } from '@/i18n/config'
 
+import { CategoriesDropdown, type HeaderCategory } from './CategoriesDropdown'
+
+export type { HeaderCategory }
+
 type HeaderShellProps = {
+  /** Main categories with their subcategories, for the "Catégories" dropdown. */
+  categories?: HeaderCategory[]
   data: HeaderData
   locale: Locale
 }
@@ -28,7 +34,7 @@ const frenchCaptureNavigation: HeaderNavItem[] = [
   { id: 'shop', label: 'Boutique', url: '/boutique' },
   { id: 'categories', isCategoryTrigger: true, label: 'Catégories', url: '/nos-categories' },
   { id: 'brands', label: 'Marques', url: '/marques' },
-  { id: 'offers', label: 'Offres', url: '/offres' },
+  { id: 'offers', label: 'Bons plans', url: '/bons-plans' },
   { id: 'blog', label: 'Blog', url: '/blog' },
   { id: 'about', label: '\u00c0 propos', url: '/a-propos' },
   { id: 'contact', label: 'Contact', url: '/contact' }
@@ -41,7 +47,7 @@ const activeRouteAliases: Record<string, string[]> = {
   categories: ['/categories', '/nos-categories', '/c'],
   contact: ['/contact'],
   home: ['/'],
-  offers: ['/offres'],
+  offers: ['/bons-plans', '/offres'],
   shop: ['/boutique']
 }
 
@@ -86,7 +92,7 @@ function HeaderLogo({ logoUrl, siteLabel }: { logoUrl?: string; siteLabel: strin
   return (
     <Link
       aria-label={siteLabel}
-      className="inline-flex min-h-[52px] items-center rounded-sm text-[var(--color-text)]"
+      className="inline-flex min-h-[52px] shrink-0 items-center rounded-sm text-white"
       href={`/`}
     >
       {logoUrl ? (
@@ -94,7 +100,7 @@ function HeaderLogo({ logoUrl, siteLabel }: { logoUrl?: string; siteLabel: strin
           <Image alt={siteLabel} className="object-contain object-center" fill sizes="112px" src={logoUrl} unoptimized />
         </span>
       ) : (
-        <span className="text-2xl font-black tracking-normal text-[var(--color-primary)]">Amous</span>
+        <span className="text-2xl font-black tracking-normal text-white">Amous</span>
       )}
     </Link>
   )
@@ -114,14 +120,14 @@ function HeaderIconButton({
   text?: string
 }) {
   const className =
-    'relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-sm text-[var(--color-text)] transition-colors hover:text-[var(--color-primary)]'
+    'relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-sm text-white transition-colors hover:text-white/75'
 
   const badgeValue = typeof badge === 'number' ? Math.max(0, Math.min(badge, 99)) : undefined
 
   const content = (
     <>
       {children}
-      {text ? <span className="text-base font-medium">{text}</span> : null}
+      {text ? <span className="hidden text-base font-semibold xl:inline">{text}</span> : null}
       {typeof badgeValue === 'number' ? (
         <span className="absolute -end-1.5 -top-1.5 inline-flex min-h-5 min-w-5 items-center justify-center rounded-full bg-[var(--color-primary)] px-1 text-[11px] font-bold text-white">
           {badgeValue}
@@ -145,10 +151,9 @@ function HeaderIconButton({
   )
 }
 
-export function HeaderShell({ data, locale }: HeaderShellProps) {
+export function HeaderShell({ categories = [], data, locale }: HeaderShellProps) {
   const pathname = usePathname() || `/`
   const [drawerOpen, setDrawerOpen] = useState(false)
-  const [compact, setCompact] = useState(false)
   const [cartCount, setCartCount] = useState(0)
   const [currentUser, setCurrentUser] = useState<AuthUserSummary | null>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -163,6 +168,8 @@ export function HeaderShell({ data, locale }: HeaderShellProps) {
     [data.navigationItems, locale]
   )
   const activeNavId = useMemo(() => getActiveNavItemId(pathname, desktopNav), [desktopNav, pathname])
+  const allCategoriesLabel = locale === 'ar' ? 'جميع الفئات' : 'Toutes les catégories'
+  const searchButtonLabel = locale === 'ar' ? 'بحث' : 'Rechercher'
   const accountHref = currentUser ? `/mon-compte` : `/connexion`
   const accountText = currentUser ? 'Mon compte' : locale === 'fr' ? 'Se connecter' : t(locale, 'navigation.account')
 
@@ -213,21 +220,6 @@ export function HeaderShell({ data, locale }: HeaderShellProps) {
   }, [])
 
   useEffect(() => {
-    if (!data.stickyHeaderEnabled) {
-      return
-    }
-
-    const handleScroll = () => {
-      setCompact(window.scrollY > 16)
-    }
-
-    handleScroll()
-    window.addEventListener('scroll', handleScroll, { passive: true })
-
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [data.stickyHeaderEnabled])
-
-  useEffect(() => {
     if (!drawerOpen) {
       if (wasDrawerOpen.current) {
         triggerRef.current?.focus()
@@ -252,137 +244,148 @@ export function HeaderShell({ data, locale }: HeaderShellProps) {
 
   return (
     <header
-      className={[
-        data.stickyHeaderEnabled ? 'sticky top-0 z-40' : 'relative',
-        'border-b border-[var(--color-border)] bg-white'
-      ].join(' ')}
-      data-compact={compact}
+      // Not sticky: the header scrolls away with the page.
+      className="relative z-40 border-t-4 border-[var(--color-primary)] text-white shadow-[0_6px_20px_rgb(4_20_52/0.25)]"
+      style={{ backgroundColor: 'var(--color-header-bg)' }}
     >
-      <div
-        className={[
-          'container-wide transition-[padding] duration-200',
-          compact ? 'py-2 md:py-0' : 'py-3 md:py-0'
-        ].join(' ')}
-      >
-        <div className="grid items-center gap-3 md:min-h-[76px] md:grid-cols-[auto_minmax(16rem,1fr)_auto] md:gap-7">
-          <div className="flex min-w-0 items-center justify-between gap-3 md:justify-start">
-            <button
-              aria-expanded={drawerOpen}
-              aria-label={t(locale, 'navigation.menu')}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-sm border border-[var(--color-border)] bg-white md:hidden"
-              ref={triggerRef}
-              type="button"
-              onClick={() => setDrawerOpen(true)}
-            >
-              <Menu aria-hidden="true" size={22} />
-            </button>
-            <HeaderLogo logoUrl={logoUrl} siteLabel="Amous" />
-            {data.showCart ? (
-              <div className="md:hidden">
-                <HeaderIconButton badge={cartCount} href={`/panier`} label={t(locale, 'navigation.cart')}>
-                  <ShoppingCart aria-hidden="true" size={20} />
+      <div className="container-wide">
+        {/* Row 1: logo, main navigation, account / cart */}
+        <div
+          className="flex items-center justify-between gap-3 py-3 lg:min-h-[80px] lg:gap-6 lg:py-0"
+        >
+          <button
+            aria-expanded={drawerOpen}
+            aria-label={t(locale, 'navigation.menu')}
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-white/25 text-white transition-colors hover:bg-white/10 lg:hidden"
+            ref={triggerRef}
+            type="button"
+            onClick={() => setDrawerOpen(true)}
+          >
+            <Menu aria-hidden="true" size={22} />
+          </button>
+
+          <HeaderLogo logoUrl={logoUrl} siteLabel="Amous" />
+
+          <nav aria-label={t(locale, 'navigation.primary')} className="hidden min-w-0 flex-1 lg:block">
+            <ul className="flex flex-wrap items-center gap-y-1">
+              {/* Categories are reached through the red "Toutes les catégories" button below. */}
+              {desktopNav.filter((item) => !item.isCategoryTrigger).map((item) => {
+                const active = item.id === activeNavId
+                const linkClassName = [
+                  'relative inline-flex min-h-[48px] items-center gap-1.5 px-2.5 text-[15px] font-semibold transition-colors after:absolute after:inset-x-2.5 after:bottom-1.5 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-[var(--color-primary)] after:transition-transform hover:after:scale-x-100 xl:px-4 xl:text-base xl:after:inset-x-4',
+                  active ? 'text-white after:scale-x-100' : 'text-white/85 hover:text-white'
+                ].join(' ')
+
+                return (
+                  <li key={item.id}>
+                    <Link aria-current={active ? 'page' : undefined} className={linkClassName} href={item.url}>
+                      <span>{item.label}</span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
+
+          <div className="flex items-center justify-end gap-2 lg:gap-5">
+            {data.showAccount ? (
+              <div className="hidden lg:block">
+                <HeaderIconButton href={accountHref} label={t(locale, 'navigation.account')} text={accountText}>
+                  <UserRound aria-hidden="true" size={26} strokeWidth={1.8} />
                 </HeaderIconButton>
               </div>
             ) : null}
-          </div>
-
-          <form action={`/recherche`} className="hidden md:block">
-            <label className="sr-only" htmlFor="header-search-desktop">
-              {t(locale, 'navigation.search')}
-            </label>
-            <div className="mx-auto flex min-h-[46px] w-full max-w-[880px] items-center rounded-lg border border-[#d9dee7] bg-white px-4 shadow-[0_1px_0_rgb(15_23_42/0.03)]">
-              <Search aria-hidden="true" className="me-3 shrink-0 text-[#98a2b3]" size={20} strokeWidth={2} />
-              <input
-                className="w-full bg-transparent text-base text-[var(--color-text)] outline-none placeholder:text-[#667085] [unicode-bidi:plaintext]"
-                dir="auto"
-                id="header-search-desktop"
-                name="q"
-                placeholder={searchPlaceholder}
-                type="search"
-              />
-              <span aria-hidden="true" className="ms-4 hidden items-center gap-1 lg:flex">
-                <kbd className="rounded-md border border-[#d9dee7] bg-[#f8fafc] px-2 py-1 font-mono text-xs text-[#667085] shadow-sm">Ctrl</kbd>
-                <kbd className="rounded-md border border-[#d9dee7] bg-[#f8fafc] px-2 py-1 font-mono text-xs text-[#667085] shadow-sm">K</kbd>
-              </span>
-            </div>
-          </form>
-
-          <div className="hidden items-center justify-end gap-4 md:flex">
-            {data.showAccount ? (
-              <HeaderIconButton href={accountHref} label={t(locale, 'navigation.account')} text={accountText}>
-                <UserRound aria-hidden="true" size={25} strokeWidth={2} />
-              </HeaderIconButton>
-            ) : null}
-            <a
-              aria-label={`WhatsApp ${WHATSAPP_DISPLAY}`}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-sm text-[var(--color-text)] transition-colors hover:text-[#25D366]"
-              href={WHATSAPP_URL}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <WhatsAppIcon size={28} />
-              <span className="whitespace-nowrap text-base font-medium" dir="ltr">
-                {WHATSAPP_DISPLAY}
-              </span>
-            </a>
             {data.showCart ? (
               <HeaderIconButton badge={cartCount} href={`/panier`} label={t(locale, 'navigation.cart')}>
-                <ShoppingCart aria-hidden="true" size={31} strokeWidth={2} />
+                <ShoppingCart aria-hidden="true" size={28} strokeWidth={1.8} />
               </HeaderIconButton>
             ) : null}
           </div>
         </div>
 
-        <form action={`/recherche`} className="mt-3 md:hidden">
+        {/* Row 2: all categories, search, WhatsApp */}
+        <div
+          className="hidden items-center gap-6 pb-4 lg:flex"
+        >
+          <ul className="w-[17rem] shrink-0 xl:w-[20rem]">
+            <CategoriesDropdown
+              categories={categories}
+              className="inline-flex min-h-[52px] w-full items-center justify-between gap-3 rounded-lg bg-[var(--color-primary)] px-5 text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_6px_16px_rgb(227_6_19/0.35)] transition-colors hover:bg-[#c90511]"
+              href="/nos-categories"
+              isRtl={isRtl}
+              label={
+                <span className="inline-flex items-center gap-3">
+                  <Menu aria-hidden="true" size={20} strokeWidth={2.4} />
+                  {allCategoriesLabel}
+                </span>
+              }
+            />
+          </ul>
+
+          <form action={`/recherche`} className="min-w-0 flex-1">
+            <label className="sr-only" htmlFor="header-search-desktop">
+              {t(locale, 'navigation.search')}
+            </label>
+            <div className="flex min-h-[52px] w-full items-stretch overflow-hidden rounded-lg border-2 border-[var(--color-primary)] bg-white">
+              <div className="flex min-w-0 flex-1 items-center px-4">
+                <Search aria-hidden="true" className="me-3 shrink-0 text-[#667085]" size={20} strokeWidth={2} />
+                <input
+                  className="w-full bg-transparent text-base text-[var(--color-text)] outline-none placeholder:text-[#667085] [unicode-bidi:plaintext]"
+                  dir="auto"
+                  id="header-search-desktop"
+                  name="q"
+                  placeholder={searchPlaceholder}
+                  type="search"
+                />
+              </div>
+              <button
+                className="shrink-0 bg-[var(--color-primary)] px-7 text-sm font-extrabold uppercase tracking-wide text-white transition-colors hover:bg-[#c90511]"
+                type="submit"
+              >
+                {searchButtonLabel}
+              </button>
+            </div>
+          </form>
+
+          <a
+            aria-label={`WhatsApp ${WHATSAPP_DISPLAY}`}
+            className="inline-flex shrink-0 items-center gap-2.5 rounded-sm text-white transition-colors hover:text-[#25D366]"
+            href={WHATSAPP_URL}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <WhatsAppIcon size={28} />
+            <span className="whitespace-nowrap text-base font-bold" dir="ltr">
+              {WHATSAPP_DISPLAY}
+            </span>
+          </a>
+        </div>
+
+        <form action={`/recherche`} className="pb-3 lg:hidden">
           <label className="sr-only" htmlFor="header-search-mobile">
             {t(locale, 'navigation.search')}
           </label>
-          <div className="flex min-h-[48px] items-center rounded-lg border border-[var(--color-border)] bg-white px-3 shadow-[var(--shadow-subtle)]">
-            <Search aria-hidden="true" className="me-2 shrink-0 text-[var(--color-text-muted)]" size={18} />
-            <input
-              className="w-full bg-transparent text-[15px] outline-none [unicode-bidi:plaintext]"
-              dir="auto"
-              id="header-search-mobile"
-              name="q"
-              placeholder={searchPlaceholder}
-              type="search"
-            />
+          <div className="flex min-h-[48px] items-stretch overflow-hidden rounded-lg border-2 border-[var(--color-primary)] bg-white">
+            <div className="flex min-w-0 flex-1 items-center px-3">
+              <Search aria-hidden="true" className="me-2 shrink-0 text-[var(--color-text-muted)]" size={18} />
+              <input
+                className="w-full bg-transparent text-[15px] text-[var(--color-text)] outline-none [unicode-bidi:plaintext]"
+                dir="auto"
+                id="header-search-mobile"
+                name="q"
+                placeholder={searchPlaceholder}
+                type="search"
+              />
+            </div>
+            <button
+              aria-label={searchButtonLabel}
+              className="inline-flex shrink-0 items-center bg-[var(--color-primary)] px-4 text-white"
+              type="submit"
+            >
+              <Search aria-hidden="true" size={18} strokeWidth={2.4} />
+            </button>
           </div>
         </form>
-
-        <nav
-          aria-label={t(locale, 'navigation.primary')}
-          className={[
-            'hidden border-t border-[var(--color-border)] md:block',
-            compact ? 'pt-0' : 'pt-0'
-          ].join(' ')}
-        >
-          <ul className="flex flex-wrap items-center gap-x-0 gap-y-1">
-            {desktopNav.map((item) => {
-              const active = item.id === activeNavId
-
-              return (
-                <li key={item.id}>
-                  <Link
-                    aria-current={active ? 'page' : undefined}
-                    aria-haspopup={item.isCategoryTrigger ? 'menu' : undefined}
-                    className={[
-                      'relative inline-flex min-h-[54px] items-center gap-1.5 px-4 text-[15px] font-medium transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-center after:scale-x-0 after:bg-[var(--color-primary)] after:transition-transform lg:px-5 lg:text-base',
-                      active
-                        ? 'text-[var(--color-primary)] after:scale-x-100'
-                        : 'text-[var(--color-text)] hover:text-[var(--color-primary)]'
-                    ].join(' ')}
-                    data-mega-menu-trigger={item.isCategoryTrigger ? 'true' : undefined}
-                    href={item.url}
-                  >
-                    <span>{item.label}</span>
-                    {item.isCategoryTrigger ? <ChevronDown aria-hidden="true" className={isRtl ? 'rotate-180' : ''} size={16} /> : null}
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
-        </nav>
       </div>
 
       {drawerOpen ? (

@@ -20,7 +20,7 @@ export function CurrentPromotionsSection({ locale, products }: CurrentPromotions
   }
 
   return (
-    <HomepageSectionShell actionHref={`/boutique?promotion=1`} id="promotions" title="Promotions du moment">
+    <HomepageSectionShell actionHref={`/bons-plans`} id="promotions" title="Promotions du moment">
       <div className={`grid gap-4 ${products.length > 1 ? 'lg:grid-cols-2' : ''}`}>
         {products.slice(0, 2).map((product) => {
           const image = product.images[0]

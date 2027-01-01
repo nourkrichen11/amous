@@ -55,9 +55,11 @@ export function AccountLayout({
                 )
               })}
               <li className="pt-2">
-                <Link className="flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium hover:bg-slate-50" href={`/deconnexion`}>
+                {/* Full page load: /deconnexion is a Route Handler that redirects home. */}
+                {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+                <a className="flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium hover:bg-slate-50" href="/deconnexion">
                   Se deconnecter
-                </Link>
+                </a>
               </li>
             </ul>
           </nav>

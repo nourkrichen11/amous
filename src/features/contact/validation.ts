@@ -48,7 +48,7 @@ const contactSchema = z.object({
     .transform((value, ctx) => {
       const normalized = normalizePhone(value)
       if (!normalized) {
-        ctx.addIssue({ code: 'custom', message: 'Numéro de téléphone invalide (ex. 97 230 340).' })
+        ctx.addIssue({ code: 'custom', message: 'Numéro de téléphone invalide (ex. 98 123 456).' })
         return z.NEVER
       }
       return normalized

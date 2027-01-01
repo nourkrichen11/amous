@@ -1,6 +1,5 @@
 'use client'
 
-import { Logout } from '@payloadcms/ui'
 import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { ChevronRight } from 'lucide-react'
@@ -41,7 +40,9 @@ export function AdminNav() {
       </nav>
       <div className="amous-admin-nav__footer">
         <Link href="/admin/account">Mon profil</Link>
-        <Logout />
+        {/* Full page load: /deconnexion is a Route Handler that redirects home. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a className="amous-admin-logout" href="/deconnexion">Se deconnecter</a>
       </div>
     </aside>
   )

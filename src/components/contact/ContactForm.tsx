@@ -133,7 +133,7 @@ function ContactFormFields({ formAction, state }: { formAction: (formData: FormD
             id={id('phone')}
             inputMode="tel"
             name="phone"
-            placeholder="97 230 340"
+            placeholder="Votre numéro"
             required
             type="tel"
           />

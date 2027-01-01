@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs'
+import { type ProductDetailsTab, ProductDetailsTabs } from '@/components/product/ProductDetailsTabs'
 import { ProductGallery } from '@/components/product/ProductGallery'
 import { ProductGrid } from '@/components/product/ProductGrid'
 import { StockBadge } from '@/components/product/StockBadge'
@@ -71,6 +72,58 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const descriptionBlocks = parseDescription(product.fullDescription || product.shortDescription, {
     dropSpecSection: product.technicalAttributes.length > 0
   })
+
+  // Description and spec table share one tabbed card; a tab only exists when
+  // it has content.
+  const detailTabs: ProductDetailsTab[] = []
+
+  if (descriptionBlocks.length > 0) {
+    detailTabs.push({
+      content: (
+        <div className="space-y-3 p-5 text-[15px] leading-7 text-[var(--color-text-muted)] sm:p-6">
+          {descriptionBlocks.map((block, index) =>
+            block.type === 'heading' ? (
+              <h3 className="pt-2 text-base font-semibold text-[var(--color-navy-strong)]" key={index}>
+                {block.text}
+              </h3>
+            ) : block.type === 'list' ? (
+              <ul className="grid gap-1.5" key={index} role="list">
+                {block.items.map((item, itemIndex) => (
+                  <li className="flex gap-2.5" key={itemIndex}>
+                    <span aria-hidden="true" className="mt-[0.7rem] h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p key={index}>{block.text}</p>
+            )
+          )}
+        </div>
+      ),
+      id: 'description',
+      label: t(locale, 'product.description')
+    })
+  }
+
+  if (product.technicalAttributes.length > 0) {
+    detailTabs.push({
+      content: (
+        <dl className="max-w-3xl text-sm">
+          {product.technicalAttributes.map((attribute) => (
+            <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 px-5 py-3 odd:bg-slate-50 sm:px-6" key={`${attribute.label}-${attribute.value}`}>
+              <dt className="font-medium text-[var(--color-text)]">{attribute.label}</dt>
+              <dd className="text-[var(--color-text-muted)]">
+                {attribute.value} {attribute.unit}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      ),
+      id: 'specs',
+      label: t(locale, 'product.technicalAttributes')
+    })
+  }
 
   const structuredData = {
     '@context': 'https://schema.org',
@@ -191,51 +244,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </aside>
       </section>
 
-      <section className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,1fr)_26rem] xl:gap-12">
-        {descriptionBlocks.length > 0 ? (
-          <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-6">
-            <h2 className="text-xl font-bold text-[var(--color-navy-strong)]">{t(locale, 'product.description')}</h2>
-            <div className="mt-4 space-y-3 text-[15px] leading-7 text-[var(--color-text-muted)]">
-              {descriptionBlocks.map((block, index) =>
-                block.type === 'heading' ? (
-                  <h3 className="pt-2 text-base font-semibold text-[var(--color-navy-strong)]" key={index}>
-                    {block.text}
-                  </h3>
-                ) : block.type === 'list' ? (
-                  <ul className="grid gap-1.5" key={index} role="list">
-                    {block.items.map((item, itemIndex) => (
-                      <li className="flex gap-2.5" key={itemIndex}>
-                        <span aria-hidden="true" className="mt-[0.7rem] h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p key={index}>{block.text}</p>
-                )
-              )}
-            </div>
-          </div>
-        ) : (
-          <div />
-        )}
-        {product.technicalAttributes.length > 0 ? (
-          <div className="self-start overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white">
-            <h2 className="border-b border-[var(--color-border)] px-5 py-4 text-xl font-bold text-[var(--color-navy-strong)]">
-              {t(locale, 'product.technicalAttributes')}
-            </h2>
-            <dl className="text-sm">
-              {product.technicalAttributes.map((attribute) => (
-                <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 px-5 py-3 odd:bg-slate-50" key={`${attribute.label}-${attribute.value}`}>
-                  <dt className="font-medium text-[var(--color-text)]">{attribute.label}</dt>
-                  <dd className="text-[var(--color-text-muted)]">
-                    {attribute.value} {attribute.unit}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        ) : null}
+      <section className="mt-12">
+        <ProductDetailsTabs tabs={detailTabs} />
       </section>
       {relatedProducts.length > 0 ? (
         <section className="mt-12">

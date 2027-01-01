@@ -3,8 +3,7 @@ import type { ReactNode } from 'react'
 import { Footer } from '@/components/layout/Footer'
 import { AnnouncementBar } from '@/components/layout/AnnouncementBar'
 import { Header } from '@/components/layout/Header'
-import { getDeliveryConfig } from '@/features/cart/delivery'
-import { getSiteSettings } from '@/features/catalogue/data'
+import { getAllParentCategories, getSiteSettings } from '@/features/catalogue/data'
 import { getHeader } from '@/features/homepage/data'
 import { resolveLocaleFromParams } from '@/lib/locale/resolveLocale'
 
@@ -15,7 +14,7 @@ type StorefrontLayoutProps = {
 
 export default async function StorefrontLayout({ children, params }: StorefrontLayoutProps) {
   const locale = await resolveLocaleFromParams(params)
-  const [settings, header, delivery] = await Promise.all([getSiteSettings(locale), getHeader(locale), getDeliveryConfig(locale)])
+  const [settings, header, categories] = await Promise.all([getSiteSettings(locale), getHeader(locale), getAllParentCategories(locale)])
 
   return (
     <>
@@ -23,9 +22,9 @@ export default async function StorefrontLayout({ children, params }: StorefrontL
         Aller au contenu
       </a>
       <AnnouncementBar text={header.announcementText} />
-      <Header data={header} locale={locale} />
+      <Header categories={categories} data={header} locale={locale} />
       {children}
-      <Footer delivery={delivery} locale={locale} settings={settings} />
+      <Footer locale={locale} settings={settings} />
     </>
   )
 }

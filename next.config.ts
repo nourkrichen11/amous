@@ -68,6 +68,9 @@ const nextConfig: NextConfig = {
       // Singular "marque" URLs (with or without the old /fr or /ar prefix) →
       // the brand directory / brand pages. Other /fr and /ar URLs are
       // redirected by src/proxy.ts.
+      // "Offres" was renamed "Bons plans".
+      { destination: '/bons-plans', permanent: true, source: '/offres' },
+      { destination: '/bons-plans', permanent: true, source: '/:locale(fr|ar)/offres' },
       { destination: '/marques', permanent: true, source: '/marque' },
       { destination: '/marques/:brandSlug', permanent: true, source: '/marque/:brandSlug' },
       { destination: '/marques', permanent: true, source: '/:locale(fr|ar)/marque' },
