@@ -204,7 +204,9 @@
     "ctaDescription": "Parcourez toutes nos catégories ou explorez l’ensemble de la boutique.",
     "ctaCategories": "Voir les catégories",
     "productsIn": "{category} : {count} produits",
-    "visitBrand": "Voir la page {name}"
+    "visitBrand": "Voir la page {name}",
+    "referencesOne": "{count} référence",
+    "referencesOther": "{count} références"
   },
   "contact": {
     "eyebrow": "Service client",

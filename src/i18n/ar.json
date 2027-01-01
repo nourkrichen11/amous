@@ -204,7 +204,9 @@
     "ctaDescription": "تصفّح جميع أقسامنا أو اكتشف المتجر بالكامل.",
     "ctaCategories": "عرض الأقسام",
     "productsIn": "{category}: {count} منتج",
-    "visitBrand": "عرض صفحة {name}"
+    "visitBrand": "عرض صفحة {name}",
+    "referencesOne": "مرجع واحد",
+    "referencesOther": "{count} مرجع"
   },
   "contact": {
     "eyebrow": "خدمة العملاء",
