@@ -249,7 +249,7 @@ function FilterPanel({ autoApply, brands, categories = [], clearHref, idPrefix, 
             <div className="grid gap-0.5">
               <OptionRow defaultChecked={params.promotion === '1'} label="En promotion" name="promotion" value="1" />
               <OptionRow defaultChecked={params.new === '1'} label="Nouveautés" name="new" value="1" />
-              <OptionRow defaultChecked={params.featured === '1'} label="Sélection AMOUS" name="featured" value="1" />
+              <OptionRow defaultChecked={params.featured === '1'} label="Sélection Amous BricoStar" name="featured" value="1" />
             </div>
           </FilterSection>
         ) : null}

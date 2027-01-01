@@ -46,6 +46,6 @@ describe('Footer', () => {
 
     const shop = screen.getByRole('navigation', { name: 'Boutique' })
     expect(within(shop).getByRole('link', { name: 'Tous les produits' })).toHaveAttribute('href', '/boutique')
-    expect(screen.getByText(new RegExp(`© ${new Date().getFullYear()} ETS AMOUS`))).toBeInTheDocument()
+    expect(screen.getByText(new RegExp(`© ${new Date().getFullYear()} Amous BricoStar`))).toBeInTheDocument()
   })
 })

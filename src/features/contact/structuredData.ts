@@ -1,3 +1,4 @@
+import { BRAND_LOGO_PNG } from '@/config/brand'
 import type { Weekday } from '@/config/store'
 import type { StoreProfile } from '@/features/store/profile'
 
@@ -30,7 +31,9 @@ export function buildLocalBusinessJsonLd(store: StoreProfile, siteUrl: string, c
     description: store.description,
     email: store.email,
     geo: coordinates ? { '@type': 'GeoCoordinates', latitude: coordinates.lat, longitude: coordinates.lng } : undefined,
-    name: store.legalName,
+    legalName: store.legalName,
+    logo: `${siteUrl.replace(/\/$/, '')}${BRAND_LOGO_PNG}`,
+    name: store.brandName,
     openingHoursSpecification: store.hasOpeningHours
       ? store.openingRules.flatMap((rule) =>
           rule.slots.map((slot) => ({

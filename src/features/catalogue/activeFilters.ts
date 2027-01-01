@@ -83,7 +83,7 @@ export function getActiveFilters({ brands, categories = [], params, path, subcat
 
   if (params.promotion === '1') filters.push({ href: remove({ promotion: null }), key: 'promotion', label: 'En promotion' })
   if (params.new === '1') filters.push({ href: remove({ new: null }), key: 'new', label: 'Nouveautés' })
-  if (params.featured === '1') filters.push({ href: remove({ featured: null }), key: 'featured', label: 'Sélection AMOUS' })
+  if (params.featured === '1') filters.push({ href: remove({ featured: null }), key: 'featured', label: 'Sélection Amous BricoStar' })
 
   return filters
 }

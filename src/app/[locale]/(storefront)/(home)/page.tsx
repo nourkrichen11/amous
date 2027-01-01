@@ -42,7 +42,7 @@ export default async function HomePage({ params }: HomePageProps) {
         <section className="border-b border-[var(--color-border)] bg-[var(--color-surface)]">
           <div className="container-wide flex min-h-[420px] items-center py-12 sm:min-h-[460px] lg:min-h-[520px]">
             <div className="max-w-2xl">
-              <h1 className="text-4xl font-black tracking-normal sm:text-5xl">Amous</h1>
+              <h1 className="text-4xl font-black tracking-normal sm:text-5xl">Amous BricoStar</h1>
               <p className="mt-4 text-lg text-[var(--color-text-muted)]">{t(locale, 'home.heroFallback')}</p>
             </div>
           </div>

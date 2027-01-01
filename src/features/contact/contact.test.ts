@@ -76,6 +76,7 @@ describe('contact e-mails', () => {
 describe('buildLocalBusinessJsonLd', () => {
   const store: StoreProfile = {
     addressLines: ['Route Manzel Cheker, KM 4', 'Sfax, Tunisie'],
+    brandName: 'Amous BricoStar',
     description: 'Quincaillerie',
     hasOpeningHours: false,
     legalName: 'ETS AMOUS',

@@ -412,7 +412,7 @@ export async function getSiteSettings(locale: Locale): Promise<SiteSettingsData>
           email: getPublicEmail(settings.email),
           phone: getPublicPhone(settings.phone) ? settings.phone : undefined,
           searchPlaceholder: settings.header?.searchPlaceholder,
-          siteName: settings.siteName || 'Amous',
+          siteName: settings.siteName || 'Amous BricoStar',
           socialLinks:
             settings.socialLinks
               ?.filter((link): link is { label: string; url: string } => Boolean(link.label?.trim() && link.url && /^https:\/\/\S+$/i.test(link.url.trim())))
@@ -421,7 +421,7 @@ export async function getSiteSettings(locale: Locale): Promise<SiteSettingsData>
         }
       } catch {
         return {
-          siteName: 'Amous'
+          siteName: 'Amous BricoStar'
         }
       }
     },

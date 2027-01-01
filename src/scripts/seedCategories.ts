@@ -122,7 +122,7 @@ async function upsertCategoryMedia({
 
   const data = {
     altFr: altText,
-    caption: usesPlaceholder ? 'Image de remplacement a remplacer par un visuel original Amous.' : undefined,
+    caption: usesPlaceholder ? 'Image de remplacement a remplacer par un visuel original Amous BricoStar.' : undefined,
     metadata: {
       dominantColor: source === 'amous-icon' ? '#0057C8' : '#1D4C80',
       source: metadataSource

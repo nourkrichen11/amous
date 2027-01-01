@@ -178,7 +178,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
               <address className="mt-4 flex items-start gap-3 text-sm not-italic leading-relaxed text-[var(--color-text-muted)]">
                 <MapPin aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--color-primary)]" size={18} />
                 <span>
-                  <span className="block font-semibold text-[var(--color-navy)]">{store.legalName}</span>
+                  <span className="block font-semibold text-[var(--color-navy)]">{store.brandName}</span>
                   {store.addressLines.map((line) => (
                     <span className="block" key={line}>
                       {line}
@@ -194,7 +194,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                     src={store.mapEmbedUrl}
-                    title={`Carte : emplacement de ${store.legalName}, ${store.addressLines.join(', ')}`}
+                    title={`Carte : emplacement de ${store.brandName}, ${store.addressLines.join(', ')}`}
                   />
                 </div>
               ) : null}

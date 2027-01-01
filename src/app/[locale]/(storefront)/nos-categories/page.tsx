@@ -15,7 +15,7 @@ const pageTitle = 'Nos catégories'
 const pageDescription =
   'Explorez toutes nos catégories et trouvez rapidement les outils, équipements et accessoires adaptés à vos travaux.'
 const metaDescription =
-  'Découvrez toutes les catégories de produits AMOUS : outillage, quincaillerie, électricité, peinture, sécurité, jardinage et équipements professionnels.'
+  'Découvrez toutes les catégories de produits Amous BricoStar : outillage, quincaillerie, électricité, peinture, sécurité, jardinage et équipements professionnels.'
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -25,9 +25,9 @@ export async function generateMetadata(): Promise<Metadata> {
     description: metaDescription,
     openGraph: {
       description: metaDescription,
-      title: 'Nos catégories | AMOUS Quincaillerie'
+      title: 'Nos catégories | Amous BricoStar'
     },
-    title: 'Nos catégories | AMOUS Quincaillerie'
+    title: 'Nos catégories | Amous BricoStar'
   }
 }
 

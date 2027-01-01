@@ -253,8 +253,8 @@ export function getHeroMetadata(slides: HeroSlide[], locale: Locale) {
     description:
       firstSlide?.subtitle ||
       (locale === 'fr'
-        ? 'Amous, quincaillerie et outillage pour vos projets.'
-        : 'أموس لمستلزمات البناء والإصلاح والمشاريع اليومية.'),
-    title: firstSlide?.title || 'Amous'
+        ? 'Amous BricoStar, quincaillerie et outillage pour vos projets.'
+        : 'أموس بريكوستار لمستلزمات البناء والإصلاح والمشاريع اليومية.'),
+    title: firstSlide?.title || 'Amous BricoStar'
   }
 }

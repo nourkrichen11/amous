@@ -6,6 +6,7 @@ import { normalizePhone } from '@/lib/phone'
 import { groupOpeningHours, hasOpeningHours, type OpeningHoursRow } from './hours'
 
 export type StoreProfile = {
+  brandName: string
   legalName: string
   description: string
   addressLines: string[]
@@ -73,6 +74,7 @@ export function getStoreProfile(settings: SiteSettingsData, config: StoreConfig 
     directionsUrl: getDirectionsUrl(config),
     email: getPublicEmail(settings.email) ?? getPublicEmail(config.email),
     hasOpeningHours: hasOpeningHours(config.openingHours),
+    brandName: config.brandName,
     legalName: config.legalName,
     mapEmbedUrl: getMapEmbedUrl(config),
     mapPlaceUrl: getMapPlaceUrl(config),

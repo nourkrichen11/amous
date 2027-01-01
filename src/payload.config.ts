@@ -67,7 +67,8 @@ export default buildConfig({
       }
     },
     meta: {
-      titleSuffix: '- Administration AMOUS'
+      icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/icon.svg' }],
+      titleSuffix: '- Administration Amous BricoStar'
     }
   },
   collections: [Users, Media, Categories, Brands, Products, HeroSlides, Carts, Orders, OrderEvents, StockMovements, Returns, Promotions, CouponCodes, DeliveryZones, Carriers, Shipments, AuditLogs, ContactMessages],

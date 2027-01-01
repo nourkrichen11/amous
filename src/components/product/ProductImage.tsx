@@ -1,5 +1,6 @@
 import Image from 'next/image'
 
+import { BRAND_ICON } from '@/config/brand'
 import type { MediaItem } from '@/features/catalogue/types'
 import { cn } from '@/lib/utils/cn'
 
@@ -18,7 +19,7 @@ type ProductImageFallbackProps = {
   name: string
 }
 
-/** AMOUS-branded placeholder used whenever a product has no usable image. */
+/** Brand-marked placeholder used whenever a product has no usable image. */
 export function ProductImageFallback({ className, name }: ProductImageFallbackProps) {
   return (
     <div
@@ -26,8 +27,8 @@ export function ProductImageFallback({ className, name }: ProductImageFallbackPr
       className={cn('flex h-full w-full flex-col items-center justify-center gap-2.5 bg-[var(--color-image-well)]', className)}
       role="img"
     >
-      <span aria-hidden="true" className="relative block h-12 w-20 overflow-hidden rounded-[var(--radius-md)] bg-[var(--color-navy)] opacity-90">
-        <Image alt="" className="scale-[1.55] object-contain" fill sizes="80px" src="/logo2.jpg" />
+      <span aria-hidden="true" className="relative block h-12 w-12 opacity-80">
+        <Image alt="" className="object-contain" fill sizes="48px" src={BRAND_ICON} unoptimized />
       </span>
       <span aria-hidden="true" className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
         Photo à venir

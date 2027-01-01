@@ -1,9 +1,11 @@
 'use client'
 
 import { Menu, X } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 
+import { BRAND_LOGO, BRAND_NAME } from '@/config/brand'
 import type { Locale } from '@/i18n/config'
 import { t } from '@/i18n/config'
 import type { CategoryItem } from '@/features/catalogue/types'
@@ -34,8 +36,8 @@ export function MobileMenu({ categories, locale }: MobileMenuProps) {
             className="ms-auto flex h-full w-[min(88vw,24rem)] flex-col bg-[var(--color-surface)] p-4 shadow-lg"
           >
             <div className="flex items-center justify-between gap-4">
-              <Link className="text-xl font-bold" href={`/`} onClick={() => setOpen(false)}>
-                Amous
+              <Link aria-label={BRAND_NAME} className="relative block h-10 w-[160px]" href={`/`} onClick={() => setOpen(false)}>
+                <Image alt={BRAND_NAME} className="object-contain object-left rtl:object-right" fill sizes="160px" src={BRAND_LOGO} unoptimized />
               </Link>
               <button
                 aria-label="Close menu"

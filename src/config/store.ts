@@ -1,7 +1,8 @@
+import { BRAND_NAME } from './brand'
 import { commerceConfig } from './commerce'
 
 /**
- * Centralized, code-level store profile for ETS AMOUS D'ÉQUIPEMENT.
+ * Centralized, code-level store profile for Amous BricoStar (ETS AMOUS D'ÉQUIPEMENT).
  *
  * Values entered in Payload (Configuration → Boutique / site-settings) take precedence
  * when they are valid; these values are the fallback. Only add information here that
@@ -18,6 +19,9 @@ export type OpeningHoursRule = {
 }
 
 export type StoreConfig = {
+  /** Public trade name, shown everywhere on the site. */
+  brandName: string
+  /** Registered company name (legal/structured data only). */
   legalName: string
   description: string
   address: {
@@ -55,6 +59,7 @@ export const storeConfig: StoreConfig = {
   address: {
     lines: ['Route Manzel Cheker, KM 4', 'Sfax, Tunisie']
   },
+  brandName: BRAND_NAME,
   description: "Quincaillerie générale, outillage électrique, consommables et équipements professionnels à Sfax.",
   email: undefined,
   legalName: "ETS AMOUS D'ÉQUIPEMENT",

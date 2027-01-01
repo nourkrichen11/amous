@@ -1,6 +1,8 @@
 import { ShieldCheck, Truck, Wrench } from 'lucide-react'
 import Image from 'next/image'
 
+import { BRAND_LOGO_WHITE, BRAND_NAME } from '@/config/brand'
+
 const benefits = [
   {
     description: 'Des équipements et consommables choisis pour durer sur vos chantiers et dans vos ateliers.',
@@ -26,7 +28,7 @@ export function AuthBrandPanel() {
       <div className="absolute inset-y-0 right-0 w-px bg-white/10" />
       <div className="absolute inset-x-0 bottom-0 h-72 overflow-hidden opacity-25">
         <Image
-          alt="Façade du magasin Amous"
+          alt={`Façade du magasin ${BRAND_NAME}`}
           className="h-full w-full object-cover object-center"
           fill
           sizes="42vw"
@@ -38,13 +40,19 @@ export function AuthBrandPanel() {
 
       <div className="relative z-10 flex h-full flex-col justify-center gap-5 p-8 2xl:gap-6 2xl:p-10">
         <div>
-          <div className="inline-flex h-24 w-24 items-center justify-center rounded-2xl border border-white/12 bg-white/6 shadow-[0_18px_44px_rgba(0,0,0,0.16)] 2xl:h-[130px] 2xl:w-[130px]">
-            <Image alt="Logo Amous" className="h-auto w-[88px] 2xl:w-[112px]" height={44} priority src="/logo2.jpg" width={112} />
-          </div>
+          <Image
+            alt={`Logo ${BRAND_NAME}`}
+            className="h-auto w-[220px] 2xl:w-[260px]"
+            height={66}
+            priority
+            src={BRAND_LOGO_WHITE}
+            unoptimized
+            width={260}
+          />
 
           <div className="mt-4 space-y-2 2xl:mt-5">
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/70">Votre espace client</p>
-            <h2 className="max-w-sm text-[26px] font-semibold leading-tight 2xl:text-[28px]">ETS Amous d’Équipement</h2>
+            <h2 className="max-w-sm text-[26px] font-semibold leading-tight 2xl:text-[28px]">{BRAND_NAME}</h2>
             <p className="text-base font-medium text-[#D9E7FF]">Quincaillerie générale</p>
             <p className="line-clamp-3 max-w-md text-sm leading-5 text-white/78">
               Accédez à votre compte pour suivre vos commandes, gérer vos informations de livraison et retrouver

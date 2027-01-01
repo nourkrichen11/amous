@@ -61,7 +61,7 @@ async function handleSubmission(formData: FormData): Promise<ContactFormState> {
 
   try {
     const settings = await getSiteSettings(siteLocale)
-    await submitContactMessage(parsed.data, { storeEmail: settings.email, storeName: storeConfig.legalName })
+    await submitContactMessage(parsed.data, { storeEmail: settings.email, storeName: storeConfig.brandName })
   } catch (error) {
     console.error('Contact form submission failed', error)
     return { message: "Votre message n'a pas pu être envoyé. Merci de réessayer ou de nous appeler.", values }

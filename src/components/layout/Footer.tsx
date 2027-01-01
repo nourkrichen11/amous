@@ -4,6 +4,7 @@ import { Clock, Mail, MapPin, MessageCircle, MessageCircleQuestion, Phone } from
 import type { ReactNode } from 'react'
 
 import { StoreOpenStatus } from '@/components/layout/footer/StoreOpenStatus'
+import { BRAND_LOGO_WHITE } from '@/config/brand'
 import type { SiteSettingsData } from '@/features/catalogue/types'
 import { getStoreProfile } from '@/features/store/profile'
 import type { Locale } from '@/i18n/config'
@@ -45,7 +46,7 @@ function NavColumn({ links, title }: { links: FooterLink[]; title: string }) {
   )
 }
 
-export function Footer({ locale, logoUrl = '/logo2.jpg', settings }: FooterProps) {
+export function Footer({ locale, logoUrl = BRAND_LOGO_WHITE, settings }: FooterProps) {
   const store = getStoreProfile(settings)
   const year = new Date().getFullYear()
   const primaryPhone = store.contactPhone
@@ -70,14 +71,14 @@ export function Footer({ locale, logoUrl = '/logo2.jpg', settings }: FooterProps
       <div className="container-wide grid gap-x-8 gap-y-9 py-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-12 lg:py-12 xl:gap-x-16">
         <section aria-labelledby="footer-store-title" className="scroll-mt-24" id="footer-store">
           <h2 className="sr-only" id="footer-store-title">Le magasin</h2>
-          <Link aria-label={`${store.legalName} — accueil`} className="relative inline-block h-[64px] w-[128px] overflow-hidden rounded-[var(--radius-sm)] align-top" href="/">
-            <Image alt="" className="object-cover" fill sizes="128px" src={logoUrl} unoptimized />
+          <Link aria-label={`${store.brandName} — accueil`} className="relative inline-block h-[56px] w-[222px] align-top" href="/">
+            <Image alt="" className="object-contain object-left rtl:object-right" fill sizes="222px" src={logoUrl} unoptimized />
           </Link>
           <p className={`mt-4 max-w-xs text-sm leading-relaxed ${mutedText}`}>{store.description}</p>
           <address className={`mt-4 flex items-start gap-2.5 text-sm not-italic leading-relaxed ${mutedText}`}>
             <MapPin aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--color-primary)]" size={16} />
             <span>
-              <span className="font-semibold text-white">{store.legalName}</span>
+              <span className="font-semibold text-white">{store.brandName}</span>
               {store.addressLines.map((line) => (
                 <span className="block" key={line}>
                   {line}
@@ -183,7 +184,7 @@ export function Footer({ locale, logoUrl = '/logo2.jpg', settings }: FooterProps
       </div>
 
       <p className={`container-wide border-t border-[var(--color-footer-line)] py-5 text-xs ${mutedText}`}>
-        © {year} {store.legalName}. Tous droits réservés.
+        © {year} {store.brandName}. Tous droits réservés.
       </p>
     </footer>
   )

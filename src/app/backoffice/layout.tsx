@@ -22,8 +22,8 @@ export const metadata: Metadata = {
     index: false
   },
   title: {
-    default: 'Administration AMOUS',
-    template: '%s - Administration AMOUS'
+    default: 'Administration Amous BricoStar',
+    template: '%s - Administration Amous BricoStar'
   }
 }
 
@@ -34,7 +34,7 @@ export default async function BackofficeLayout({ children }: { children: ReactNo
     <div className="min-h-screen bg-[#f4f6f8] text-[#101827]">
       <aside className="fixed inset-y-0 hidden w-64 border-e border-slate-200 bg-white lg:block">
         <div className="border-b border-slate-200 px-5 py-4">
-          <p className="text-lg font-black text-[#0f172a]">AMOUS</p>
+          <p className="text-lg font-black text-[#0f172a]">Amous BricoStar</p>
           <p className="text-xs font-semibold uppercase text-slate-500">Administration</p>
         </div>
         <nav className="grid gap-1 p-3">

@@ -26,8 +26,8 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: {
       canonical: `/boutique`
     },
-    description: 'Découvrez tous les produits, outils et équipements AMOUS pour vos travaux professionnels et vos projets.',
-    title: 'Boutique | AMOUS Quincaillerie'
+    description: 'Découvrez tous les produits, outils et équipements Amous BricoStar pour vos travaux professionnels et vos projets.',
+    title: 'Boutique | Amous BricoStar'
   }
 }
 

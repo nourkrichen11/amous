@@ -160,7 +160,7 @@ export const Categories: CollectionConfig = {
       name: 'icon',
       type: 'text',
       admin: {
-        description: 'Reference existante de l icone AMOUS. Ne pas remplacer par une icone generique.'
+        description: 'Reference existante de l icone Amous BricoStar. Ne pas remplacer par une icone generique.'
       }
     },
     {

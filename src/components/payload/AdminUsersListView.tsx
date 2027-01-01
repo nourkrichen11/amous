@@ -59,7 +59,7 @@ export async function AdminUsersListView(props: ListViewServerProps) {
             </Link>
           ) : null
         }
-        description="Clients et administrateurs ayant un compte sur Amous."
+        description="Clients et administrateurs ayant un compte sur Amous BricoStar."
         title="Clients"
       />
 

@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
     alternates: {
       canonical: `/`
     },
-    description: settings.defaultSeoDescription || 'Amous, boutique de quincaillerie et bricolage.',
+    description: settings.defaultSeoDescription || 'Amous BricoStar, boutique de quincaillerie et bricolage.',
     title: {
       default: settings.defaultSeoTitle || settings.siteName,
       template: `%s | ${settings.siteName}`

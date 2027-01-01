@@ -12,6 +12,8 @@ import type { HeaderData, HeaderNavItem } from '@/features/homepage/types'
 import type { Locale } from '@/i18n/config'
 import { t } from '@/i18n/config'
 
+import { BRAND_LOGO, BRAND_LOGO_WHITE, BRAND_NAME } from '@/config/brand'
+
 import { CategoriesDropdown, type HeaderCategory } from './CategoriesDropdown'
 
 export type { HeaderCategory }
@@ -88,20 +90,14 @@ function WhatsAppIcon({ size = 24 }: { size?: number }) {
   )
 }
 
-function HeaderLogo({ logoUrl, siteLabel }: { logoUrl?: string; siteLabel: string }) {
+function HeaderLogo({ onDark = false, siteLabel }: { onDark?: boolean; siteLabel: string }) {
+  // The navy wordmark is unreadable on the dark header bar, so it uses the white variant there.
+  const src = onDark ? BRAND_LOGO_WHITE : BRAND_LOGO
   return (
-    <Link
-      aria-label={siteLabel}
-      className="inline-flex min-h-[52px] shrink-0 items-center rounded-sm text-white"
-      href={`/`}
-    >
-      {logoUrl ? (
-        <span className="relative block h-[52px] w-[112px] shrink-0 overflow-hidden rounded-lg bg-[var(--color-secondary)] p-3">
-          <Image alt={siteLabel} className="object-contain object-center" fill sizes="112px" src={logoUrl} unoptimized />
-        </span>
-      ) : (
-        <span className="text-2xl font-black tracking-normal text-white">Amous</span>
-      )}
+    <Link aria-label={siteLabel} className="inline-flex min-h-[52px] shrink-0 items-center rounded-sm" href={`/`}>
+      <span className="relative block h-[44px] w-[150px] shrink-0 sm:w-[174px]">
+        <Image alt={siteLabel} className="object-contain object-left rtl:object-right" fill priority sizes="174px" src={src} unoptimized />
+      </span>
     </Link>
   )
 }
@@ -161,7 +157,6 @@ export function HeaderShell({ categories = [], data, locale }: HeaderShellProps)
   const wasDrawerOpen = useRef(false)
 
   const isRtl = locale === 'ar'
-  const logoUrl = '/logo2.jpg'
   const searchPlaceholder = locale === 'fr' ? 'Rechercher...' : data.searchPlaceholder
   const desktopNav = useMemo(
     () => (locale === 'fr' ? frenchCaptureNavigation : data.navigationItems.slice(0, 9)),
@@ -264,7 +259,7 @@ export function HeaderShell({ categories = [], data, locale }: HeaderShellProps)
             <Menu aria-hidden="true" size={22} />
           </button>
 
-          <HeaderLogo logoUrl={logoUrl} siteLabel="Amous" />
+          <HeaderLogo onDark siteLabel={BRAND_NAME} />
 
           <nav aria-label={t(locale, 'navigation.primary')} className="hidden min-w-0 flex-1 lg:block">
             <ul className="flex flex-wrap items-center gap-y-1">
@@ -401,7 +396,7 @@ export function HeaderShell({ categories = [], data, locale }: HeaderShellProps)
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border)] px-4 py-4">
-              <HeaderLogo logoUrl={logoUrl} siteLabel="Amous" />
+              <HeaderLogo siteLabel={BRAND_NAME} />
               <button
                 aria-label={t(locale, 'common.close')}
                 className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-sm border border-[var(--color-border)]"

@@ -251,7 +251,7 @@ export async function loginCustomer(input: {
 
     if (message.includes('USER_INACTIVE')) {
       return {
-        formError: 'Votre compte est desactive. Merci de contacter Amous.',
+        formError: 'Votre compte est desactive. Merci de contacter Amous BricoStar.',
         ok: false
       }
     }

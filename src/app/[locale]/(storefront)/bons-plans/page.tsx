@@ -30,14 +30,14 @@ export const dynamic = 'force-dynamic'
 
 const PATH = '/bons-plans'
 const TITLE = 'Bons plans'
-const DESCRIPTION = 'Outillage, quincaillerie et équipements à prix réduit chez AMOUS à Sfax : toutes les promotions du moment, livrées partout en Tunisie.'
+const DESCRIPTION = 'Outillage, quincaillerie et équipements à prix réduit chez Amous BricoStar à Sfax : toutes les promotions du moment, livrées partout en Tunisie.'
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
     alternates: { canonical: PATH },
     description: DESCRIPTION,
     openGraph: { description: DESCRIPTION, title: TITLE },
-    title: `${TITLE} | AMOUS Quincaillerie`
+    title: `${TITLE} | Amous BricoStar`
   }
 }
 

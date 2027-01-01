@@ -54,15 +54,15 @@ export function setEmailAdapterForTests(adapter: EmailAdapter | null) {
 function passwordResetEmailContent(resetUrl: string, locale: 'ar' | 'fr') {
   if (locale === 'ar') {
     return {
-      html: `<p>لقد طلبت إعادة تعيين كلمة المرور الخاصة بك على Amous.</p><p><a href="${resetUrl}">إعادة تعيين كلمة المرور</a></p><p>إذا لم تطلب ذلك، يمكنك تجاهل هذه الرسالة بأمان.</p>`,
-      subject: 'إعادة تعيين كلمة المرور الخاصة بك - Amous',
+      html: `<p>لقد طلبت إعادة تعيين كلمة المرور الخاصة بك على Amous BricoStar.</p><p><a href="${resetUrl}">إعادة تعيين كلمة المرور</a></p><p>إذا لم تطلب ذلك، يمكنك تجاهل هذه الرسالة بأمان.</p>`,
+      subject: 'إعادة تعيين كلمة المرور الخاصة بك - Amous BricoStar',
       text: `Réinitialisez votre mot de passe: ${resetUrl}`
     }
   }
 
   return {
-    html: `<p>Vous avez demandé la réinitialisation de votre mot de passe sur Amous.</p><p><a href="${resetUrl}">Réinitialiser mon mot de passe</a></p><p>Ce lien expire dans 45 minutes. Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer cet e-mail en toute sécurité.</p>`,
-    subject: 'Réinitialisation de votre mot de passe - Amous',
+    html: `<p>Vous avez demandé la réinitialisation de votre mot de passe sur Amous BricoStar.</p><p><a href="${resetUrl}">Réinitialiser mon mot de passe</a></p><p>Ce lien expire dans 45 minutes. Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer cet e-mail en toute sécurité.</p>`,
+    subject: 'Réinitialisation de votre mot de passe - Amous BricoStar',
     text: `Réinitialisez votre mot de passe: ${resetUrl}`
   }
 }

@@ -18,7 +18,7 @@ export const SiteSettings: GlobalConfig = {
     afterChange: [makeGlobalRevalidationHook([STOREFRONT_TAGS.siteSettings])]
   },
   fields: [
-    { name: 'siteName', type: 'text', defaultValue: 'Amous', required: true },
+    { name: 'siteName', type: 'text', defaultValue: 'Amous BricoStar', required: true },
     { name: 'logo', type: 'upload', relationTo: 'media' },
     { name: 'phone', type: 'text' },
     { name: 'whatsappNumber', type: 'text' },

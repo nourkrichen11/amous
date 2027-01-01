@@ -352,9 +352,9 @@ const mediaAssets = {
     source: 'local-placeholder'
   },
   logo: {
-    altAr: 'شعار أموس',
-    altFr: 'Logo Amous',
-    filePath: path.resolve('public/logo2.jpg'),
+    altAr: 'شعار أموس بريكوستار',
+    altFr: 'Logo Amous BricoStar',
+    filePath: path.resolve('public/brand/amous-bricostar-horizontal.png'),
     source: 'local-placeholder'
   }
 } satisfies Record<'hero' | 'logo', SeedMediaAsset>
@@ -776,18 +776,18 @@ async function seed() {
     data: {
       address: 'Tunis, Tunisie',
       defaultSeo: {
-        description: 'Amous, boutique de quincaillerie et bricolage en Tunisie.',
-        title: 'Amous'
+        description: 'Amous BricoStar, boutique de quincaillerie et bricolage en Tunisie.',
+        title: 'Amous BricoStar'
       },
       email: 'contact@amous.local',
       footer: {
-        copyrightText: '© Amous'
+        copyrightText: '© Amous BricoStar'
       },
       header: {
         searchPlaceholder: 'Rechercher un produit, une référence, une marque...'
       },
       phone: '+216 00 000 000',
-      siteName: 'Amous',
+      siteName: 'Amous BricoStar',
       whatsappNumber: '21600000000'
     },
     locale: 'fr',
@@ -799,11 +799,11 @@ async function seed() {
     data: {
       address: 'تونس',
       defaultSeo: {
-        description: 'أموس، متجر معدات ومواد الصيانة في تونس.',
-        title: 'أموس'
+        description: 'أموس بريكوستار، متجر معدات ومواد الصيانة في تونس.',
+        title: 'أموس بريكوستار'
       },
       footer: {
-        copyrightText: '© أموس'
+        copyrightText: '© أموس بريكوستار'
       },
       header: {
         searchPlaceholder: 'ابحث عن منتج أو مرجع أو علامة...'

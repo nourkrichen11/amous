@@ -14,7 +14,7 @@ export function AdminNav() {
 
   return (
     <aside className="nav amous-admin-nav">
-      <div className="amous-admin-nav__brand"><AdminLogo /></div>
+      <div className="amous-admin-nav__brand"><AdminLogo onDark /></div>
       <nav aria-label="Navigation administration" className="amous-admin-nav__scroll">
         {adminNavSections.map((section) => (
           <section className="amous-admin-nav__section" key={section.label || 'dashboard'}>

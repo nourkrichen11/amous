@@ -1213,7 +1213,7 @@
   }
 
   .template-minimal.login .login__brand .amous-admin-nav__logo-image {
-    width: 116px;
+    width: 220px;
     max-height: none;
   }
 
@@ -1233,9 +1233,10 @@
   }
 
   .amous-admin-icon {
-    color: var(--admin-primary);
-    font-size: var(--admin-font-size-body);
-    font-weight: 800;
+    display: block;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
   }
 
   .template-minimal.login .field-type.text input,
